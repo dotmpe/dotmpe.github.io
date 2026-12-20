@@ -1,0 +1,2888 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-scheme="auto" data-polarity="dark" data-default-pol="dark" data-vim-bg="1" data-s1-view="active" data-spec-mode="multi" data-spec-desktop="1" data-spec-editor="1" data-spec-dashlets="0" data-spec-configs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solarized — chauvet-studio</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ui-bg: Canvas;
+  --ui-fg: CanvasText;
+  --ui-field: Field;
+  --ui-field-fg: FieldText;
+  --ui-btn-bg: ButtonFace;
+  --ui-btn-fg: ButtonText;
+  --ui-muted: GrayText;
+  --ui-link: LinkText;
+  --ui-accent: Highlight;
+  --ui-accent: AccentColor;
+  --ui-accent-fg: HighlightText;
+  --ui-accent-fg: AccentColorText;
+  --ui-panel: Canvas;
+  --ui-panel: color-mix(in srgb, Canvas 95%, CanvasText 5%);
+  --ui-panel-alt: Canvas;
+  --ui-panel-alt: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+  --ui-border: GrayText;
+  --ui-border: color-mix(in srgb, CanvasText 22%, Canvas);
+  --ui-border-strong: GrayText;
+  --ui-border-strong: color-mix(in srgb, CanvasText 38%, Canvas);
+  --ui-select: ButtonFace;
+  --ui-select: color-mix(in srgb, AccentColor 14%, Canvas);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[data-ui-scheme="dark"] { color-scheme: dark; }
+html[data-ui-scheme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  line-height: 1.4;
+}
+.is-hidden { display: none; }
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--ui-panel);
+  border-bottom: 1px solid var(--ui-border);
+}
+header.topbar a {
+  color: var(--ui-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+header.topbar h1 {
+  margin: 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meta-sub {
+  color: var(--ui-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 6px;
+  border-right: 1px solid var(--ui-border);
+}
+.ctrl-group:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+.ctrl-label {
+  color: var(--ui-muted);
+  font-size: 0.72rem;
+  font-family: ui-monospace, monospace;
+  margin-right: 2px;
+}
+button.ctrl {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+button.ctrl:hover:not(:disabled) {
+  background: var(--ui-panel-alt);
+}
+button.ctrl:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.ctrl.primary,
+button.ctrl[aria-pressed="true"],
+button.ctrl.active {
+  background: var(--ui-accent);
+  color: var(--ui-accent-fg);
+  border-color: var(--ui-accent);
+  font-weight: 600;
+}
+button.ctrl.mini {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+main {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section.stage {
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+section.stage > h2 {
+  margin: 0 0 8px 0;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.workspace-split {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.workspace-split.is-editable {
+  grid-template-columns: minmax(400px, 530px) minmax(0, 1fr);
+}
+@media (max-width: 980px) {
+  .workspace-split,
+  .workspace-split.is-editable {
+    grid-template-columns: 1fr;
+  }
+}
+.badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  border: 1px solid var(--ui-border);
+  color: var(--ui-fg);
+  background: var(--ui-panel);
+  white-space: nowrap;
+}
+.badge.aaa {
+  border: 1.5px solid var(--ui-border-strong);
+  color: var(--ui-fg);
+  background: var(--ui-panel-alt);
+}
+.badge.aa {
+  border: 1px solid var(--ui-border-strong);
+  color: var(--ui-fg);
+  background: var(--ui-panel);
+}
+.badge.aa-large {
+  border: 1px dashed var(--ui-border-strong);
+  color: var(--ui-muted);
+}
+.badge.fail {
+  border: 1px dotted var(--ui-fg);
+  color: var(--ui-muted);
+  font-style: italic;
+}
+.badge.live {
+  border-color: var(--ui-accent);
+  background: var(--ui-select);
+  color: var(--ui-fg);
+}
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+.theme-card:hover { border-color: var(--ui-accent); }
+.theme-card h3 { margin: 0; font-size: 0.98rem; }
+.theme-card p { margin: 0; color: var(--ui-muted); font-size: 0.82rem; }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  height: 18px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+}
+.swatch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-bg);
+}
+.swatch-strip-cell,
+button.swatch-strip-btn {
+  display: block;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  border: 1px solid var(--ui-border);
+  padding: 0;
+}
+button.swatch-strip-btn { cursor: pointer; }
+button.swatch-strip-btn:hover,
+button.swatch-strip-btn.selected-row {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 0;
+  z-index: 2;
+}
+.ramp-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.ramp-cell {
+  border-radius: 3px;
+  border: 1px solid var(--ui-border);
+  padding: 5px 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-align: center;
+}
+.strip-label {
+  font-size: 0.72rem;
+  color: var(--ui-muted);
+  margin-bottom: 4px;
+  font-family: ui-monospace, monospace;
+}
+.pol-dark, .pol-light { display: none; }
+html[data-polarity="dark"] .pol-dark { display: block; }
+html[data-polarity="light"] .pol-light { display: block; }
+html[data-s1-view="both"] #stage-1 .pol-dark,
+html[data-s1-view="both"] #stage-1 .pol-light { display: block; }
+.stage1-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.spec-pane {
+  display: none;
+  margin-bottom: 12px;
+}
+.spec-pane:last-child { margin-bottom: 0; }
+html[data-spec-desktop="1"] .spec-pane[data-spec-pane="desktop"],
+html[data-spec-editor="1"] .spec-pane[data-spec-pane="editor"],
+html[data-spec-dashlets="1"] .spec-pane[data-spec-pane="dashlets"],
+html[data-spec-configs="1"] .spec-pane[data-spec-pane="configs"] { display: block; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.74rem;
+}
+table.data th, table.data td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: middle;
+}
+table.data th {
+  color: var(--ui-muted);
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  font-size: 0.71rem;
+}
+tr.selected-row {
+  background: var(--ui-select);
+}
+.chip {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--ui-border-strong);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.chip-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+}
+.editor-box {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.78rem;
+}
+.vim-body {
+  padding: 10px 12px;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.45;
+  transition: background 0.15s ease;
+}
+html[data-vim-bg="0"] .vim-body {
+  background: transparent !important;
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, CanvasText 10%, transparent) 0,
+    color-mix(in srgb, CanvasText 10%, transparent) 8px,
+    color-mix(in srgb, CanvasText 3%, transparent) 8px,
+    color-mix(in srgb, CanvasText 3%, transparent) 16px
+  ) !important;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bar-chips { display: flex; gap: 0; align-items: stretch; }
+.bar-chip { padding: 2px 7px; font-weight: 700; }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+pre.code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.74rem;
+  overflow-x: auto;
+  max-height: 360px;
+}
+details.wb-collapse {
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  background: var(--ui-bg);
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+details.wb-collapse > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ui-fg);
+  user-select: none;
+}
+details.wb-collapse[open] > summary {
+  margin-bottom: 8px;
+}
+.wb-panel {
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-bg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.wb-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wb-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .wb-grid { grid-template-columns: 1fr; }
+}
+.wb-preview-swatch {
+  width: 100%;
+  height: 70px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  margin-bottom: 5px;
+}
+.wb-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 72px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+.wb-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+.wb-fields label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ui-muted);
+}
+input.wb-input, select.wb-select {
+  padding: 3px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-field);
+  color: var(--ui-field-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.73rem;
+}
+select.wb-select { max-width: 145px; }
+select.tmap-select { max-width: 105px; font-size: 0.68rem; padding: 2px 3px; }
+.tmap-cell { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tmap-chip { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--ui-border-strong); display: inline-block; flex-shrink: 0; }
+.tmap-override { font-weight: 700; text-decoration: underline; }
+input.wb-hex { width: 70px; }
+.wb-status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-panel);
+  color: var(--ui-fg);
+  font-size: 0.78rem;
+  font-family: ui-monospace, monospace;
+  display: none;
+  max-width: 420px;
+}
+.wb-status.show { display: block; }
+.wb-status.ok { border: 1.5px solid var(--ui-border-strong); color: var(--ui-fg); }
+.wb-status.err { border: 1.5px dashed var(--ui-fg); color: var(--ui-fg); }
+.map-cell {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.theme-colors-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.tc-btn:hover, .tc-btn.active { border-color: var(--ui-accent); background: var(--ui-select); }
+.tc-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--ui-border-strong);
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1><a href="../index.html">&larr; Index</a> <span>Solarized</span> <span class="meta-sub">solarized v1.0.0 &middot; Solarized.rgb.tsv</span> </h1>
+  <div class="controls">
+    <span class="ctrl-group"><span class="ctrl-label">UI</span><button class="ctrl mini" type="button" data-set-ui-scheme="auto">Auto</button><button class="ctrl mini" type="button" data-set-ui-scheme="dark">Dark</button><button class="ctrl mini" type="button" data-set-ui-scheme="light">Light</button></span>
+    <span class="ctrl-group"><span class="ctrl-label">Theme</span><button class="ctrl mini" type="button" data-set-pol="dark">Dark</button><button class="ctrl mini" type="button" data-set-pol="light">Light</button></span>
+    <span class="ctrl-group"><button class="ctrl mini" type="button" data-set-vim-bg="1">$VIM_THEME_BG=1</button><button class="ctrl mini" type="button" data-set-vim-bg="0">$VIM_THEME_BG=0</button></span>
+  </div>
+</header>
+<main>
+  <section class="stage" id="stage-0">
+    <h2>Stage 0 — Source Swatches <span class="meta-sub">Solarized.rgb.tsv &middot; 16 swatches</span></h2>
+        <div id="stage-0-body">
+<div class="swatch-strip"><span class="swatch-strip-cell" style="background:#073642" title="#0 base02 #073642"></span><span class="swatch-strip-cell" style="background:#DC322F" title="#1 red #DC322F"></span><span class="swatch-strip-cell" style="background:#859900" title="#2 green #859900"></span><span class="swatch-strip-cell" style="background:#B58900" title="#3 yellow #B58900"></span><span class="swatch-strip-cell" style="background:#268BD2" title="#4 blue #268BD2"></span><span class="swatch-strip-cell" style="background:#D33682" title="#5 magenta #D33682"></span><span class="swatch-strip-cell" style="background:#2AA198" title="#6 cyan #2AA198"></span><span class="swatch-strip-cell" style="background:#EEE8D5" title="#7 base2 #EEE8D5"></span><span class="swatch-strip-cell" style="background:#002B36" title="#8 base03 #002B36"></span><span class="swatch-strip-cell" style="background:#CB4B16" title="#9 orange #CB4B16"></span><span class="swatch-strip-cell" style="background:#586E75" title="#10 base01 #586E75"></span><span class="swatch-strip-cell" style="background:#657B83" title="#11 base00 #657B83"></span><span class="swatch-strip-cell" style="background:#839496" title="#12 base0 #839496"></span><span class="swatch-strip-cell" style="background:#6C71C4" title="#13 violet #6C71C4"></span><span class="swatch-strip-cell" style="background:#93A1A1" title="#14 base1 #93A1A1"></span><span class="swatch-strip-cell" style="background:#FDF6E3" title="#15 base3 #FDF6E3"></span></div>
+<details class="wb-collapse" data-collapse="stage0-table"><summary>Swatch table (16 swatches) &mdash; hex, OKLCH, Lab, xterm, contrast</summary><div style="overflow-x:auto;">
+<table class="data"><thead><tr><th>#</th><th>Chip</th><th>Name</th><th>Hex</th><th>OKLCH (L C H)</th><th>CIE Lab</th><th>xterm</th><th>vs dark paper</th><th>vs light paper</th><th>Note</th></tr></thead><tbody><tr><td>0</td><td><span class="chip" style="background:#073642"></span></td><td>base02</td><td>#073642</td><td>0.309 0.052 219.7&deg;</td><td>20.3 -10.2 -11.8</td><td>236</td><td><span class="badge fail">1.15 FAIL</span></td><td><span class="badge aaa">12.05 AAA</span></td><td></td></tr><tr><td>1</td><td><span class="chip" style="background:#DC322F"></span></td><td>red</td><td>#DC322F</td><td>0.586 0.206 27.1&deg;</td><td>49.1 +64.0 +43.3</td><td>160</td><td><span class="badge aa-large">3.25 AA-large</span></td><td><span class="badge aa-large">4.29 AA-large</span></td><td></td></tr><tr><td>2</td><td><span class="chip" style="background:#859900"></span></td><td>green</td><td>#859900</td><td>0.644 0.151 118.6&deg;</td><td>59.7 -23.6 +62.6</td><td>100</td><td><span class="badge aa">4.69 AA</span></td><td><span class="badge fail">2.97 FAIL</span></td><td></td></tr><tr><td>3</td><td><span class="chip" style="background:#B58900"></span></td><td>yellow</td><td>#B58900</td><td>0.654 0.134 85.7&deg;</td><td>59.6 +6.7 +64.6</td><td>136</td><td><span class="badge aa">4.68 AA</span></td><td><span class="badge fail">2.98 FAIL</span></td><td></td></tr><tr><td>4</td><td><span class="chip" style="background:#268BD2"></span></td><td>blue</td><td>#268BD2</td><td>0.615 0.139 244.9&deg;</td><td>55.6 -3.3 -44.4</td><td>32</td><td><span class="badge aa-large">4.08 AA-large</span></td><td><span class="badge aa-large">3.41 AA-large</span></td><td></td></tr><tr><td>5</td><td><span class="chip" style="background:#D33682"></span></td><td>magenta</td><td>#D33682</td><td>0.592 0.202 355.9&deg;</td><td>49.6 +65.8 -5.8</td><td>162</td><td><span class="badge aa-large">3.30 AA-large</span></td><td><span class="badge aa-large">4.21 AA-large</span></td><td></td></tr><tr><td>6</td><td><span class="chip" style="background:#2AA198"></span></td><td>cyan</td><td>#2AA198</td><td>0.644 0.102 187.4&deg;</td><td>60.1 -33.9 -4.6</td><td>37</td><td><span class="badge aa">4.75 AA</span></td><td><span class="badge fail">2.93 FAIL</span></td><td></td></tr><tr><td>7</td><td><span class="chip" style="background:#EEE8D5"></span></td><td>base2</td><td>#EEE8D5</td><td>0.931 0.026 92.4&deg;</td><td>92.0 -1.2 +10.0</td><td>254</td><td><span class="badge aaa">12.25 AAA</span></td><td><span class="badge fail">1.14 FAIL</span></td><td></td></tr><tr><td>8</td><td><span class="chip" style="background:#002B36"></span></td><td>base03</td><td>#002B36</td><td>0.267 0.049 219.8&deg;</td><td>15.5 -9.4 -11.1</td><td>235</td><td><span class="badge fail">1.00 FAIL</span></td><td><span class="badge aaa">13.92 AAA</span></td><td></td></tr><tr><td>9</td><td><span class="chip" style="background:#CB4B16"></span></td><td>orange</td><td>#CB4B16</td><td>0.581 0.173 39.5&deg;</td><td>49.2 +48.7 +53.8</td><td>166</td><td><span class="badge aa-large">3.26 AA-large</span></td><td><span class="badge aa-large">4.27 AA-large</span></td><td></td></tr><tr><td>10</td><td><span class="chip" style="background:#586E75"></span></td><td>base01</td><td>#586E75</td><td>0.523 0.028 219.1&deg;</td><td>45.0 -6.4 -6.6</td><td>242</td><td><span class="badge fail">2.79 FAIL</span></td><td><span class="badge aa">4.99 AA</span></td><td></td></tr><tr><td>11</td><td><span class="chip" style="background:#657B83"></span></td><td>base00</td><td>#657B83</td><td>0.568 0.029 221.9&deg;</td><td>50.2 -6.1 -7.0</td><td>243</td><td><span class="badge aa-large">3.37 AA-large</span></td><td><span class="badge aa-large">4.13 AA-large</span></td><td></td></tr><tr><td>12</td><td><span class="chip" style="background:#839496"></span></td><td>base0</td><td>#839496</td><td>0.654 0.020 205.3&deg;</td><td>60.1 -5.6 -3.1</td><td>246</td><td><span class="badge aa">4.75 AA</span></td><td><span class="badge fail">2.93 FAIL</span></td><td></td></tr><tr><td>13</td><td><span class="chip" style="background:#6C71C4"></span></td><td>violet</td><td>#6C71C4</td><td>0.582 0.126 279.1&deg;</td><td>50.7 +19.9 -44.1</td><td>61</td><td><span class="badge aa-large">3.43 AA-large</span></td><td><span class="badge aa-large">4.06 AA-large</span></td><td></td></tr><tr><td>14</td><td><span class="chip" style="background:#93A1A1"></span></td><td>base1</td><td>#93A1A1</td><td>0.698 0.016 196.8&deg;</td><td>65.2 -4.9 -1.7</td><td>247</td><td><span class="badge aa">5.61 AA</span></td><td><span class="badge fail">2.48 FAIL</span></td><td></td></tr><tr><td>15</td><td><span class="chip" style="background:#FDF6E3"></span></td><td>base3</td><td>#FDF6E3</td><td>0.974 0.026 90.1&deg;</td><td>97.0 -0.8 +10.0</td><td>230</td><td><span class="badge aaa">13.92 AAA</span></td><td><span class="badge fail">1.00 FAIL</span></td><td></td></tr></tbody></table>
+</div>
+</details>
+<details class="wb-collapse" data-collapse="stage0-plot"><summary>OKLCH Lightness/Chroma scatter &amp; Hue wheel</summary><div class="svg-wrap pol-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="Solarized OKLCH plot (dark)">
+  <rect x="0" y="0" width="760" height="280" rx="8" fill="#002B36"/>
+  <text x="54" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#EEE8D5">OKLCH Lightness vs Chroma</text>
+  <rect x="54" y="36" width="350" height="200" fill="#00212B" stroke="#194C58" stroke-width="1"/>
+  <line x1="54.0" y1="196.0" x2="404.0" y2="196.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="200.0" text-anchor="end" font-family="monospace" font-size="10" fill="#839496">0.2</text>
+  <line x1="54.0" y1="156.0" x2="404.0" y2="156.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="160.0" text-anchor="end" font-family="monospace" font-size="10" fill="#839496">0.4</text>
+  <line x1="54.0" y1="116.0" x2="404.0" y2="116.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="120.0" text-anchor="end" font-family="monospace" font-size="10" fill="#839496">0.6</text>
+  <line x1="54.0" y1="76.0" x2="404.0" y2="76.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="80.0" text-anchor="end" font-family="monospace" font-size="10" fill="#839496">0.8</text>
+  <line x1="112.3" y1="36.0" x2="112.3" y2="236.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="112.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">0.05</text>
+  <line x1="170.7" y1="36.0" x2="170.7" y2="236.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="170.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">0.10</text>
+  <line x1="229.0" y1="36.0" x2="229.0" y2="236.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="229.0" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">0.15</text>
+  <line x1="287.3" y1="36.0" x2="287.3" y2="236.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="287.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">0.20</text>
+  <line x1="345.7" y1="36.0" x2="345.7" y2="236.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="345.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">0.25</text>
+  <text x="229.0" y="268.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#839496">Chroma (C)</text>
+  <text x="16" y="136.0" text-anchor="middle" transform="rotate(-90 16 136.0)" font-family="sans-serif" font-size="10" fill="#839496">Lightness (L)</text>
+  <circle cx="114.4" cy="174.2" r="6.5" fill="#073642" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base02 #073642 | L=0.309 C=0.052 H=219.7</title></circle>
+  <circle cx="294.8" cy="118.7" r="6.5" fill="#DC322F" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>red #DC322F | L=0.586 C=0.206 H=27.1</title></circle>
+  <circle cx="230.0" cy="107.1" r="6.5" fill="#859900" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>green #859900 | L=0.644 C=0.151 H=118.6</title></circle>
+  <circle cx="210.4" cy="105.1" r="6.5" fill="#B58900" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>yellow #B58900 | L=0.654 C=0.134 H=85.7</title></circle>
+  <circle cx="216.6" cy="113.0" r="6.5" fill="#268BD2" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>blue #268BD2 | L=0.615 C=0.139 H=244.9</title></circle>
+  <circle cx="290.2" cy="117.5" r="6.5" fill="#D33682" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>magenta #D33682 | L=0.592 C=0.202 H=355.9</title></circle>
+  <circle cx="172.9" cy="107.3" r="6.5" fill="#2AA198" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>cyan #2AA198 | L=0.644 C=0.102 H=187.4</title></circle>
+  <circle cx="84.4" cy="49.9" r="6.5" fill="#EEE8D5" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base2 #EEE8D5 | L=0.931 C=0.026 H=92.4</title></circle>
+  <circle cx="110.7" cy="182.5" r="6.5" fill="#002B36" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base03 #002B36 | L=0.267 C=0.049 H=219.8</title></circle>
+  <circle cx="256.1" cy="119.8" r="6.5" fill="#CB4B16" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>orange #CB4B16 | L=0.581 C=0.173 H=39.5</title></circle>
+  <circle cx="87.0" cy="131.4" r="6.5" fill="#586E75" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base01 #586E75 | L=0.523 C=0.028 H=219.1</title></circle>
+  <circle cx="87.3" cy="122.4" r="6.5" fill="#657B83" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base00 #657B83 | L=0.568 C=0.029 H=221.9</title></circle>
+  <circle cx="77.0" cy="105.3" r="6.5" fill="#839496" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base0 #839496 | L=0.654 C=0.020 H=205.3</title></circle>
+  <circle cx="201.2" cy="119.5" r="6.5" fill="#6C71C4" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>violet #6C71C4 | L=0.582 C=0.126 H=279.1</title></circle>
+  <circle cx="72.6" cy="96.4" r="6.5" fill="#93A1A1" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base1 #93A1A1 | L=0.698 C=0.016 H=196.8</title></circle>
+  <circle cx="84.4" cy="41.3" r="6.5" fill="#FDF6E3" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base3 #FDF6E3 | L=0.974 C=0.026 H=90.1</title></circle>
+  <text x="585" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#EEE8D5">OKLCH Hue / Chroma Wheel</text>
+  <circle cx="585.0" cy="140.0" r="30.4" fill="none" stroke="#194C58" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="60.7" fill="none" stroke="#194C58" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="92.0" fill="none" stroke="#194C58" stroke-width="0.9" opacity="0.8"/>
+  <line x1="585.0" y1="140.0" x2="677.0" y2="140.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="693.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">0°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="48.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="37.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">90°</text>
+  <line x1="585.0" y1="140.0" x2="493.0" y2="140.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="477.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">180°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="232.0" stroke="#194C58" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="249.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#839496">270°</text>
+  <circle cx="572.8" cy="150.1" r="6.2" fill="#073642" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base02 #073642 | L=0.309 C=0.052 H=219.7</title></circle>
+  <circle cx="641.3" cy="111.1" r="6.2" fill="#DC322F" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>red #DC322F | L=0.586 C=0.206 H=27.1</title></circle>
+  <circle cx="562.9" cy="99.4" r="6.2" fill="#859900" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>green #859900 | L=0.644 C=0.151 H=118.6</title></circle>
+  <circle cx="588.1" cy="99.0" r="6.2" fill="#B58900" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>yellow #B58900 | L=0.654 C=0.134 H=85.7</title></circle>
+  <circle cx="566.9" cy="178.7" r="6.2" fill="#268BD2" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>blue #268BD2 | L=0.615 C=0.139 H=244.9</title></circle>
+  <circle cx="646.9" cy="144.4" r="6.2" fill="#D33682" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>magenta #D33682 | L=0.592 C=0.202 H=355.9</title></circle>
+  <circle cx="554.0" cy="144.0" r="6.2" fill="#2AA198" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>cyan #2AA198 | L=0.644 C=0.102 H=187.4</title></circle>
+  <circle cx="584.7" cy="132.0" r="6.2" fill="#EEE8D5" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base2 #EEE8D5 | L=0.931 C=0.026 H=92.4</title></circle>
+  <circle cx="573.5" cy="149.5" r="6.2" fill="#002B36" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base03 #002B36 | L=0.267 C=0.049 H=219.8</title></circle>
+  <circle cx="626.0" cy="106.2" r="6.2" fill="#CB4B16" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>orange #CB4B16 | L=0.581 C=0.173 H=39.5</title></circle>
+  <circle cx="578.3" cy="145.5" r="6.2" fill="#586E75" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base01 #586E75 | L=0.523 C=0.028 H=219.1</title></circle>
+  <circle cx="578.5" cy="145.8" r="6.2" fill="#657B83" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base00 #657B83 | L=0.568 C=0.029 H=221.9</title></circle>
+  <circle cx="579.5" cy="142.6" r="6.2" fill="#839496" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base0 #839496 | L=0.654 C=0.020 H=205.3</title></circle>
+  <circle cx="591.1" cy="178.2" r="6.2" fill="#6C71C4" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>violet #6C71C4 | L=0.582 C=0.126 H=279.1</title></circle>
+  <circle cx="580.3" cy="141.4" r="6.2" fill="#93A1A1" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base1 #93A1A1 | L=0.698 C=0.016 H=196.8</title></circle>
+  <circle cx="585.0" cy="132.0" r="6.2" fill="#FDF6E3" stroke="#EEE8D5" stroke-width="1" opacity="0.95"><title>base3 #FDF6E3 | L=0.974 C=0.026 H=90.1</title></circle>
+</svg>
+</div>
+<div class="svg-wrap pol-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="Solarized OKLCH plot (light)">
+  <rect x="0" y="0" width="760" height="280" rx="8" fill="#FDF6E3"/>
+  <text x="54" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#073642">OKLCH Lightness vs Chroma</text>
+  <rect x="54" y="36" width="350" height="200" fill="#EEE8D5" stroke="#DDD6C1" stroke-width="1"/>
+  <line x1="54.0" y1="196.0" x2="404.0" y2="196.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="200.0" text-anchor="end" font-family="monospace" font-size="10" fill="#5F747C">0.2</text>
+  <line x1="54.0" y1="156.0" x2="404.0" y2="156.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="160.0" text-anchor="end" font-family="monospace" font-size="10" fill="#5F747C">0.4</text>
+  <line x1="54.0" y1="116.0" x2="404.0" y2="116.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="120.0" text-anchor="end" font-family="monospace" font-size="10" fill="#5F747C">0.6</text>
+  <line x1="54.0" y1="76.0" x2="404.0" y2="76.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="80.0" text-anchor="end" font-family="monospace" font-size="10" fill="#5F747C">0.8</text>
+  <line x1="112.3" y1="36.0" x2="112.3" y2="236.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="112.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">0.05</text>
+  <line x1="170.7" y1="36.0" x2="170.7" y2="236.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="170.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">0.10</text>
+  <line x1="229.0" y1="36.0" x2="229.0" y2="236.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="229.0" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">0.15</text>
+  <line x1="287.3" y1="36.0" x2="287.3" y2="236.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="287.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">0.20</text>
+  <line x1="345.7" y1="36.0" x2="345.7" y2="236.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="345.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">0.25</text>
+  <text x="229.0" y="268.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#5F747C">Chroma (C)</text>
+  <text x="16" y="136.0" text-anchor="middle" transform="rotate(-90 16 136.0)" font-family="sans-serif" font-size="10" fill="#5F747C">Lightness (L)</text>
+  <circle cx="114.4" cy="174.2" r="6.5" fill="#073642" stroke="#073642" stroke-width="1" opacity="0.95"><title>base02 #073642 | L=0.309 C=0.052 H=219.7</title></circle>
+  <circle cx="294.8" cy="118.7" r="6.5" fill="#DC322F" stroke="#073642" stroke-width="1" opacity="0.95"><title>red #DC322F | L=0.586 C=0.206 H=27.1</title></circle>
+  <circle cx="230.0" cy="107.1" r="6.5" fill="#859900" stroke="#073642" stroke-width="1" opacity="0.95"><title>green #859900 | L=0.644 C=0.151 H=118.6</title></circle>
+  <circle cx="210.4" cy="105.1" r="6.5" fill="#B58900" stroke="#073642" stroke-width="1" opacity="0.95"><title>yellow #B58900 | L=0.654 C=0.134 H=85.7</title></circle>
+  <circle cx="216.6" cy="113.0" r="6.5" fill="#268BD2" stroke="#073642" stroke-width="1" opacity="0.95"><title>blue #268BD2 | L=0.615 C=0.139 H=244.9</title></circle>
+  <circle cx="290.2" cy="117.5" r="6.5" fill="#D33682" stroke="#073642" stroke-width="1" opacity="0.95"><title>magenta #D33682 | L=0.592 C=0.202 H=355.9</title></circle>
+  <circle cx="172.9" cy="107.3" r="6.5" fill="#2AA198" stroke="#073642" stroke-width="1" opacity="0.95"><title>cyan #2AA198 | L=0.644 C=0.102 H=187.4</title></circle>
+  <circle cx="84.4" cy="49.9" r="6.5" fill="#EEE8D5" stroke="#073642" stroke-width="1" opacity="0.95"><title>base2 #EEE8D5 | L=0.931 C=0.026 H=92.4</title></circle>
+  <circle cx="110.7" cy="182.5" r="6.5" fill="#002B36" stroke="#073642" stroke-width="1" opacity="0.95"><title>base03 #002B36 | L=0.267 C=0.049 H=219.8</title></circle>
+  <circle cx="256.1" cy="119.8" r="6.5" fill="#CB4B16" stroke="#073642" stroke-width="1" opacity="0.95"><title>orange #CB4B16 | L=0.581 C=0.173 H=39.5</title></circle>
+  <circle cx="87.0" cy="131.4" r="6.5" fill="#586E75" stroke="#073642" stroke-width="1" opacity="0.95"><title>base01 #586E75 | L=0.523 C=0.028 H=219.1</title></circle>
+  <circle cx="87.3" cy="122.4" r="6.5" fill="#657B83" stroke="#073642" stroke-width="1" opacity="0.95"><title>base00 #657B83 | L=0.568 C=0.029 H=221.9</title></circle>
+  <circle cx="77.0" cy="105.3" r="6.5" fill="#839496" stroke="#073642" stroke-width="1" opacity="0.95"><title>base0 #839496 | L=0.654 C=0.020 H=205.3</title></circle>
+  <circle cx="201.2" cy="119.5" r="6.5" fill="#6C71C4" stroke="#073642" stroke-width="1" opacity="0.95"><title>violet #6C71C4 | L=0.582 C=0.126 H=279.1</title></circle>
+  <circle cx="72.6" cy="96.4" r="6.5" fill="#93A1A1" stroke="#073642" stroke-width="1" opacity="0.95"><title>base1 #93A1A1 | L=0.698 C=0.016 H=196.8</title></circle>
+  <circle cx="84.4" cy="41.3" r="6.5" fill="#FDF6E3" stroke="#073642" stroke-width="1" opacity="0.95"><title>base3 #FDF6E3 | L=0.974 C=0.026 H=90.1</title></circle>
+  <text x="585" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#073642">OKLCH Hue / Chroma Wheel</text>
+  <circle cx="585.0" cy="140.0" r="30.4" fill="none" stroke="#DDD6C1" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="60.7" fill="none" stroke="#DDD6C1" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="92.0" fill="none" stroke="#DDD6C1" stroke-width="0.9" opacity="0.8"/>
+  <line x1="585.0" y1="140.0" x2="677.0" y2="140.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="693.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">0°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="48.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="37.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">90°</text>
+  <line x1="585.0" y1="140.0" x2="493.0" y2="140.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="477.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">180°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="232.0" stroke="#DDD6C1" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="249.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#5F747C">270°</text>
+  <circle cx="572.8" cy="150.1" r="6.2" fill="#073642" stroke="#073642" stroke-width="1" opacity="0.95"><title>base02 #073642 | L=0.309 C=0.052 H=219.7</title></circle>
+  <circle cx="641.3" cy="111.1" r="6.2" fill="#DC322F" stroke="#073642" stroke-width="1" opacity="0.95"><title>red #DC322F | L=0.586 C=0.206 H=27.1</title></circle>
+  <circle cx="562.9" cy="99.4" r="6.2" fill="#859900" stroke="#073642" stroke-width="1" opacity="0.95"><title>green #859900 | L=0.644 C=0.151 H=118.6</title></circle>
+  <circle cx="588.1" cy="99.0" r="6.2" fill="#B58900" stroke="#073642" stroke-width="1" opacity="0.95"><title>yellow #B58900 | L=0.654 C=0.134 H=85.7</title></circle>
+  <circle cx="566.9" cy="178.7" r="6.2" fill="#268BD2" stroke="#073642" stroke-width="1" opacity="0.95"><title>blue #268BD2 | L=0.615 C=0.139 H=244.9</title></circle>
+  <circle cx="646.9" cy="144.4" r="6.2" fill="#D33682" stroke="#073642" stroke-width="1" opacity="0.95"><title>magenta #D33682 | L=0.592 C=0.202 H=355.9</title></circle>
+  <circle cx="554.0" cy="144.0" r="6.2" fill="#2AA198" stroke="#073642" stroke-width="1" opacity="0.95"><title>cyan #2AA198 | L=0.644 C=0.102 H=187.4</title></circle>
+  <circle cx="584.7" cy="132.0" r="6.2" fill="#EEE8D5" stroke="#073642" stroke-width="1" opacity="0.95"><title>base2 #EEE8D5 | L=0.931 C=0.026 H=92.4</title></circle>
+  <circle cx="573.5" cy="149.5" r="6.2" fill="#002B36" stroke="#073642" stroke-width="1" opacity="0.95"><title>base03 #002B36 | L=0.267 C=0.049 H=219.8</title></circle>
+  <circle cx="626.0" cy="106.2" r="6.2" fill="#CB4B16" stroke="#073642" stroke-width="1" opacity="0.95"><title>orange #CB4B16 | L=0.581 C=0.173 H=39.5</title></circle>
+  <circle cx="578.3" cy="145.5" r="6.2" fill="#586E75" stroke="#073642" stroke-width="1" opacity="0.95"><title>base01 #586E75 | L=0.523 C=0.028 H=219.1</title></circle>
+  <circle cx="578.5" cy="145.8" r="6.2" fill="#657B83" stroke="#073642" stroke-width="1" opacity="0.95"><title>base00 #657B83 | L=0.568 C=0.029 H=221.9</title></circle>
+  <circle cx="579.5" cy="142.6" r="6.2" fill="#839496" stroke="#073642" stroke-width="1" opacity="0.95"><title>base0 #839496 | L=0.654 C=0.020 H=205.3</title></circle>
+  <circle cx="591.1" cy="178.2" r="6.2" fill="#6C71C4" stroke="#073642" stroke-width="1" opacity="0.95"><title>violet #6C71C4 | L=0.582 C=0.126 H=279.1</title></circle>
+  <circle cx="580.3" cy="141.4" r="6.2" fill="#93A1A1" stroke="#073642" stroke-width="1" opacity="0.95"><title>base1 #93A1A1 | L=0.698 C=0.016 H=196.8</title></circle>
+  <circle cx="585.0" cy="132.0" r="6.2" fill="#FDF6E3" stroke="#073642" stroke-width="1" opacity="0.95"><title>base3 #FDF6E3 | L=0.974 C=0.026 H=90.1</title></circle>
+</svg>
+</div>
+</details>
+
+    </div>
+  </section>
+  <div class="workspace-split">
+    <section class="stage" id="stage-1">
+      <h2>Stage 1 — Semantic Tokens <span class="controls"><span class="ctrl-group"><span class="ctrl-label">Show</span><button class="ctrl mini" type="button" data-set-s1-view="active">Active</button><button class="ctrl mini" type="button" data-set-s1-view="both">Both</button></span><span class="meta-sub">theme-Solarized.srgb.yaml</span></span></h2>
+      <div id="stage-1-body">
+<div class="stage1-stack">
+  <div class="pol-dark"><h3 style="margin:0 0 6px 0;font-size:0.84rem;">Dark polarity</h3><div style="overflow-x:auto;"><table class="data"><thead><tr><th>Token</th><th>Color</th><th>vs paper</th></tr></thead><tbody><tr><td>bg</td><td><span class="chip-hex"><span class="chip" style="background:#00212B"></span><span>#00212B</span></span></td><td><span class="badge fail">1.12 FAIL</span></td></tr><tr><td>bg.alt</td><td><span class="chip-hex"><span class="chip" style="background:#073642"></span><span>#073642</span></span></td><td><span class="badge fail">1.15 FAIL</span></td></tr><tr><td>paper</td><td><span class="chip-hex"><span class="chip" style="background:#002B36"></span><span>#002B36</span></span></td><td><span class="badge fail">1.00 FAIL</span></td></tr><tr><td>panel</td><td><span class="chip-hex"><span class="chip" style="background:#073642"></span><span>#073642</span></span></td><td><span class="badge fail">1.15 FAIL</span></td></tr><tr><td>border</td><td><span class="chip-hex"><span class="chip" style="background:#194C58"></span><span>#194C58</span></span></td><td><span class="badge fail">1.58 FAIL</span></td></tr><tr><td>border.strong</td><td><span class="chip-hex"><span class="chip" style="background:#586E75"></span><span>#586E75</span></span></td><td><span class="badge fail">2.79 FAIL</span></td></tr><tr><td>fg</td><td><span class="chip-hex"><span class="chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></td><td><span class="badge aa">5.61 AA</span></td></tr><tr><td>fg.strong</td><td><span class="chip-hex"><span class="chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="badge aaa">12.25 AAA</span></td></tr><tr><td>fg.muted</td><td><span class="chip-hex"><span class="chip" style="background:#839496"></span><span>#839496</span></span></td><td><span class="badge aa">4.75 AA</span></td></tr><tr><td>accent</td><td><span class="chip-hex"><span class="chip" style="background:#2AA198"></span><span>#2AA198</span></span></td><td><span class="badge aa">4.75 AA</span></td></tr><tr><td>link</td><td><span class="chip-hex"><span class="chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="badge aa-large">4.08 AA-large</span></td></tr><tr><td>link.visited</td><td><span class="chip-hex"><span class="chip" style="background:#B58900"></span><span>#B58900</span></span></td><td><span class="badge aa">4.68 AA</span></td></tr><tr><td>ok</td><td><span class="chip-hex"><span class="chip" style="background:#859900"></span><span>#859900</span></span></td><td><span class="badge aa">4.69 AA</span></td></tr><tr><td>warn</td><td><span class="chip-hex"><span class="chip" style="background:#B58900"></span><span>#B58900</span></span></td><td><span class="badge aa">4.68 AA</span></td></tr><tr><td>err</td><td><span class="chip-hex"><span class="chip" style="background:#DC322F"></span><span>#DC322F</span></span></td><td><span class="badge aa-large">3.25 AA-large</span></td></tr><tr><td>info</td><td><span class="chip-hex"><span class="chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="badge aa-large">4.08 AA-large</span></td></tr></tbody></table></div><div class="strip-label" style="margin-top:8px;">Derived ANSI (color0..color15)</div><div class="strip"><span style="background:#00212B" title="color0: #00212B"></span><span style="background:#DC322F" title="color1: #DC322F"></span><span style="background:#859900" title="color2: #859900"></span><span style="background:#B58900" title="color3: #B58900"></span><span style="background:#268BD2" title="color4: #268BD2"></span><span style="background:#B58900" title="color5: #B58900"></span><span style="background:#2AA198" title="color6: #2AA198"></span><span style="background:#93A1A1" title="color7: #93A1A1"></span><span style="background:#586E75" title="color8: #586E75"></span><span style="background:#F95048" title="color9: #F95048"></span><span style="background:#9DB232" title="color10: #9DB232"></span><span style="background:#CFA232" title="color11: #CFA232"></span><span style="background:#45A4ED" title="color12: #45A4ED"></span><span style="background:#CFA232" title="color13: #CFA232"></span><span style="background:#4ABAB1" title="color14: #4ABAB1"></span><span style="background:#EEE8D5" title="color15: #EEE8D5"></span></div></div>
+  <div class="pol-light"><h3 style="margin:0 0 6px 0;font-size:0.84rem;">Light polarity</h3><div style="overflow-x:auto;"><table class="data"><thead><tr><th>Token</th><th>Color</th><th>vs paper</th></tr></thead><tbody><tr><td>bg</td><td><span class="chip-hex"><span class="chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="badge fail">1.14 FAIL</span></td></tr><tr><td>bg.alt</td><td><span class="chip-hex"><span class="chip" style="background:#F5EFDC"></span><span>#F5EFDC</span></span></td><td><span class="badge fail">1.07 FAIL</span></td></tr><tr><td>paper</td><td><span class="chip-hex"><span class="chip" style="background:#FDF6E3"></span><span>#FDF6E3</span></span></td><td><span class="badge fail">1.00 FAIL</span></td></tr><tr><td>panel</td><td><span class="chip-hex"><span class="chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="badge fail">1.14 FAIL</span></td></tr><tr><td>border</td><td><span class="chip-hex"><span class="chip" style="background:#DDD6C1"></span><span>#DDD6C1</span></span></td><td><span class="badge fail">1.35 FAIL</span></td></tr><tr><td>border.strong</td><td><span class="chip-hex"><span class="chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></td><td><span class="badge fail">2.48 FAIL</span></td></tr><tr><td>fg</td><td><span class="chip-hex"><span class="chip" style="background:#586E75"></span><span>#586E75</span></span></td><td><span class="badge aa">4.99 AA</span></td></tr><tr><td>fg.strong</td><td><span class="chip-hex"><span class="chip" style="background:#073642"></span><span>#073642</span></span></td><td><span class="badge aaa">12.05 AAA</span></td></tr><tr><td>fg.muted</td><td><span class="chip-hex"><span class="chip" style="background:#5F747C"></span><span>#5F747C</span></span></td><td><span class="badge aa">4.55 AA</span></td></tr><tr><td>accent</td><td><span class="chip-hex"><span class="chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="badge aa-large">3.41 AA-large</span></td></tr><tr><td>link</td><td><span class="chip-hex"><span class="chip" style="background:#1E6FA8"></span><span>#1E6FA8</span></span></td><td><span class="badge aa">5.00 AA</span></td></tr><tr><td>link.visited</td><td><span class="chip-hex"><span class="chip" style="background:#6C71C4"></span><span>#6C71C4</span></span></td><td><span class="badge aa-large">4.06 AA-large</span></td></tr><tr><td>ok</td><td><span class="chip-hex"><span class="chip" style="background:#5F7000"></span><span>#5F7000</span></span></td><td><span class="badge aa">5.12 AA</span></td></tr><tr><td>warn</td><td><span class="chip-hex"><span class="chip" style="background:#8A6800"></span><span>#8A6800</span></span></td><td><span class="badge aa">4.79 AA</span></td></tr><tr><td>err</td><td><span class="chip-hex"><span class="chip" style="background:#C42926"></span><span>#C42926</span></span></td><td><span class="badge aa">5.27 AA</span></td></tr><tr><td>info</td><td><span class="chip-hex"><span class="chip" style="background:#1D7A73"></span><span>#1D7A73</span></span></td><td><span class="badge aa">4.77 AA</span></td></tr></tbody></table></div><div class="strip-label" style="margin-top:8px;">Derived ANSI (color0..color15)</div><div class="strip"><span style="background:#EEE8D5" title="color0: #EEE8D5"></span><span style="background:#C42926" title="color1: #C42926"></span><span style="background:#5F7000" title="color2: #5F7000"></span><span style="background:#8A6800" title="color3: #8A6800"></span><span style="background:#1D7A73" title="color4: #1D7A73"></span><span style="background:#6C71C4" title="color5: #6C71C4"></span><span style="background:#268BD2" title="color6: #268BD2"></span><span style="background:#586E75" title="color7: #586E75"></span><span style="background:#93A1A1" title="color8: #93A1A1"></span><span style="background:#A6000D" title="color9: #A6000D"></span><span style="background:#4A5800" title="color10: #4A5800"></span><span style="background:#6E5200" title="color11: #6E5200"></span><span style="background:#00625C" title="color12: #00625C"></span><span style="background:#5659AA" title="color13: #5659AA"></span><span style="background:#0072B5" title="color14: #0072B5"></span><span style="background:#073642" title="color15: #073642"></span></div></div>
+</div>
+      </div>
+    </section>
+    <section class="stage" id="stage-2">
+      <h2>Stage 2 — Specimens <span class="controls"><span class="ctrl-group"><button class="ctrl mini" type="button" data-spec-toggle="desktop">Desktop</button><button class="ctrl mini" type="button" data-spec-toggle="editor">Editor</button><button class="ctrl mini" type="button" data-spec-toggle="dashlets">Dashlets</button><button class="ctrl mini" type="button" data-spec-toggle="configs">Configs</button></span><span class="ctrl-group"><button class="ctrl mini" type="button" data-set-spec-mode="multi">Multi</button><button class="ctrl mini" type="button" data-set-spec-mode="tabs">Tabs</button><button class="ctrl mini" type="button" data-spec-all>All</button></span></span></h2>
+      <div id="stage-2-body">
+<div class="spec-pane" data-spec-pane="desktop"><div class="pol-dark svg-wrap">  <div class="strip-label">dmenu (dark) — nb/nf/sb/sf bar</div>  <div style="margin-bottom:8px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 30" role="img" aria-label="solarized dark dmenu preview">
+  <rect x="0" y="0" width="640" height="30" fill="#002B36"/>
+  <rect x="0" y="0" width="62" height="30" fill="#2AA198"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#93A1A1">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#93A1A1" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#2AA198"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#93A1A1">&lt; &gt;</text>
+</svg>
+</div>  <div class="strip-label">Mini i3 desktop (dark) — waves wallpaper, tiled windows, Rofi, Conky, i3bar</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="solarized dark i3 desktop preview">
+<defs>
+    <linearGradient id="wp-solarized-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#001B23"/>
+      <stop offset="20.0%" stop-color="#001D26"/>
+      <stop offset="40.0%" stop-color="#002029"/>
+      <stop offset="60.0%" stop-color="#00222C"/>
+      <stop offset="80.0%" stop-color="#00252F"/>
+      <stop offset="100.0%" stop-color="#002732"/>
+    </linearGradient>
+    <radialGradient id="wp-solarized-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#0D5963" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#0D5963" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#0D5963" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#0D5963" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#0D5963" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#0D5963" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#0D5963" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="wp-solarized-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#03303B"/>
+      <stop offset="20.0%" stop-color="#03303B"/>
+      <stop offset="40.0%" stop-color="#03303B"/>
+      <stop offset="60.0%" stop-color="#022F3A"/>
+      <stop offset="80.0%" stop-color="#022F3A"/>
+      <stop offset="100.0%" stop-color="#022F3A"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#03313D"/>
+      <stop offset="20.0%" stop-color="#033440"/>
+      <stop offset="40.0%" stop-color="#033644"/>
+      <stop offset="60.0%" stop-color="#043947"/>
+      <stop offset="80.0%" stop-color="#043B4B"/>
+      <stop offset="100.0%" stop-color="#043E4E"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#073642"/>
+      <stop offset="20.0%" stop-color="#05333F"/>
+      <stop offset="40.0%" stop-color="#04313C"/>
+      <stop offset="60.0%" stop-color="#022E3A"/>
+      <stop offset="80.0%" stop-color="#012C37"/>
+      <stop offset="100.0%" stop-color="#002934"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#022A35"/>
+      <stop offset="20.0%" stop-color="#022833"/>
+      <stop offset="40.0%" stop-color="#012631"/>
+      <stop offset="60.0%" stop-color="#01252F"/>
+      <stop offset="80.0%" stop-color="#00232D"/>
+      <stop offset="100.0%" stop-color="#00212B"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#2AA198" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#0AA0A1" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#0096BD" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#009CAC" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#268BD2" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-solarized-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-solarized-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#wp-solarized-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#002B36" fill-opacity="0.90" stroke="#194C58" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#073642"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#839496">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#859900">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#839496">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#B58900">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#93A1A1">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#268BD2">OK: solarized (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#002B36" fill-opacity="0.94" stroke="#2AA198" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#2AA198" stroke="#2AA198" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#268BD2"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#B58900">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#93A1A1">id: <tspan fill="#859900">solarized</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#93A1A1">accent: <tspan fill="#2AA198">#2AA198</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#839496">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#002B36" fill-opacity="0.96" stroke="#586E75" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#00212B" stroke="#194C58" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#93A1A1">rofi &gt; <tspan fill="#2AA198">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#2AA198"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#93A1A1">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#93A1A1">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#839496">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#839496">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#002B36" fill-opacity="0.72" stroke="#194C58" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#EEE8D5">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#586E75" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#93A1A1">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#073642"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#859900"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#93A1A1">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#073642"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#B58900"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#93A1A1">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#073642"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#2AA198"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#EEE8D5">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#586E75" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#93A1A1">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#93A1A1">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#93A1A1">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#839496">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#2AA198">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#00212B"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#586E75" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#2AA198" stroke="#2AA198" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#073642" stroke="#586E75" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#EEE8D5">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#00212B" stroke="#00212B" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#839496">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#DC322F" stroke="#DC322F" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#93A1A1"><tspan fill="#859900">WIFI 82%</tspan><tspan fill="#586E75">  |  </tspan><tspan fill="#93A1A1">MEM 3.4G</tspan><tspan fill="#586E75">  |  </tspan><tspan fill="#2AA198">BAT 96%</tspan><tspan fill="#586E75">  |  </tspan>13:40</text>
+</svg>
+  <details class="wb-collapse" data-collapse="stage2-mapping-dark"><summary>i3 &amp; dmenu slot overrides (dark) &mdash; underlined = explicit override</summary><div style="overflow-x:auto;"><div class="strip-label">i3 client classes</div><table class="data"><thead><tr><th>Class</th><th>border</th><th>bg</th><th>text</th><th>indicator</th><th>child_border</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="focused.border: #2AA198 (default)"><span class="tmap-chip" style="background:#2AA198"></span><span>#2AA198</span></span></td><td><span class="tmap-cell" title="focused.bg: #2AA198 (default)"><span class="tmap-chip" style="background:#2AA198"></span><span>#2AA198</span></span></td><td><span class="tmap-cell" title="focused.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td><td><span class="tmap-cell" title="focused.indicator: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="tmap-cell" title="focused.child_border: #2AA198 (default)"><span class="tmap-chip" style="background:#2AA198"></span><span>#2AA198</span></span></td></tr><tr><td>focused_inactive</td><td><span class="tmap-cell" title="focused_inactive.border: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></td><td><span class="tmap-cell" title="focused_inactive.bg: #073642 (default)"><span class="tmap-chip" style="background:#073642"></span><span>#073642</span></span></td><td><span class="tmap-cell" title="focused_inactive.text: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></td><td><span class="tmap-cell" title="focused_inactive.indicator: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="tmap-cell" title="focused_inactive.child_border: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></td></tr><tr><td>unfocused</td><td><span class="tmap-cell" title="unfocused.border: #194C58 (default)"><span class="tmap-chip" style="background:#194C58"></span><span>#194C58</span></span></td><td><span class="tmap-cell" title="unfocused.bg: #073642 (default)"><span class="tmap-chip" style="background:#073642"></span><span>#073642</span></span></td><td><span class="tmap-cell" title="unfocused.text: #839496 (default)"><span class="tmap-chip" style="background:#839496"></span><span>#839496</span></span></td><td><span class="tmap-cell" title="unfocused.indicator: #194C58 (default)"><span class="tmap-chip" style="background:#194C58"></span><span>#194C58</span></span></td><td><span class="tmap-cell" title="unfocused.child_border: #194C58 (default)"><span class="tmap-chip" style="background:#194C58"></span><span>#194C58</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="urgent.border: #DC322F (default)"><span class="tmap-chip" style="background:#DC322F"></span><span>#DC322F</span></span></td><td><span class="tmap-cell" title="urgent.bg: #DC322F (default)"><span class="tmap-chip" style="background:#DC322F"></span><span>#DC322F</span></span></td><td><span class="tmap-cell" title="urgent.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td><td><span class="tmap-cell" title="urgent.indicator: #B58900 (default)"><span class="tmap-chip" style="background:#B58900"></span><span>#B58900</span></span></td><td><span class="tmap-cell" title="urgent.child_border: #DC322F (default)"><span class="tmap-chip" style="background:#DC322F"></span><span>#DC322F</span></span></td></tr><tr><td>placeholder</td><td><span class="tmap-cell" title="placeholder.border: #00212B (default)"><span class="tmap-chip" style="background:#00212B"></span><span>#00212B</span></span></td><td><span class="tmap-cell" title="placeholder.bg: #002B36 (default)"><span class="tmap-chip" style="background:#002B36"></span><span>#002B36</span></span></td><td><span class="tmap-cell" title="placeholder.text: #839496 (default)"><span class="tmap-chip" style="background:#839496"></span><span>#839496</span></span></td><td><span class="tmap-cell" title="placeholder.indicator: #00212B (default)"><span class="tmap-chip" style="background:#00212B"></span><span>#00212B</span></span></td><td><span class="tmap-cell" title="placeholder.child_border: #002B36 (default)"><span class="tmap-chip" style="background:#002B36"></span><span>#002B36</span></span></td></tr></tbody></table><div class="wb-fields" style="margin-bottom:8px;"><span>background: <span class="tmap-cell" title="background: #002B36 (default)"><span class="tmap-chip" style="background:#002B36"></span><span>#002B36</span></span></span><span>bar.bg: <span class="tmap-cell" title="bar.bg: #00212B (default)"><span class="tmap-chip" style="background:#00212B"></span><span>#00212B</span></span></span><span>bar.statusline: <span class="tmap-cell" title="bar.statusline: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></span><span>bar.separator: <span class="tmap-cell" title="bar.separator: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></span></div><div class="strip-label">i3 bar workspaces</div><table class="data"><thead><tr><th>State</th><th>border</th><th>bg</th><th>text</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="bar.focused.border: #2AA198 (default)"><span class="tmap-chip" style="background:#2AA198"></span><span>#2AA198</span></span></td><td><span class="tmap-cell" title="bar.focused.bg: #2AA198 (default)"><span class="tmap-chip" style="background:#2AA198"></span><span>#2AA198</span></span></td><td><span class="tmap-cell" title="bar.focused.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td></tr><tr><td>active</td><td><span class="tmap-cell" title="bar.active.border: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></td><td><span class="tmap-cell" title="bar.active.bg: #073642 (default)"><span class="tmap-chip" style="background:#073642"></span><span>#073642</span></span></td><td><span class="tmap-cell" title="bar.active.text: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td></tr><tr><td>inactive</td><td><span class="tmap-cell" title="bar.inactive.border: #00212B (default)"><span class="tmap-chip" style="background:#00212B"></span><span>#00212B</span></span></td><td><span class="tmap-cell" title="bar.inactive.bg: #00212B (default)"><span class="tmap-chip" style="background:#00212B"></span><span>#00212B</span></span></td><td><span class="tmap-cell" title="bar.inactive.text: #839496 (default)"><span class="tmap-chip" style="background:#839496"></span><span>#839496</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="bar.urgent.border: #DC322F (default)"><span class="tmap-chip" style="background:#DC322F"></span><span>#DC322F</span></span></td><td><span class="tmap-cell" title="bar.urgent.bg: #DC322F (default)"><span class="tmap-chip" style="background:#DC322F"></span><span>#DC322F</span></span></td><td><span class="tmap-cell" title="bar.urgent.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td></tr></tbody></table><div class="strip-label" style="margin-top:8px;">dmenu</div><div class="wb-fields"><span>nb: <span class="tmap-cell" title="nb: #002B36 (default)"><span class="tmap-chip" style="background:#002B36"></span><span>#002B36</span></span></span><span>nf: <span class="tmap-cell" title="nf: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></span><span>sb: <span class="tmap-cell" title="sb: #2AA198 (default)"><span class="tmap-chip" style="background:#2AA198"></span><span>#2AA198</span></span></span><span>sf: <span class="tmap-cell" title="sf: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></span></div></div></details></div><div class="pol-light svg-wrap">  <div class="strip-label">dmenu (light) — nb/nf/sb/sf bar</div>  <div style="margin-bottom:8px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 30" role="img" aria-label="solarized light dmenu preview">
+  <rect x="0" y="0" width="640" height="30" fill="#FDF6E3"/>
+  <rect x="0" y="0" width="62" height="30" fill="#268BD2"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#586E75">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#586E75" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#586E75">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#268BD2"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#586E75">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#586E75">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#586E75">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#586E75">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#586E75">&lt; &gt;</text>
+</svg>
+</div>  <div class="strip-label">Mini i3 desktop (light) — waves wallpaper, tiled windows, Rofi, Conky, i3bar</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="solarized light i3 desktop preview">
+<defs>
+    <linearGradient id="wp-solarized-light-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#FFF8E6"/>
+      <stop offset="20.0%" stop-color="#FDF6E4"/>
+      <stop offset="40.0%" stop-color="#FBF4E2"/>
+      <stop offset="60.0%" stop-color="#F8F2DF"/>
+      <stop offset="80.0%" stop-color="#F6F0DD"/>
+      <stop offset="100.0%" stop-color="#F4EEDB"/>
+    </linearGradient>
+    <radialGradient id="wp-solarized-light-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#BBD4AF" stop-opacity="0.1100"/>
+      <stop offset="16.7%" stop-color="#BBD4AF" stop-opacity="0.1026"/>
+      <stop offset="33.3%" stop-color="#BBD4AF" stop-opacity="0.0825"/>
+      <stop offset="50.0%" stop-color="#BBD4AF" stop-opacity="0.0550"/>
+      <stop offset="66.7%" stop-color="#BBD4AF" stop-opacity="0.0275"/>
+      <stop offset="83.3%" stop-color="#BBD4AF" stop-opacity="0.0074"/>
+      <stop offset="100.0%" stop-color="#BBD4AF" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="wp-solarized-light-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#F9F3E0"/>
+      <stop offset="20.0%" stop-color="#F7F1DE"/>
+      <stop offset="40.0%" stop-color="#F5EFDC"/>
+      <stop offset="60.0%" stop-color="#F2ECD9"/>
+      <stop offset="80.0%" stop-color="#F0EAD7"/>
+      <stop offset="100.0%" stop-color="#EEE8D5"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-light-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#F1EBD8"/>
+      <stop offset="20.0%" stop-color="#EEE9D4"/>
+      <stop offset="40.0%" stop-color="#EAE6D1"/>
+      <stop offset="60.0%" stop-color="#E7E4CD"/>
+      <stop offset="80.0%" stop-color="#E4E1C9"/>
+      <stop offset="100.0%" stop-color="#E0DFC6"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-light-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#EEE8D5"/>
+      <stop offset="20.0%" stop-color="#EFE9D6"/>
+      <stop offset="40.0%" stop-color="#F1EAD7"/>
+      <stop offset="60.0%" stop-color="#F2ECD9"/>
+      <stop offset="80.0%" stop-color="#F4EDDA"/>
+      <stop offset="100.0%" stop-color="#F5EEDB"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-light-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#F2ECD9"/>
+      <stop offset="20.0%" stop-color="#F0EAD7"/>
+      <stop offset="40.0%" stop-color="#EEE8D5"/>
+      <stop offset="60.0%" stop-color="#EBE5D3"/>
+      <stop offset="80.0%" stop-color="#E9E3D1"/>
+      <stop offset="100.0%" stop-color="#E7E1CF"/>
+    </linearGradient>
+    <linearGradient id="wp-solarized-light-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#268BD2" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#2587CC" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#2179B6" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#2381C3" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#1E6FA8" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-solarized-light-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-solarized-light-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-light-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-light-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-light-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-solarized-light-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#wp-solarized-light-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.18"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#FDF6E3" fill-opacity="0.90" stroke="#DDD6C1" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#F5EFDC"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#5F747C">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#5F7000">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#5F747C">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#8A6800">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#586E75">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#1D7A73">OK: solarized (light)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#FDF6E3" fill-opacity="0.94" stroke="#268BD2" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#268BD2" stroke="#268BD2" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#1D7A73"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#6C71C4">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#586E75">id: <tspan fill="#5F7000">solarized</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#586E75">accent: <tspan fill="#268BD2">#268BD2</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#5F747C">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#FDF6E3" fill-opacity="0.96" stroke="#93A1A1" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#EEE8D5" stroke="#DDD6C1" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#586E75">rofi &gt; <tspan fill="#268BD2">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#268BD2"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#586E75">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#586E75">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#5F747C">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#5F747C">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#FDF6E3" fill-opacity="0.72" stroke="#DDD6C1" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#073642">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#93A1A1" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#586E75">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#F5EFDC"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#5F7000"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#586E75">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#F5EFDC"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#8A6800"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#586E75">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#F5EFDC"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#268BD2"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#073642">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#93A1A1" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#586E75">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#586E75">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#586E75">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#5F747C">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#268BD2">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#EEE8D5"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#93A1A1" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#268BD2" stroke="#268BD2" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#EEE8D5" stroke="#93A1A1" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#073642">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#EEE8D5" stroke="#EEE8D5" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#5F747C">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#C42926" stroke="#C42926" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#586E75"><tspan fill="#5F7000">WIFI 82%</tspan><tspan fill="#93A1A1">  |  </tspan><tspan fill="#586E75">MEM 3.4G</tspan><tspan fill="#93A1A1">  |  </tspan><tspan fill="#268BD2">BAT 96%</tspan><tspan fill="#93A1A1">  |  </tspan>13:40</text>
+</svg>
+  <details class="wb-collapse" data-collapse="stage2-mapping-light"><summary>i3 &amp; dmenu slot overrides (light) &mdash; underlined = explicit override</summary><div style="overflow-x:auto;"><div class="strip-label">i3 client classes</div><table class="data"><thead><tr><th>Class</th><th>border</th><th>bg</th><th>text</th><th>indicator</th><th>child_border</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="focused.border: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="tmap-cell" title="focused.bg: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="tmap-cell" title="focused.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td><td><span class="tmap-cell" title="focused.indicator: #1D7A73 (default)"><span class="tmap-chip" style="background:#1D7A73"></span><span>#1D7A73</span></span></td><td><span class="tmap-cell" title="focused.child_border: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td></tr><tr><td>focused_inactive</td><td><span class="tmap-cell" title="focused_inactive.border: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></td><td><span class="tmap-cell" title="focused_inactive.bg: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="tmap-cell" title="focused_inactive.text: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></td><td><span class="tmap-cell" title="focused_inactive.indicator: #1D7A73 (default)"><span class="tmap-chip" style="background:#1D7A73"></span><span>#1D7A73</span></span></td><td><span class="tmap-cell" title="focused_inactive.child_border: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></td></tr><tr><td>unfocused</td><td><span class="tmap-cell" title="unfocused.border: #DDD6C1 (default)"><span class="tmap-chip" style="background:#DDD6C1"></span><span>#DDD6C1</span></span></td><td><span class="tmap-cell" title="unfocused.bg: #F5EFDC (default)"><span class="tmap-chip" style="background:#F5EFDC"></span><span>#F5EFDC</span></span></td><td><span class="tmap-cell" title="unfocused.text: #5F747C (default)"><span class="tmap-chip" style="background:#5F747C"></span><span>#5F747C</span></span></td><td><span class="tmap-cell" title="unfocused.indicator: #DDD6C1 (default)"><span class="tmap-chip" style="background:#DDD6C1"></span><span>#DDD6C1</span></span></td><td><span class="tmap-cell" title="unfocused.child_border: #DDD6C1 (default)"><span class="tmap-chip" style="background:#DDD6C1"></span><span>#DDD6C1</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="urgent.border: #C42926 (default)"><span class="tmap-chip" style="background:#C42926"></span><span>#C42926</span></span></td><td><span class="tmap-cell" title="urgent.bg: #C42926 (default)"><span class="tmap-chip" style="background:#C42926"></span><span>#C42926</span></span></td><td><span class="tmap-cell" title="urgent.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td><td><span class="tmap-cell" title="urgent.indicator: #8A6800 (default)"><span class="tmap-chip" style="background:#8A6800"></span><span>#8A6800</span></span></td><td><span class="tmap-cell" title="urgent.child_border: #C42926 (default)"><span class="tmap-chip" style="background:#C42926"></span><span>#C42926</span></span></td></tr><tr><td>placeholder</td><td><span class="tmap-cell" title="placeholder.border: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="tmap-cell" title="placeholder.bg: #FDF6E3 (default)"><span class="tmap-chip" style="background:#FDF6E3"></span><span>#FDF6E3</span></span></td><td><span class="tmap-cell" title="placeholder.text: #5F747C (default)"><span class="tmap-chip" style="background:#5F747C"></span><span>#5F747C</span></span></td><td><span class="tmap-cell" title="placeholder.indicator: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="tmap-cell" title="placeholder.child_border: #FDF6E3 (default)"><span class="tmap-chip" style="background:#FDF6E3"></span><span>#FDF6E3</span></span></td></tr></tbody></table><div class="wb-fields" style="margin-bottom:8px;"><span>background: <span class="tmap-cell" title="background: #FDF6E3 (default)"><span class="tmap-chip" style="background:#FDF6E3"></span><span>#FDF6E3</span></span></span><span>bar.bg: <span class="tmap-cell" title="bar.bg: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></span><span>bar.statusline: <span class="tmap-cell" title="bar.statusline: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></span><span>bar.separator: <span class="tmap-cell" title="bar.separator: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></span></div><div class="strip-label">i3 bar workspaces</div><table class="data"><thead><tr><th>State</th><th>border</th><th>bg</th><th>text</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="bar.focused.border: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="tmap-cell" title="bar.focused.bg: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></td><td><span class="tmap-cell" title="bar.focused.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td></tr><tr><td>active</td><td><span class="tmap-cell" title="bar.active.border: #93A1A1 (default)"><span class="tmap-chip" style="background:#93A1A1"></span><span>#93A1A1</span></span></td><td><span class="tmap-cell" title="bar.active.bg: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="tmap-cell" title="bar.active.text: #073642 (default)"><span class="tmap-chip" style="background:#073642"></span><span>#073642</span></span></td></tr><tr><td>inactive</td><td><span class="tmap-cell" title="bar.inactive.border: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="tmap-cell" title="bar.inactive.bg: #EEE8D5 (default)"><span class="tmap-chip" style="background:#EEE8D5"></span><span>#EEE8D5</span></span></td><td><span class="tmap-cell" title="bar.inactive.text: #5F747C (default)"><span class="tmap-chip" style="background:#5F747C"></span><span>#5F747C</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="bar.urgent.border: #C42926 (default)"><span class="tmap-chip" style="background:#C42926"></span><span>#C42926</span></span></td><td><span class="tmap-cell" title="bar.urgent.bg: #C42926 (default)"><span class="tmap-chip" style="background:#C42926"></span><span>#C42926</span></span></td><td><span class="tmap-cell" title="bar.urgent.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td></tr></tbody></table><div class="strip-label" style="margin-top:8px;">dmenu</div><div class="wb-fields"><span>nb: <span class="tmap-cell" title="nb: #FDF6E3 (default)"><span class="tmap-chip" style="background:#FDF6E3"></span><span>#FDF6E3</span></span></span><span>nf: <span class="tmap-cell" title="nf: #586E75 (default)"><span class="tmap-chip" style="background:#586E75"></span><span>#586E75</span></span></span><span>sb: <span class="tmap-cell" title="sb: #268BD2 (default)"><span class="tmap-chip" style="background:#268BD2"></span><span>#268BD2</span></span></span><span>sf: <span class="tmap-cell" title="sf: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></span></div></div></details></div></div>
+<div class="spec-pane" data-spec-pane="editor"><div class="pol-dark">  <div class="strip-label">Vim + Airline + Tmux (dark) — toggle $VIM_THEME_BG above</div>  <div class="editor-box">  <div class="vim-body" style="background:#002B36;color:#93A1A1"><span style="color:#839496;font-style:italic"># Chauvet semantic Vim + Airline + Tmux specimen</span>
+<span style="color:#B58900">def</span> <span style="color:#B58900">render_theme</span>(<span style="color:#2AA198">theme_id</span>: <span style="color:#268BD2">str</span> = <span style="color:#859900">"solarized"</span>) -&gt; <span style="color:#268BD2">dict</span>:
+    <span style="color:#B58900">return</span> {
+        <span style="color:#859900">"polarity"</span>: <span style="color:#859900">"dark"</span>,
+        <span style="color:#859900">"contrast"</span>: <span style="color:#268BD2">11.8</span>,
+        <span style="color:#859900">"ok"</span>: <span style="color:#268BD2">True</span>,
+        <span style="color:#2AA198;text-decoration:underline">TODO</span>: <span style="color:#DC322F">"check syntax"</span>,
+    }
+</div>  <div class="bar-row" style="background:#00212B;color:#93A1A1">    <div class="bar-chips">      <span class="bar-chip" style="background:#2AA198;color:#111111">NORMAL</span>      <span class="bar-chip" style="background:#268BD2;color:#111111">INSERT</span>      <span class="bar-chip" style="background:#B58900;color:#111111">VISUAL</span>      <span class="bar-chip" style="background:#DC322F;color:#FFFFFF">REPLACE</span>      <span class="bar-chip" style="background:#073642;color:#93A1A1">airline</span>    </div>    <span style="color:#839496">utf-8 &middot; python &middot; Ln 1</span>  </div>  <div class="bar-row" style="background:#073642;color:#839496;border-top:1px solid #194C58">    <div class="bar-chips">      <span class="bar-chip" style="background:#2AA198;color:#111111">0:sh</span>      <span class="bar-chip" style="background:#00212B;color:#839496">1:vim</span>      <span class="bar-chip" style="background:#073642;color:#B58900">2:logs*</span>    </div>    <span style="color:#859900">tmux</span>    <span style="color:#839496">solarized/dark</span>  </div></div></div><div class="pol-light">  <div class="strip-label">Vim + Airline + Tmux (light) — toggle $VIM_THEME_BG above</div>  <div class="editor-box">  <div class="vim-body" style="background:#FDF6E3;color:#586E75"><span style="color:#5F747C;font-style:italic"># Chauvet semantic Vim + Airline + Tmux specimen</span>
+<span style="color:#6C71C4">def</span> <span style="color:#8A6800">render_theme</span>(<span style="color:#268BD2">theme_id</span>: <span style="color:#1D7A73">str</span> = <span style="color:#5F7000">"solarized"</span>) -&gt; <span style="color:#1D7A73">dict</span>:
+    <span style="color:#6C71C4">return</span> {
+        <span style="color:#5F7000">"polarity"</span>: <span style="color:#5F7000">"light"</span>,
+        <span style="color:#5F7000">"contrast"</span>: <span style="color:#1E6FA8">11.8</span>,
+        <span style="color:#5F7000">"ok"</span>: <span style="color:#1D7A73">True</span>,
+        <span style="color:#268BD2;text-decoration:underline">TODO</span>: <span style="color:#C42926">"check syntax"</span>,
+    }
+</div>  <div class="bar-row" style="background:#EEE8D5;color:#586E75">    <div class="bar-chips">      <span class="bar-chip" style="background:#268BD2;color:#111111">NORMAL</span>      <span class="bar-chip" style="background:#1E6FA8;color:#FFFFFF">INSERT</span>      <span class="bar-chip" style="background:#8A6800;color:#FFFFFF">VISUAL</span>      <span class="bar-chip" style="background:#C42926;color:#FFFFFF">REPLACE</span>      <span class="bar-chip" style="background:#EEE8D5;color:#586E75">airline</span>    </div>    <span style="color:#5F747C">utf-8 &middot; python &middot; Ln 1</span>  </div>  <div class="bar-row" style="background:#F5EFDC;color:#5F747C;border-top:1px solid #DDD6C1">    <div class="bar-chips">      <span class="bar-chip" style="background:#268BD2;color:#111111">0:sh</span>      <span class="bar-chip" style="background:#EEE8D5;color:#5F747C">1:vim</span>      <span class="bar-chip" style="background:#F5EFDC;color:#8A6800">2:logs*</span>    </div>    <span style="color:#5F7000">tmux</span>    <span style="color:#5F747C">solarized/light</span>  </div></div></div></div>
+<div class="spec-pane" data-spec-pane="dashlets"><div class="pol-dark svg-wrap">  <div class="strip-label">X11 dashlets (dark) — xosview, xclock, oclock, xload</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" role="img" aria-label="X11 dashlets preview (dark)">
+  <rect x="0" y="0" width="640" height="130" rx="8" fill="#073642"/>
+  <rect x="16" y="14" width="208" height="102" rx="4" fill="#002B36" stroke="none"/>
+  <text x="26" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#839496">xosview</text>
+  <text x="26" y="52" font-family="monospace" font-size="8.5" font-weight="700" fill="#2AA198">LOAD</text>
+  <rect x="64" y="44" width="148" height="9" fill="#073642" stroke="#586E75" stroke-width="0.6"/>
+  <rect x="64" y="44" width="28" height="9" fill="#859900"/>
+  <rect x="92" y="44" width="16" height="9" fill="#B58900"/>
+  <rect x="108" y="44" width="6" height="9" fill="#DC322F"/>
+  <text x="26" y="69" font-family="monospace" font-size="8.5" font-weight="700" fill="#2AA198">CPU</text>
+  <rect x="64" y="61" width="148" height="9" fill="#073642" stroke="#586E75" stroke-width="0.6"/>
+  <rect x="64" y="61" width="38" height="9" fill="#B58900"/>
+  <rect x="102" y="61" width="18" height="9" fill="#DC322F"/>
+  <rect x="120" y="61" width="14" height="9" fill="#839496"/>
+  <text x="26" y="86" font-family="monospace" font-size="8.5" font-weight="700" fill="#2AA198">MEM</text>
+  <rect x="64" y="78" width="148" height="9" fill="#073642" stroke="#586E75" stroke-width="0.6"/>
+  <rect x="64" y="78" width="48" height="9" fill="#B58900"/>
+  <rect x="112" y="78" width="20" height="9" fill="#839496"/>
+  <rect x="132" y="78" width="24" height="9" fill="#93A1A1"/>
+  <rect x="156" y="78" width="16" height="9" fill="#859900"/>
+  <text x="26" y="103" font-family="monospace" font-size="8.5" font-weight="700" fill="#2AA198">NET</text>
+  <rect x="64" y="95" width="148" height="9" fill="#073642" stroke="#586E75" stroke-width="0.6"/>
+  <rect x="64" y="95" width="22" height="9" fill="#B58900"/>
+  <rect x="86" y="95" width="34" height="9" fill="#268BD2"/>
+  <rect x="242" y="14" width="104" height="102" rx="4" fill="#002B36" stroke="#194C58" stroke-width="1"/>
+  <circle cx="294.0" cy="65.0" r="40.0" fill="#002B36" stroke="#839496" stroke-width="1.2"/>
+  <line x1="294.0" y1="31.0" x2="294.0" y2="26.0" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="311.0" y1="35.6" x2="313.5" y2="31.2" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="323.4" y1="48.0" x2="327.8" y2="45.5" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="328.0" y1="65.0" x2="333.0" y2="65.0" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="323.4" y1="82.0" x2="327.8" y2="84.5" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="311.0" y1="94.4" x2="313.5" y2="98.8" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="294.0" y1="99.0" x2="294.0" y2="104.0" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="277.0" y1="94.4" x2="274.5" y2="98.8" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="264.6" y1="82.0" x2="260.2" y2="84.5" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="260.0" y1="65.0" x2="255.0" y2="65.0" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="264.6" y1="48.0" x2="260.2" y2="45.5" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="277.0" y1="35.6" x2="274.5" y2="31.2" stroke="#93A1A1" stroke-width="1.6"/>
+  <line x1="294.0" y1="65.0" x2="279.0" y2="51.0" stroke="#2AA198" stroke-width="3" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="314.0" y2="47.0" stroke="#2AA198" stroke-width="2" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="306.0" y2="91.0" stroke="#B58900" stroke-width="1.1"/>
+  <circle cx="294.0" cy="65.0" r="2.5" fill="#DC322F"/>
+  <text x="294.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#839496">xclock</text>
+  <rect x="362" y="14" width="104" height="102" rx="4" fill="#002B36" stroke="#194C58" stroke-width="1"/>
+  <circle cx="414.0" cy="65.0" r="38.0" fill="#002B36" stroke="#194C58" stroke-width="5"/>
+  <polygon points="414.0,33.0 410.0,41.0 418.0,41.0" fill="#268BD2"/>
+  <line x1="414.0" y1="65.0" x2="402.0" y2="51.0" stroke="#B58900" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="414.0" y1="65.0" x2="432.0" y2="49.0" stroke="#2AA198" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="414.0" cy="65.0" r="3" fill="#268BD2"/>
+  <text x="414.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#839496">oclock</text>
+  <rect x="482" y="14" width="142" height="102" rx="4" fill="#00212B" stroke="#194C58" stroke-width="1"/>
+  <text x="492" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#839496">xload</text>
+  <line x1="490" y1="50" x2="616" y2="50" stroke="#839496" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="74" x2="616" y2="74" stroke="#839496" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="98" x2="616" y2="98" stroke="#839496" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <rect x="492" y="90" width="4" height="14" fill="#268BD2" opacity="0.88"/>
+  <rect x="498" y="86" width="4" height="18" fill="#268BD2" opacity="0.88"/>
+  <rect x="504" y="82" width="4" height="22" fill="#268BD2" opacity="0.88"/>
+  <rect x="510" y="88" width="4" height="16" fill="#268BD2" opacity="0.88"/>
+  <rect x="516" y="76" width="4" height="28" fill="#268BD2" opacity="0.88"/>
+  <rect x="522" y="66" width="4" height="38" fill="#268BD2" opacity="0.88"/>
+  <rect x="528" y="58" width="4" height="46" fill="#268BD2" opacity="0.88"/>
+  <rect x="534" y="70" width="4" height="34" fill="#268BD2" opacity="0.88"/>
+  <rect x="540" y="80" width="4" height="24" fill="#268BD2" opacity="0.88"/>
+  <rect x="546" y="74" width="4" height="30" fill="#268BD2" opacity="0.88"/>
+  <rect x="552" y="52" width="4" height="52" fill="#268BD2" opacity="0.88"/>
+  <rect x="558" y="44" width="4" height="60" fill="#268BD2" opacity="0.88"/>
+  <rect x="564" y="60" width="4" height="44" fill="#268BD2" opacity="0.88"/>
+  <rect x="570" y="68" width="4" height="36" fill="#268BD2" opacity="0.88"/>
+  <rect x="576" y="76" width="4" height="28" fill="#268BD2" opacity="0.88"/>
+  <rect x="582" y="72" width="4" height="32" fill="#268BD2" opacity="0.88"/>
+  <rect x="588" y="64" width="4" height="40" fill="#268BD2" opacity="0.88"/>
+  <rect x="594" y="78" width="4" height="26" fill="#268BD2" opacity="0.88"/>
+  <rect x="600" y="84" width="4" height="20" fill="#268BD2" opacity="0.88"/>
+  <rect x="606" y="80" width="4" height="24" fill="#268BD2" opacity="0.88"/>
+  <line x1="490" y1="104" x2="616" y2="104" stroke="#586E75" stroke-width="1"/>
+</svg>
+</div><div class="pol-light svg-wrap">  <div class="strip-label">X11 dashlets (light) — xosview, xclock, oclock, xload</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" role="img" aria-label="X11 dashlets preview (light)">
+  <rect x="0" y="0" width="640" height="130" rx="8" fill="#F5EFDC"/>
+  <rect x="16" y="14" width="208" height="102" rx="4" fill="#FDF6E3" stroke="none"/>
+  <text x="26" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#5F747C">xosview</text>
+  <text x="26" y="52" font-family="monospace" font-size="8.5" font-weight="700" fill="#268BD2">LOAD</text>
+  <rect x="64" y="44" width="148" height="9" fill="#F5EFDC" stroke="#93A1A1" stroke-width="0.6"/>
+  <rect x="64" y="44" width="28" height="9" fill="#5F7000"/>
+  <rect x="92" y="44" width="16" height="9" fill="#8A6800"/>
+  <rect x="108" y="44" width="6" height="9" fill="#C42926"/>
+  <text x="26" y="69" font-family="monospace" font-size="8.5" font-weight="700" fill="#268BD2">CPU</text>
+  <rect x="64" y="61" width="148" height="9" fill="#F5EFDC" stroke="#93A1A1" stroke-width="0.6"/>
+  <rect x="64" y="61" width="38" height="9" fill="#8A6800"/>
+  <rect x="102" y="61" width="18" height="9" fill="#C42926"/>
+  <rect x="120" y="61" width="14" height="9" fill="#5F747C"/>
+  <text x="26" y="86" font-family="monospace" font-size="8.5" font-weight="700" fill="#268BD2">MEM</text>
+  <rect x="64" y="78" width="148" height="9" fill="#F5EFDC" stroke="#93A1A1" stroke-width="0.6"/>
+  <rect x="64" y="78" width="48" height="9" fill="#8A6800"/>
+  <rect x="112" y="78" width="20" height="9" fill="#5F747C"/>
+  <rect x="132" y="78" width="24" height="9" fill="#586E75"/>
+  <rect x="156" y="78" width="16" height="9" fill="#5F7000"/>
+  <text x="26" y="103" font-family="monospace" font-size="8.5" font-weight="700" fill="#268BD2">NET</text>
+  <rect x="64" y="95" width="148" height="9" fill="#F5EFDC" stroke="#93A1A1" stroke-width="0.6"/>
+  <rect x="64" y="95" width="22" height="9" fill="#8A6800"/>
+  <rect x="86" y="95" width="34" height="9" fill="#1D7A73"/>
+  <rect x="242" y="14" width="104" height="102" rx="4" fill="#FDF6E3" stroke="#DDD6C1" stroke-width="1"/>
+  <circle cx="294.0" cy="65.0" r="40.0" fill="#FDF6E3" stroke="#5F747C" stroke-width="1.2"/>
+  <line x1="294.0" y1="31.0" x2="294.0" y2="26.0" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="311.0" y1="35.6" x2="313.5" y2="31.2" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="323.4" y1="48.0" x2="327.8" y2="45.5" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="328.0" y1="65.0" x2="333.0" y2="65.0" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="323.4" y1="82.0" x2="327.8" y2="84.5" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="311.0" y1="94.4" x2="313.5" y2="98.8" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="294.0" y1="99.0" x2="294.0" y2="104.0" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="277.0" y1="94.4" x2="274.5" y2="98.8" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="264.6" y1="82.0" x2="260.2" y2="84.5" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="260.0" y1="65.0" x2="255.0" y2="65.0" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="264.6" y1="48.0" x2="260.2" y2="45.5" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="277.0" y1="35.6" x2="274.5" y2="31.2" stroke="#586E75" stroke-width="1.6"/>
+  <line x1="294.0" y1="65.0" x2="279.0" y2="51.0" stroke="#268BD2" stroke-width="3" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="314.0" y2="47.0" stroke="#268BD2" stroke-width="2" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="306.0" y2="91.0" stroke="#8A6800" stroke-width="1.1"/>
+  <circle cx="294.0" cy="65.0" r="2.5" fill="#C42926"/>
+  <text x="294.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#5F747C">xclock</text>
+  <rect x="362" y="14" width="104" height="102" rx="4" fill="#FDF6E3" stroke="#DDD6C1" stroke-width="1"/>
+  <circle cx="414.0" cy="65.0" r="38.0" fill="#FDF6E3" stroke="#DDD6C1" stroke-width="5"/>
+  <polygon points="414.0,33.0 410.0,41.0 418.0,41.0" fill="#1E6FA8"/>
+  <line x1="414.0" y1="65.0" x2="402.0" y2="51.0" stroke="#8A6800" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="414.0" y1="65.0" x2="432.0" y2="49.0" stroke="#268BD2" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="414.0" cy="65.0" r="3" fill="#1E6FA8"/>
+  <text x="414.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#5F747C">oclock</text>
+  <rect x="482" y="14" width="142" height="102" rx="4" fill="#EEE8D5" stroke="#DDD6C1" stroke-width="1"/>
+  <text x="492" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#5F747C">xload</text>
+  <line x1="490" y1="50" x2="616" y2="50" stroke="#5F747C" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="74" x2="616" y2="74" stroke="#5F747C" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="98" x2="616" y2="98" stroke="#5F747C" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <rect x="492" y="90" width="4" height="14" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="498" y="86" width="4" height="18" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="504" y="82" width="4" height="22" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="510" y="88" width="4" height="16" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="516" y="76" width="4" height="28" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="522" y="66" width="4" height="38" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="528" y="58" width="4" height="46" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="534" y="70" width="4" height="34" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="540" y="80" width="4" height="24" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="546" y="74" width="4" height="30" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="552" y="52" width="4" height="52" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="558" y="44" width="4" height="60" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="564" y="60" width="4" height="44" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="570" y="68" width="4" height="36" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="576" y="76" width="4" height="28" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="582" y="72" width="4" height="32" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="588" y="64" width="4" height="40" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="594" y="78" width="4" height="26" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="600" y="84" width="4" height="20" fill="#1E6FA8" opacity="0.88"/>
+  <rect x="606" y="80" width="4" height="24" fill="#1E6FA8" opacity="0.88"/>
+  <line x1="490" y1="104" x2="616" y2="104" stroke="#93A1A1" stroke-width="1"/>
+</svg>
+</div></div>
+<div class="spec-pane" data-spec-pane="configs"><div class="pol-dark">  <div class="strip-label">Generated desktop configs (dark)</div>  <div data-tab-group>  <div class="tabs"><button class="ctrl mini active" type="button" data-tab="dark-0">Xresources.theme</button><button class="ctrl mini" type="button" data-tab="dark-1">i3-colors.conf</button><button class="ctrl mini" type="button" data-tab="dark-2">dmenu.sh</button><button class="ctrl mini" type="button" data-tab="dark-3">tmux-colors.conf</button><button class="ctrl mini" type="button" data-tab="dark-4">pywal.json</button><button class="ctrl mini" type="button" data-tab="dark-5">conky-colors.lua</button><button class="ctrl mini" type="button" data-tab="dark-6">colors.sh</button><button class="ctrl mini" type="button" data-tab="dark-7">rofi-colors.rasi</button><button class="ctrl mini" type="button" data-tab="dark-8">vim-colors.vim</button><button class="ctrl mini" type="button" data-tab="dark-9">vim-airline.vim</button></div>  <div class="tab-pane active" data-pane="dark-0">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-0">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-0">! Generated by chauvet-tk export desktop (solarized / dark)
+! Theme: Solarized v1.0.0
+
+#define Color0  #00212B
+#define Color1  #DC322F
+#define Color2  #859900
+#define Color3  #B58900
+#define Color4  #268BD2
+#define Color5  #B58900
+#define Color6  #2AA198
+#define Color7  #93A1A1
+#define Color8  #586E75
+#define Color9  #F95048
+#define Color10 #9DB232
+#define Color11 #CFA232
+#define Color12 #45A4ED
+#define Color13 #CFA232
+#define Color14 #4ABAB1
+#define Color15 #EEE8D5
+#define ColorBg #002B36
+#define ColorFg #93A1A1
+#define backgroundColor #002B36
+#define foregroundColor #93A1A1
+#define cursorColor #2AA198
+
+*.foreground: ColorFg
+*.background: ColorBg
+*.cursorColor: cursorColor
+XTerm*Foreground: ColorFg
+XTerm*Background: ColorBg
+*.color0: Color0
+*.color1: Color1
+*.color2: Color2
+*.color3: Color3
+*.color4: Color4
+*.color5: Color5
+*.color6: Color6
+*.color7: Color7
+*.color8: Color8
+*.color9: Color9
+*.color10: Color10
+*.color11: Color11
+*.color12: Color12
+*.color13: Color13
+*.color14: Color14
+*.color15: Color15
+
+! i3wm resources (consumed by set_from_resource in i3 config)
+i3wm.background: #00212B
+i3wm.foreground: #EEE8D5
+i3wm.bar-background: #00212B
+i3wm.bar-separator: #586E75
+i3wm.bar.background: #00212B
+i3wm.bar.statusline: #93A1A1
+i3wm.bar.separator: #586E75
+i3wm.bar.focus.bd: #2AA198
+i3wm.bar.focus.bg: #2AA198
+i3wm.bar.focus.fg: #111111
+i3wm.bar.active.bd: #586E75
+i3wm.bar.active.bg: #073642
+i3wm.bar.active.fg: #EEE8D5
+i3wm.bar.inactive.bd: #00212B
+i3wm.bar.inactive.bg: #00212B
+i3wm.bar.inactive.fg: #839496
+i3wm.bar.urgent.bd: #DC322F
+i3wm.bar.urgent.bg: #DC322F
+i3wm.bar.urgent.fg: #FFFFFF
+i3wm.color00: #2AA198
+i3wm.color01: #073642
+i3wm.color02: #268BD2
+i3wm.color03: #073642
+i3wm.color04: #194C58
+i3wm.color05: #586E75
+i3wm.color06: #00212B
+i3wm.color07: #839496
+i3wm.color08: #073642
+i3wm.color09: #DC322F
+i3wm.color10: #DC322F
+i3wm.color11: #073642
+i3wm.color12: #586E75
+i3wm.color13: #DC322F
+i3wm.color14: #B58900
+i3wm.color15: #2AA198
+i3wm.color16: #B58900
+i3wm.color17: #B58900
+i3wm.color18: #002B36
+i3wm.color19: #859900
+i3wm.color20: #93A1A1
+
+! i3-nice-gui
+i3-nice-gui.title.background: #073642
+i3-nice-gui.title.foreground: #EEE8D5
+i3-nice-gui.title.borderColor: #586E75
+
+! xmenu
+xmenu*foreground: #93A1A1
+xmenu*background: #002B36
+XMenu.background: #002B36
+XMenu.foreground: #93A1A1
+XMenu.activeBackground: #2AA198
+XMenu.activeForeground: #111111
+XMenu.separatorColor: #194C58
+XMenu.borderColor: #586E75
+
+! xosview (XOsview* matches any -name instance; xosview* overrides app-defaults)
+XOsview*borderwidth: 0
+XOsview*borderColor: #002B36
+XOsview*foreground: #586E75
+XOsview*background: #002B36
+XOsview*meterLabelColor: #2AA198
+XOsview*usedLabelColor: #839496
+XOsview*loadProcColor: #859900
+XOsview*loadWarnColor: #B58900
+XOsview*loadCritColor: #DC322F
+XOsview*loadIdleColor: #073642
+XOsview*cpuUserColor: #B58900
+XOsview*cpuSystemColor: #DC322F
+XOsview*cpuWaitColor: #839496
+XOsview*cpuFreeColor: #073642
+XOsview*memUsedColor: #B58900
+XOsview*memBufferColor: #839496
+XOsview*memCacheColor: #93A1A1
+XOsview*memFreeColor: #859900
+XOsview*memSlabColor: #268BD2
+XOsview*swapUsedColor: #2AA198
+XOsview*swapFreeColor: #073642
+XOsview*pageInColor: #859900
+XOsview*pageOutColor: #268BD2
+XOsview*pageIdleColor: #073642
+XOsview*netInColor: #B58900
+XOsview*netOutColor: #268BD2
+XOsview*netBackground: #073642
+XOsview*intOnColor: #DC322F
+XOsview*intOffColor: #859900
+XOsview*intBackground: #073642
+XOsview*irqrateUsedColor: #268BD2
+XOsview*irqrateIdleColor: #073642
+XOsview*lmstempActColor: #2AA198
+XOsview*lmstempHighColor: #DC322F
+XOsview*lmstempIdleColor: #073642
+XOsview*acpitempActColor: #2AA198
+XOsview*acpitempHighColor: #DC322F
+XOsview*acpitempIdleColor: #073642
+XOsview*coretempActColor: #2AA198
+XOsview*coretempHighColor: #DC322F
+XOsview*coretempIdleColor: #073642
+XOsview*PoorQualityColor: #DC322F
+XOsview*FairQualityColor: #B58900
+XOsview*GoodQualityColor: #859900
+XOsview*wirelessUsedColor: #268BD2
+XOsview*diskInColor: #B58900
+XOsview*diskOutColor: #859900
+XOsview*diskIdleColor: #073642
+XOsview*diskWriteColor: #DC322F
+XOsview*diskReadColor: #268BD2
+xosview*borderwidth: 0
+xosview*borderColor: #002B36
+xosview*foreground: #586E75
+xosview*background: #002B36
+xosview*meterLabelColor: #2AA198
+xosview*usedLabelColor: #839496
+xosview*loadProcColor: #859900
+xosview*loadWarnColor: #B58900
+xosview*loadCritColor: #DC322F
+xosview*loadIdleColor: #073642
+xosview*cpuUserColor: #B58900
+xosview*cpuSystemColor: #DC322F
+xosview*cpuWaitColor: #839496
+xosview*cpuFreeColor: #073642
+xosview*memUsedColor: #B58900
+xosview*memBufferColor: #839496
+xosview*memCacheColor: #93A1A1
+xosview*memFreeColor: #859900
+xosview*memSlabColor: #268BD2
+xosview*swapUsedColor: #2AA198
+xosview*swapFreeColor: #073642
+xosview*pageInColor: #859900
+xosview*pageOutColor: #268BD2
+xosview*pageIdleColor: #073642
+xosview*netInColor: #B58900
+xosview*netOutColor: #268BD2
+xosview*netBackground: #073642
+xosview*intOnColor: #DC322F
+xosview*intOffColor: #859900
+xosview*intBackground: #073642
+xosview*irqrateUsedColor: #268BD2
+xosview*irqrateIdleColor: #073642
+xosview*lmstempActColor: #2AA198
+xosview*lmstempHighColor: #DC322F
+xosview*lmstempIdleColor: #073642
+xosview*acpitempActColor: #2AA198
+xosview*acpitempHighColor: #DC322F
+xosview*acpitempIdleColor: #073642
+xosview*coretempActColor: #2AA198
+xosview*coretempHighColor: #DC322F
+xosview*coretempIdleColor: #073642
+xosview*PoorQualityColor: #DC322F
+xosview*FairQualityColor: #B58900
+xosview*GoodQualityColor: #859900
+xosview*wirelessUsedColor: #268BD2
+xosview*diskInColor: #B58900
+xosview*diskOutColor: #859900
+xosview*diskIdleColor: #073642
+xosview*diskWriteColor: #DC322F
+xosview*diskReadColor: #268BD2
+
+! dmenu (for xresources-patched dmenu; stock dmenu uses dmenu.sh)
+dmenu.background: #002B36
+dmenu.foreground: #93A1A1
+dmenu.selbackground: #2AA198
+dmenu.selforeground: #111111
+
+! xclock (XClock* matches any -name instance; xclock* overrides app-defaults)
+XClock*foreground: #268BD2
+XClock*background: #002B36
+XClock*hands: #268BD2
+XClock*highlight: #DC322F
+XClock*hourColor: #2AA198
+XClock*minuteColor: #2AA198
+XClock*secondColor: #B58900
+XClock*minorColor: #002B36
+XClock*majorColor: #93A1A1
+xclock*foreground: #268BD2
+xclock*background: #002B36
+xclock*hands: #268BD2
+xclock*highlight: #DC322F
+xclock*hourColor: #2AA198
+xclock*minuteColor: #2AA198
+xclock*secondColor: #B58900
+xclock*minorColor: #002B36
+xclock*majorColor: #93A1A1
+
+! oclock
+oclock*background: #002B36
+oclock*BorderColor: #194C58
+oclock*hour: #B58900
+oclock*minute: #2AA198
+oclock*jewel: #268BD2
+
+! xload
+xload*hl: #839496
+xload*text: #839496
+xload*foreground: #268BD2
+xload*background: #002B36
+xload/long*hl: #268BD2
+xload/long*foreground: #2AA198
+xload/long*background: #00212B
+xload/fast*hl: #B58900
+xload/fast*foreground: #2AA198
+xload/fast*background: #00212B
+
+! xlogo
+XLogo*foreground: #2AA198
+XLogo*background: #002B36
+
+! oneko
+oneko*foreground: #2AA198
+oneko*background: #00212B
+
+! ex:ft=xdefaults:
+</pre></div><div class="tab-pane" data-pane="dark-1">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-1">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-1"># Generated by chauvet-tk export desktop (solarized / dark)
+# Theme: Solarized v1.0.0
+
+# Flat semantic variables (literal hex only; i3 set is non-recursive)
+set $theme_bg_alt #073642
+set $theme_bg #00212B
+set $theme_paper #002B36
+set $theme_panel #073642
+set $theme_border_strong #586E75
+set $theme_border #194C58
+set $theme_fg_strong #EEE8D5
+set $theme_fg_muted #839496
+set $theme_fg #93A1A1
+set $theme_accent #2AA198
+set $theme_link #268BD2
+set $theme_ok #859900
+set $theme_warn #B58900
+set $theme_err #DC322F
+set $theme_info #268BD2
+
+# Legacy &amp; bar variables (literal hex only)
+set $i3wm_bground #00212B
+set $i3wm_fground #93A1A1
+set $i3wm_bar_bground #00212B
+set $i3wm_bar_separator #586E75
+set $i3wm_titlebar_bground #00212B
+set $i3wm_bar_focus_bd #2AA198
+set $i3wm_bar_focus_bg #2AA198
+set $i3wm_bar_focus_fg #111111
+set $i3wm_bar_active_bd #586E75
+set $i3wm_bar_active_bg #073642
+set $i3wm_bar_active_fg #EEE8D5
+set $i3wm_bar_inactive_bd #00212B
+set $i3wm_bar_inactive_bg #00212B
+set $i3wm_bar_inactive_fg #839496
+set $i3wm_bar_urgent_bd #DC322F
+set $i3wm_bar_urgent_bg #DC322F
+set $i3wm_bar_urgent_fg #FFFFFF
+
+# class                  border       background   text         indicator    child_border
+client.focused           #2AA198      #2AA198      #111111      #268BD2      #2AA198
+client.focused_inactive  #586E75      #073642      #93A1A1      #268BD2      #586E75
+client.unfocused         #194C58      #073642      #839496      #194C58      #194C58
+client.urgent            #DC322F      #DC322F      #FFFFFF      #B58900      #DC322F
+client.placeholder       #00212B      #002B36      #839496      #00212B      #002B36
+client.background        #002B36
+
+# ex:ft=i3config:
+</pre></div><div class="tab-pane" data-pane="dark-2">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-2">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-2"># Generated by chauvet-tk export desktop (solarized / dark)
+CHAUVET_THEME=&#x27;solarized&#x27;
+CHAUVET_POLARITY=&#x27;dark&#x27;
+DMENU_NB=&#x27;#002B36&#x27;
+DMENU_NF=&#x27;#93A1A1&#x27;
+DMENU_SB=&#x27;#2AA198&#x27;
+DMENU_SF=&#x27;#111111&#x27;
+DMENU_COLOR_ARGS=&#x27;-nb #002B36 -nf #93A1A1 -sb #2AA198 -sf #111111&#x27;
+</pre></div><div class="tab-pane" data-pane="dark-3">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-3">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-3"># Generated by chauvet-tk export desktop (solarized / dark)
+# Theme: Solarized v1.0.0
+
+# Semantic theme options (for custom statuslines / Powerline scripts)
+set -g @chauvet_bg &quot;#00212B&quot;
+set -g @chauvet_bg_alt &quot;#073642&quot;
+set -g @chauvet_paper &quot;#002B36&quot;
+set -g @chauvet_panel &quot;#073642&quot;
+set -g @chauvet_border &quot;#194C58&quot;
+set -g @chauvet_border_strong &quot;#586E75&quot;
+set -g @chauvet_fg &quot;#93A1A1&quot;
+set -g @chauvet_fg_strong &quot;#EEE8D5&quot;
+set -g @chauvet_fg_muted &quot;#839496&quot;
+set -g @chauvet_accent &quot;#2AA198&quot;
+set -g @chauvet_link &quot;#268BD2&quot;
+set -g @chauvet_link_visited &quot;#B58900&quot;
+set -g @chauvet_ok &quot;#859900&quot;
+set -g @chauvet_warn &quot;#B58900&quot;
+set -g @chauvet_err &quot;#DC322F&quot;
+set -g @chauvet_info &quot;#268BD2&quot;
+set -g @chauvet_on_accent &quot;#111111&quot;
+set -g @chauvet_on_warn &quot;#111111&quot;
+set -g @chauvet_on_err &quot;#FFFFFF&quot;
+
+# Compatibility options (consumed by chauvet-tmux / legacy status scripts)
+set -g @c_bg &quot;bg=#00212B&quot;
+set -g @c_dark &quot;fg=#586E75&quot;
+set -g @c_normal &quot;fg=#839496&quot;
+set -g @c_light &quot;fg=#93A1A1&quot;
+set -g @c_ok &quot;fg=#859900&quot;
+set -g @c_fail &quot;fg=#B58900&quot;
+set -g @c_error &quot;fg=#DC322F&quot;
+set -g @c_abnormal &quot;fg=#B58900&quot;
+set -g @c_degraded &quot;fg=#2AA198&quot;
+set -g @c_critical &quot;fg=#DC322F&quot;
+
+# Core tmux UI styles
+set -g status-style &quot;bg=#00212B,fg=#93A1A1&quot;
+set -g message-style &quot;bg=#073642,fg=#EEE8D5&quot;
+set -g message-command-style &quot;bg=#073642,fg=#2AA198&quot;
+set -g mode-style &quot;bg=#B58900,fg=#111111&quot;
+set -g display-panes-active-colour &quot;#B58900&quot;
+set -g display-panes-colour &quot;#859900&quot;
+set -g clock-mode-colour &quot;#2AA198&quot;
+set -g pane-border-style &quot;fg=#194C58&quot;
+set -g pane-active-border-style &quot;fg=#2AA198&quot;
+setw -g window-status-style &quot;bg=#00212B,fg=#839496&quot;
+setw -g window-status-current-style &quot;bg=#2AA198,fg=#111111,bold&quot;
+setw -g window-status-activity-style &quot;bg=#073642,fg=#B58900&quot;
+setw -g window-status-bell-style &quot;bg=#DC322F,fg=#FFFFFF,bold&quot;
+
+# ex:ft=tmux:
+</pre></div><div class="tab-pane" data-pane="dark-4">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-4">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-4">{
+  &quot;special&quot;: {
+    &quot;background&quot;: &quot;#002B36&quot;,
+    &quot;foreground&quot;: &quot;#93A1A1&quot;,
+    &quot;cursor&quot;: &quot;#2AA198&quot;
+  },
+  &quot;colors&quot;: {
+    &quot;color0&quot;: &quot;#00212B&quot;,
+    &quot;color1&quot;: &quot;#DC322F&quot;,
+    &quot;color2&quot;: &quot;#859900&quot;,
+    &quot;color3&quot;: &quot;#B58900&quot;,
+    &quot;color4&quot;: &quot;#268BD2&quot;,
+    &quot;color5&quot;: &quot;#B58900&quot;,
+    &quot;color6&quot;: &quot;#2AA198&quot;,
+    &quot;color7&quot;: &quot;#93A1A1&quot;,
+    &quot;color8&quot;: &quot;#586E75&quot;,
+    &quot;color9&quot;: &quot;#F95048&quot;,
+    &quot;color10&quot;: &quot;#9DB232&quot;,
+    &quot;color11&quot;: &quot;#CFA232&quot;,
+    &quot;color12&quot;: &quot;#45A4ED&quot;,
+    &quot;color13&quot;: &quot;#CFA232&quot;,
+    &quot;color14&quot;: &quot;#4ABAB1&quot;,
+    &quot;color15&quot;: &quot;#EEE8D5&quot;
+  }
+}
+</pre></div><div class="tab-pane" data-pane="dark-5">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-5">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-5">-- Generated by chauvet-tk export desktop (solarized / dark)
+-- Theme: Solarized v1.0.0
+return {
+  id = &quot;solarized&quot;,
+  name = &quot;Solarized&quot;,
+  polarity = &quot;dark&quot;,
+
+  -- Semantic tokens (6-digit hex without &#x27;#&#x27;)
+  bg = &quot;00212B&quot;,
+  bg_alt = &quot;073642&quot;,
+  paper = &quot;002B36&quot;,
+  panel = &quot;073642&quot;,
+  border = &quot;194C58&quot;,
+  border_strong = &quot;586E75&quot;,
+  fg = &quot;93A1A1&quot;,
+  fg_strong = &quot;EEE8D5&quot;,
+  fg_muted = &quot;839496&quot;,
+  accent = &quot;2AA198&quot;,
+  link = &quot;268BD2&quot;,
+  link_visited = &quot;B58900&quot;,
+  ok = &quot;859900&quot;,
+  warn = &quot;B58900&quot;,
+  err = &quot;DC322F&quot;,
+  info = &quot;268BD2&quot;,
+
+  -- Direct Conky config slots
+  default_color = &quot;93A1A1&quot;,
+  own_window_colour = &quot;002B36&quot;,
+  default_shade_color = &quot;00212B&quot;,
+  default_outline_color = &quot;00212B&quot;,
+  color0 = &quot;EEE8D5&quot;,
+  color1 = &quot;839496&quot;,
+  color2 = &quot;B58900&quot;,
+  color3 = &quot;859900&quot;,
+  color4 = &quot;DC322F&quot;,
+  color5 = &quot;B58900&quot;,
+  color6 = &quot;2AA198&quot;,
+  color7 = &quot;268BD2&quot;,
+  color8 = &quot;268BD2&quot;,
+  color9 = &quot;586E75&quot;,
+}
+</pre></div><div class="tab-pane" data-pane="dark-6">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-6">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-6"># Generated by chauvet-tk export desktop (solarized / dark)
+# Theme: Solarized v1.0.0
+CHAUVET_THEME=&#x27;solarized&#x27;
+CHAUVET_POLARITY=&#x27;dark&#x27;
+CHAUVET_BG=&#x27;#00212B&#x27;
+CHAUVET_BG_ALT=&#x27;#073642&#x27;
+CHAUVET_PAPER=&#x27;#002B36&#x27;
+CHAUVET_PANEL=&#x27;#073642&#x27;
+CHAUVET_BORDER=&#x27;#194C58&#x27;
+CHAUVET_BORDER_STRONG=&#x27;#586E75&#x27;
+CHAUVET_FG=&#x27;#93A1A1&#x27;
+CHAUVET_FG_STRONG=&#x27;#EEE8D5&#x27;
+CHAUVET_FG_MUTED=&#x27;#839496&#x27;
+CHAUVET_ACCENT=&#x27;#2AA198&#x27;
+CHAUVET_LINK=&#x27;#268BD2&#x27;
+CHAUVET_LINK_VISITED=&#x27;#B58900&#x27;
+CHAUVET_OK=&#x27;#859900&#x27;
+CHAUVET_WARN=&#x27;#B58900&#x27;
+CHAUVET_ERR=&#x27;#DC322F&#x27;
+CHAUVET_INFO=&#x27;#268BD2&#x27;
+CHAUVET_ON_ACCENT=&#x27;#111111&#x27;
+CHAUVET_ON_ERR=&#x27;#FFFFFF&#x27;
+</pre></div><div class="tab-pane" data-pane="dark-7">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-7">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-7">/* Generated by chauvet-tk export desktop (solarized / dark) */
+/* Theme: Solarized v1.0.0 */
+* {
+    c-bg:            #00212B;
+    c-bg-alt:        #073642;
+    c-paper:         #002B36;
+    c-panel:         #073642;
+    c-border:        #194C58;
+    c-border-strong: #586E75;
+    c-fg:            #93A1A1;
+    c-fg-strong:     #EEE8D5;
+    c-fg-muted:      #839496;
+    c-accent:        #2AA198;
+    c-on-accent:     #111111;
+    c-link:          #268BD2;
+    c-link-visited:  #B58900;
+    c-ok:            #859900;
+    c-warn:          #B58900;
+    c-err:           #DC322F;
+    c-on-err:        #FFFFFF;
+    c-info:          #268BD2;
+}
+</pre></div><div class="tab-pane" data-pane="dark-8">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-8">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-8">&quot; Generated by chauvet-tk export desktop (solarized / dark)
+&quot; Theme: Solarized v1.0.0
+
+hi clear
+if exists(&quot;syntax_on&quot;)
+  syntax reset
+endif
+
+set background=dark
+
+let g:colors_name = &quot;solarized&quot;
+
+if !exists(&#x27;$VIM_THEME_BG&#x27;) || empty($VIM_THEME_BG)
+  let s:bg_enabled = 1
+else
+  let s:bg_enabled = ($VIM_THEME_BG !=# &#x27;0&#x27;)
+endif
+
+if &amp;background ==# &#x27;light&#x27;
+  if s:bg_enabled
+    hi Normal guifg=#586E75 ctermfg=242 guibg=#FDF6E3 ctermbg=230
+    hi LineNr guifg=#93A1A1 ctermfg=247 guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+    hi NonText guifg=#93A1A1 ctermfg=247 guibg=#FDF6E3 ctermbg=230
+    hi EndOfBuffer guifg=#DDD6C1 ctermfg=187 guibg=#FDF6E3 ctermbg=230
+    hi SignColumn guifg=#5F747C ctermfg=242 guibg=#F5EFDC ctermbg=255
+    hi FoldColumn guifg=#268BD2 ctermfg=32 guibg=#F5EFDC ctermbg=255
+  else
+    hi Normal guifg=#586E75 ctermfg=242 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#93A1A1 ctermfg=247 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#93A1A1 ctermfg=247 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#DDD6C1 ctermfg=187 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#5F747C ctermfg=242 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#268BD2 ctermfg=32 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#EEE8D5 ctermbg=254
+  hi CursorLineNr guifg=#8A6800 ctermfg=94 guibg=#F5EFDC ctermbg=255 gui=bold cterm=bold
+  hi VertSplit guifg=#DDD6C1 ctermfg=187 guibg=#EEE8D5 ctermbg=254 gui=NONE cterm=NONE
+  hi StatusLine guifg=#586E75 ctermfg=242 guibg=#EEE8D5 ctermbg=254 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#5F747C ctermfg=242 guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi TabLine guifg=#5F747C ctermfg=242 guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#5F747C ctermfg=242 guibg=#EEE8D5 ctermbg=254 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32 gui=bold cterm=bold
+  hi Pmenu guifg=#586E75 ctermfg=242 guibg=#EEE8D5 ctermbg=254
+  hi PmenuSel guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32 gui=bold cterm=bold
+  hi PmenuSbar guibg=#F5EFDC ctermbg=255
+  hi PmenuThumb guibg=#93A1A1 ctermbg=247
+  hi Visual guifg=#073642 ctermfg=236 guibg=#EEE8D5 ctermbg=254
+  hi VisualNOS guifg=#073642 ctermfg=236 guibg=#EEE8D5 ctermbg=254
+  hi Search guifg=#FFFFFF ctermfg=231 guibg=#8A6800 ctermbg=94
+  hi IncSearch guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32 gui=bold cterm=bold
+  hi MatchParen guifg=#FFFFFF ctermfg=231 guibg=#8A6800 ctermbg=94 gui=bold cterm=bold
+  hi Folded guifg=#5F747C ctermfg=242 guibg=#EEE8D5 ctermbg=254
+  hi Title guifg=#268BD2 ctermfg=32 gui=bold cterm=bold
+  hi Directory guifg=#1E6FA8 ctermfg=25
+  hi SpecialKey guifg=#93A1A1 ctermfg=247
+  hi MoreMsg guifg=#5F7000 ctermfg=58
+  hi Question guifg=#5F7000 ctermfg=58
+  hi WarningMsg guifg=#8A6800 ctermfg=94
+  hi ErrorMsg guifg=#FFFFFF ctermfg=231 guibg=#C42926 ctermbg=160
+  hi Underlined guifg=#1E6FA8 ctermfg=25 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#5F747C ctermfg=242 gui=italic cterm=italic
+  hi Todo guifg=#268BD2 ctermfg=32 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#1D7A73 ctermfg=30
+  hi String guifg=#5F7000 ctermfg=58
+  hi Character guifg=#5F7000 ctermfg=58
+  hi Number guifg=#1E6FA8 ctermfg=25
+  hi Boolean guifg=#1D7A73 ctermfg=30
+  hi Float guifg=#1E6FA8 ctermfg=25
+  hi Identifier guifg=#268BD2 ctermfg=32
+  hi Function guifg=#8A6800 ctermfg=94
+  hi Statement guifg=#6C71C4 ctermfg=61
+  hi Conditional guifg=#6C71C4 ctermfg=61
+  hi Repeat guifg=#6C71C4 ctermfg=61
+  hi Keyword guifg=#6C71C4 ctermfg=61
+  hi Operator guifg=#586E75 ctermfg=242
+  hi Exception guifg=#C42926 ctermfg=160
+  hi PreProc guifg=#8A6800 ctermfg=94
+  hi Include guifg=#8A6800 ctermfg=94
+  hi Define guifg=#8A6800 ctermfg=94
+  hi Macro guifg=#8A6800 ctermfg=94
+  hi Type guifg=#1D7A73 ctermfg=30
+  hi StorageClass guifg=#1D7A73 ctermfg=30
+  hi Structure guifg=#1D7A73 ctermfg=30
+  hi Special guifg=#268BD2 ctermfg=32
+  hi Delimiter guifg=#5F747C ctermfg=242
+  hi Error guifg=#FFFFFF ctermfg=231 guibg=#C42926 ctermbg=160
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#FFFFFF ctermfg=231 guibg=#5F7000 ctermbg=58
+  hi DiffChange guifg=#FFFFFF ctermfg=231 guibg=#1D7A73 ctermbg=30
+  hi DiffDelete guifg=#FFFFFF ctermfg=231 guibg=#C42926 ctermbg=160
+  hi DiffText guifg=#FFFFFF ctermfg=231 guibg=#8A6800 ctermbg=94 gui=bold cterm=bold
+  hi SpellBad guifg=#C42926 ctermfg=160 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#8A6800 ctermfg=94 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#1D7A73 ctermfg=30 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#1E6FA8 ctermfg=25 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#C42926 ctermfg=160
+  hi DiagnosticWarn guifg=#8A6800 ctermfg=94
+  hi DiagnosticInfo guifg=#1D7A73 ctermfg=30
+  hi DiagnosticHint guifg=#1E6FA8 ctermfg=25
+  hi ALEErrorSign guifg=#C42926 ctermfg=160 guibg=#F5EFDC ctermbg=255 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#8A6800 ctermfg=94 guibg=#F5EFDC ctermbg=255 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#EEE8D5&#x27;
+  let g:terminal_color_1 = &#x27;#C42926&#x27;
+  let g:terminal_color_2 = &#x27;#5F7000&#x27;
+  let g:terminal_color_3 = &#x27;#8A6800&#x27;
+  let g:terminal_color_4 = &#x27;#1D7A73&#x27;
+  let g:terminal_color_5 = &#x27;#6C71C4&#x27;
+  let g:terminal_color_6 = &#x27;#268BD2&#x27;
+  let g:terminal_color_7 = &#x27;#586E75&#x27;
+  let g:terminal_color_8 = &#x27;#93A1A1&#x27;
+  let g:terminal_color_9 = &#x27;#A6000D&#x27;
+  let g:terminal_color_10 = &#x27;#4A5800&#x27;
+  let g:terminal_color_11 = &#x27;#6E5200&#x27;
+  let g:terminal_color_12 = &#x27;#00625C&#x27;
+  let g:terminal_color_13 = &#x27;#5659AA&#x27;
+  let g:terminal_color_14 = &#x27;#0072B5&#x27;
+  let g:terminal_color_15 = &#x27;#073642&#x27;
+else
+  if s:bg_enabled
+    hi Normal guifg=#93A1A1 ctermfg=247 guibg=#002B36 ctermbg=235
+    hi LineNr guifg=#586E75 ctermfg=242 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+    hi NonText guifg=#586E75 ctermfg=242 guibg=#002B36 ctermbg=235
+    hi EndOfBuffer guifg=#194C58 ctermfg=238 guibg=#002B36 ctermbg=235
+    hi SignColumn guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236
+    hi FoldColumn guifg=#2AA198 ctermfg=37 guibg=#073642 ctermbg=236
+  else
+    hi Normal guifg=#93A1A1 ctermfg=247 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#586E75 ctermfg=242 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#586E75 ctermfg=242 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#194C58 ctermfg=238 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#839496 ctermfg=246 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#2AA198 ctermfg=37 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#073642 ctermbg=236
+  hi CursorLineNr guifg=#B58900 ctermfg=136 guibg=#073642 ctermbg=236 gui=bold cterm=bold
+  hi VertSplit guifg=#194C58 ctermfg=238 guibg=#00212B ctermbg=234 gui=NONE cterm=NONE
+  hi StatusLine guifg=#93A1A1 ctermfg=247 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi TabLine guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#839496 ctermfg=246 guibg=#00212B ctermbg=234 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#111111 ctermfg=233 guibg=#2AA198 ctermbg=37 gui=bold cterm=bold
+  hi Pmenu guifg=#93A1A1 ctermfg=247 guibg=#073642 ctermbg=236
+  hi PmenuSel guifg=#111111 ctermfg=233 guibg=#2AA198 ctermbg=37 gui=bold cterm=bold
+  hi PmenuSbar guibg=#073642 ctermbg=236
+  hi PmenuThumb guibg=#586E75 ctermbg=242
+  hi Visual guifg=#EEE8D5 ctermfg=254 guibg=#073642 ctermbg=236
+  hi VisualNOS guifg=#EEE8D5 ctermfg=254 guibg=#073642 ctermbg=236
+  hi Search guifg=#111111 ctermfg=233 guibg=#B58900 ctermbg=136
+  hi IncSearch guifg=#111111 ctermfg=233 guibg=#2AA198 ctermbg=37 gui=bold cterm=bold
+  hi MatchParen guifg=#111111 ctermfg=233 guibg=#B58900 ctermbg=136 gui=bold cterm=bold
+  hi Folded guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236
+  hi Title guifg=#2AA198 ctermfg=37 gui=bold cterm=bold
+  hi Directory guifg=#268BD2 ctermfg=32
+  hi SpecialKey guifg=#586E75 ctermfg=242
+  hi MoreMsg guifg=#859900 ctermfg=100
+  hi Question guifg=#859900 ctermfg=100
+  hi WarningMsg guifg=#B58900 ctermfg=136
+  hi ErrorMsg guifg=#FFFFFF ctermfg=231 guibg=#DC322F ctermbg=160
+  hi Underlined guifg=#268BD2 ctermfg=32 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#839496 ctermfg=246 gui=italic cterm=italic
+  hi Todo guifg=#2AA198 ctermfg=37 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#268BD2 ctermfg=32
+  hi String guifg=#859900 ctermfg=100
+  hi Character guifg=#859900 ctermfg=100
+  hi Number guifg=#268BD2 ctermfg=32
+  hi Boolean guifg=#268BD2 ctermfg=32
+  hi Float guifg=#268BD2 ctermfg=32
+  hi Identifier guifg=#2AA198 ctermfg=37
+  hi Function guifg=#B58900 ctermfg=136
+  hi Statement guifg=#B58900 ctermfg=136
+  hi Conditional guifg=#B58900 ctermfg=136
+  hi Repeat guifg=#B58900 ctermfg=136
+  hi Keyword guifg=#B58900 ctermfg=136
+  hi Operator guifg=#93A1A1 ctermfg=247
+  hi Exception guifg=#DC322F ctermfg=160
+  hi PreProc guifg=#B58900 ctermfg=136
+  hi Include guifg=#B58900 ctermfg=136
+  hi Define guifg=#B58900 ctermfg=136
+  hi Macro guifg=#B58900 ctermfg=136
+  hi Type guifg=#268BD2 ctermfg=32
+  hi StorageClass guifg=#268BD2 ctermfg=32
+  hi Structure guifg=#268BD2 ctermfg=32
+  hi Special guifg=#2AA198 ctermfg=37
+  hi Delimiter guifg=#839496 ctermfg=246
+  hi Error guifg=#FFFFFF ctermfg=231 guibg=#DC322F ctermbg=160
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#111111 ctermfg=233 guibg=#859900 ctermbg=100
+  hi DiffChange guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32
+  hi DiffDelete guifg=#FFFFFF ctermfg=231 guibg=#DC322F ctermbg=160
+  hi DiffText guifg=#111111 ctermfg=233 guibg=#B58900 ctermbg=136 gui=bold cterm=bold
+  hi SpellBad guifg=#DC322F ctermfg=160 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#B58900 ctermfg=136 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#268BD2 ctermfg=32 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#268BD2 ctermfg=32 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#DC322F ctermfg=160
+  hi DiagnosticWarn guifg=#B58900 ctermfg=136
+  hi DiagnosticInfo guifg=#268BD2 ctermfg=32
+  hi DiagnosticHint guifg=#268BD2 ctermfg=32
+  hi ALEErrorSign guifg=#DC322F ctermfg=160 guibg=#073642 ctermbg=236 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#B58900 ctermfg=136 guibg=#073642 ctermbg=236 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#00212B&#x27;
+  let g:terminal_color_1 = &#x27;#DC322F&#x27;
+  let g:terminal_color_2 = &#x27;#859900&#x27;
+  let g:terminal_color_3 = &#x27;#B58900&#x27;
+  let g:terminal_color_4 = &#x27;#268BD2&#x27;
+  let g:terminal_color_5 = &#x27;#B58900&#x27;
+  let g:terminal_color_6 = &#x27;#2AA198&#x27;
+  let g:terminal_color_7 = &#x27;#93A1A1&#x27;
+  let g:terminal_color_8 = &#x27;#586E75&#x27;
+  let g:terminal_color_9 = &#x27;#F95048&#x27;
+  let g:terminal_color_10 = &#x27;#9DB232&#x27;
+  let g:terminal_color_11 = &#x27;#CFA232&#x27;
+  let g:terminal_color_12 = &#x27;#45A4ED&#x27;
+  let g:terminal_color_13 = &#x27;#CFA232&#x27;
+  let g:terminal_color_14 = &#x27;#4ABAB1&#x27;
+  let g:terminal_color_15 = &#x27;#EEE8D5&#x27;
+endif
+
+&quot; ex:ft=vim:
+</pre></div><div class="tab-pane" data-pane="dark-9">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-dark-9">Copy</button>  </div>  <pre class="code" id="cfg-solarized-dark-9">&quot; Generated by chauvet-tk export desktop (solarized / dark)
+&quot; Theme: Solarized v1.0.0
+
+set background=dark
+
+if &amp;background ==# &#x27;light&#x27;
+  let s:N1 = [ &#x27;#111111&#x27;, &#x27;#268BD2&#x27;, 233, 32 ]
+  let s:N2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:N3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:I1 = [ &#x27;#FFFFFF&#x27;, &#x27;#1E6FA8&#x27;, 231, 25 ]
+  let s:I2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:I3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:V1 = [ &#x27;#FFFFFF&#x27;, &#x27;#8A6800&#x27;, 231, 94 ]
+  let s:V2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:V3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:R1 = [ &#x27;#FFFFFF&#x27;, &#x27;#C42926&#x27;, 231, 160 ]
+  let s:R2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:R3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:IA = [ &#x27;#5F747C&#x27;, &#x27;#F5EFDC&#x27;, 242, 255 ]
+  let s:WA = [ &#x27;#FFFFFF&#x27;, &#x27;#8A6800&#x27;, 231, 94 ]
+  let s:ER = [ &#x27;#FFFFFF&#x27;, &#x27;#C42926&#x27;, 231, 160 ]
+  let s:TS = [ &#x27;#111111&#x27;, &#x27;#268BD2&#x27;, 233, 32 ]
+else
+  let s:N1 = [ &#x27;#111111&#x27;, &#x27;#2AA198&#x27;, 233, 37 ]
+  let s:N2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:N3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:I1 = [ &#x27;#111111&#x27;, &#x27;#268BD2&#x27;, 233, 32 ]
+  let s:I2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:I3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:V1 = [ &#x27;#111111&#x27;, &#x27;#B58900&#x27;, 233, 136 ]
+  let s:V2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:V3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:R1 = [ &#x27;#FFFFFF&#x27;, &#x27;#DC322F&#x27;, 231, 160 ]
+  let s:R2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:R3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:IA = [ &#x27;#839496&#x27;, &#x27;#073642&#x27;, 246, 236 ]
+  let s:WA = [ &#x27;#111111&#x27;, &#x27;#B58900&#x27;, 233, 136 ]
+  let s:ER = [ &#x27;#FFFFFF&#x27;, &#x27;#DC322F&#x27;, 231, 160 ]
+  let s:TS = [ &#x27;#111111&#x27;, &#x27;#2AA198&#x27;, 233, 37 ]
+endif
+
+let g:airline#themes#solarized#palette = {}
+let g:airline#themes#solarized#palette.normal = airline#themes#generate_color_map(s:N1, s:N2, s:N3)
+let g:airline#themes#solarized#palette.insert = airline#themes#generate_color_map(s:I1, s:I2, s:I3)
+let g:airline#themes#solarized#palette.insert_replace = {
+      \ &#x27;airline_a&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ &#x27;airline_z&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#solarized#palette.visual = airline#themes#generate_color_map(s:V1, s:V2, s:V3)
+let g:airline#themes#solarized#palette.replace = airline#themes#generate_color_map(s:R1, s:R2, s:R3)
+let g:airline#themes#solarized#palette.inactive = airline#themes#generate_color_map(s:IA, s:IA, s:IA)
+let g:airline#themes#solarized#palette.accents = {
+      \ &#x27;red&#x27;: [ s:ER[1], &#x27;&#x27;, s:ER[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#solarized#palette.tabline = {
+      \ &#x27;airline_tab&#x27;:     s:N2,
+      \ &#x27;airline_tabsel&#x27;:  s:TS,
+      \ &#x27;airline_tabtype&#x27;: s:V1,
+      \ &#x27;airline_tabfill&#x27;: s:IA,
+      \ &#x27;airline_tabmod&#x27;:  s:WA,
+      \ }
+let g:airline#themes#solarized#palette.normal.airline_warning = s:WA
+let g:airline#themes#solarized#palette.normal.airline_error = s:ER
+
+&quot; ex:ft=vim:
+</pre></div></div></div><div class="pol-light">  <div class="strip-label">Generated desktop configs (light)</div>  <div data-tab-group>  <div class="tabs"><button class="ctrl mini active" type="button" data-tab="light-0">Xresources.theme</button><button class="ctrl mini" type="button" data-tab="light-1">i3-colors.conf</button><button class="ctrl mini" type="button" data-tab="light-2">dmenu.sh</button><button class="ctrl mini" type="button" data-tab="light-3">tmux-colors.conf</button><button class="ctrl mini" type="button" data-tab="light-4">pywal.json</button><button class="ctrl mini" type="button" data-tab="light-5">conky-colors.lua</button><button class="ctrl mini" type="button" data-tab="light-6">colors.sh</button><button class="ctrl mini" type="button" data-tab="light-7">rofi-colors.rasi</button><button class="ctrl mini" type="button" data-tab="light-8">vim-colors.vim</button><button class="ctrl mini" type="button" data-tab="light-9">vim-airline.vim</button></div>  <div class="tab-pane active" data-pane="light-0">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-0">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-0">! Generated by chauvet-tk export desktop (solarized / light)
+! Theme: Solarized v1.0.0
+
+#define Color0  #EEE8D5
+#define Color1  #C42926
+#define Color2  #5F7000
+#define Color3  #8A6800
+#define Color4  #1D7A73
+#define Color5  #6C71C4
+#define Color6  #268BD2
+#define Color7  #586E75
+#define Color8  #93A1A1
+#define Color9  #A6000D
+#define Color10 #4A5800
+#define Color11 #6E5200
+#define Color12 #00625C
+#define Color13 #5659AA
+#define Color14 #0072B5
+#define Color15 #073642
+#define ColorBg #FDF6E3
+#define ColorFg #586E75
+#define backgroundColor #FDF6E3
+#define foregroundColor #586E75
+#define cursorColor #268BD2
+
+*.foreground: ColorFg
+*.background: ColorBg
+*.cursorColor: cursorColor
+XTerm*Foreground: ColorFg
+XTerm*Background: ColorBg
+*.color0: Color0
+*.color1: Color1
+*.color2: Color2
+*.color3: Color3
+*.color4: Color4
+*.color5: Color5
+*.color6: Color6
+*.color7: Color7
+*.color8: Color8
+*.color9: Color9
+*.color10: Color10
+*.color11: Color11
+*.color12: Color12
+*.color13: Color13
+*.color14: Color14
+*.color15: Color15
+
+! i3wm resources (consumed by set_from_resource in i3 config)
+i3wm.background: #EEE8D5
+i3wm.foreground: #073642
+i3wm.bar-background: #EEE8D5
+i3wm.bar-separator: #93A1A1
+i3wm.bar.background: #EEE8D5
+i3wm.bar.statusline: #586E75
+i3wm.bar.separator: #93A1A1
+i3wm.bar.focus.bd: #268BD2
+i3wm.bar.focus.bg: #268BD2
+i3wm.bar.focus.fg: #111111
+i3wm.bar.active.bd: #93A1A1
+i3wm.bar.active.bg: #EEE8D5
+i3wm.bar.active.fg: #073642
+i3wm.bar.inactive.bd: #EEE8D5
+i3wm.bar.inactive.bg: #EEE8D5
+i3wm.bar.inactive.fg: #5F747C
+i3wm.bar.urgent.bd: #C42926
+i3wm.bar.urgent.bg: #C42926
+i3wm.bar.urgent.fg: #FFFFFF
+i3wm.color00: #268BD2
+i3wm.color01: #EEE8D5
+i3wm.color02: #1D7A73
+i3wm.color03: #F5EFDC
+i3wm.color04: #DDD6C1
+i3wm.color05: #93A1A1
+i3wm.color06: #EEE8D5
+i3wm.color07: #5F747C
+i3wm.color08: #EEE8D5
+i3wm.color09: #C42926
+i3wm.color10: #C42926
+i3wm.color11: #F5EFDC
+i3wm.color12: #93A1A1
+i3wm.color13: #C42926
+i3wm.color14: #8A6800
+i3wm.color15: #268BD2
+i3wm.color16: #8A6800
+i3wm.color17: #6C71C4
+i3wm.color18: #FDF6E3
+i3wm.color19: #5F7000
+i3wm.color20: #586E75
+
+! i3-nice-gui
+i3-nice-gui.title.background: #EEE8D5
+i3-nice-gui.title.foreground: #073642
+i3-nice-gui.title.borderColor: #93A1A1
+
+! xmenu
+xmenu*foreground: #586E75
+xmenu*background: #FDF6E3
+XMenu.background: #FDF6E3
+XMenu.foreground: #586E75
+XMenu.activeBackground: #268BD2
+XMenu.activeForeground: #111111
+XMenu.separatorColor: #DDD6C1
+XMenu.borderColor: #93A1A1
+
+! xosview (XOsview* matches any -name instance; xosview* overrides app-defaults)
+XOsview*borderwidth: 0
+XOsview*borderColor: #FDF6E3
+XOsview*foreground: #93A1A1
+XOsview*background: #FDF6E3
+XOsview*meterLabelColor: #268BD2
+XOsview*usedLabelColor: #5F747C
+XOsview*loadProcColor: #5F7000
+XOsview*loadWarnColor: #8A6800
+XOsview*loadCritColor: #C42926
+XOsview*loadIdleColor: #F5EFDC
+XOsview*cpuUserColor: #8A6800
+XOsview*cpuSystemColor: #C42926
+XOsview*cpuWaitColor: #5F747C
+XOsview*cpuFreeColor: #F5EFDC
+XOsview*memUsedColor: #8A6800
+XOsview*memBufferColor: #5F747C
+XOsview*memCacheColor: #586E75
+XOsview*memFreeColor: #5F7000
+XOsview*memSlabColor: #1D7A73
+XOsview*swapUsedColor: #268BD2
+XOsview*swapFreeColor: #F5EFDC
+XOsview*pageInColor: #5F7000
+XOsview*pageOutColor: #1D7A73
+XOsview*pageIdleColor: #F5EFDC
+XOsview*netInColor: #8A6800
+XOsview*netOutColor: #1D7A73
+XOsview*netBackground: #F5EFDC
+XOsview*intOnColor: #C42926
+XOsview*intOffColor: #5F7000
+XOsview*intBackground: #F5EFDC
+XOsview*irqrateUsedColor: #1D7A73
+XOsview*irqrateIdleColor: #F5EFDC
+XOsview*lmstempActColor: #268BD2
+XOsview*lmstempHighColor: #C42926
+XOsview*lmstempIdleColor: #F5EFDC
+XOsview*acpitempActColor: #268BD2
+XOsview*acpitempHighColor: #C42926
+XOsview*acpitempIdleColor: #F5EFDC
+XOsview*coretempActColor: #268BD2
+XOsview*coretempHighColor: #C42926
+XOsview*coretempIdleColor: #F5EFDC
+XOsview*PoorQualityColor: #C42926
+XOsview*FairQualityColor: #8A6800
+XOsview*GoodQualityColor: #5F7000
+XOsview*wirelessUsedColor: #1D7A73
+XOsview*diskInColor: #8A6800
+XOsview*diskOutColor: #5F7000
+XOsview*diskIdleColor: #F5EFDC
+XOsview*diskWriteColor: #C42926
+XOsview*diskReadColor: #1D7A73
+xosview*borderwidth: 0
+xosview*borderColor: #FDF6E3
+xosview*foreground: #93A1A1
+xosview*background: #FDF6E3
+xosview*meterLabelColor: #268BD2
+xosview*usedLabelColor: #5F747C
+xosview*loadProcColor: #5F7000
+xosview*loadWarnColor: #8A6800
+xosview*loadCritColor: #C42926
+xosview*loadIdleColor: #F5EFDC
+xosview*cpuUserColor: #8A6800
+xosview*cpuSystemColor: #C42926
+xosview*cpuWaitColor: #5F747C
+xosview*cpuFreeColor: #F5EFDC
+xosview*memUsedColor: #8A6800
+xosview*memBufferColor: #5F747C
+xosview*memCacheColor: #586E75
+xosview*memFreeColor: #5F7000
+xosview*memSlabColor: #1D7A73
+xosview*swapUsedColor: #268BD2
+xosview*swapFreeColor: #F5EFDC
+xosview*pageInColor: #5F7000
+xosview*pageOutColor: #1D7A73
+xosview*pageIdleColor: #F5EFDC
+xosview*netInColor: #8A6800
+xosview*netOutColor: #1D7A73
+xosview*netBackground: #F5EFDC
+xosview*intOnColor: #C42926
+xosview*intOffColor: #5F7000
+xosview*intBackground: #F5EFDC
+xosview*irqrateUsedColor: #1D7A73
+xosview*irqrateIdleColor: #F5EFDC
+xosview*lmstempActColor: #268BD2
+xosview*lmstempHighColor: #C42926
+xosview*lmstempIdleColor: #F5EFDC
+xosview*acpitempActColor: #268BD2
+xosview*acpitempHighColor: #C42926
+xosview*acpitempIdleColor: #F5EFDC
+xosview*coretempActColor: #268BD2
+xosview*coretempHighColor: #C42926
+xosview*coretempIdleColor: #F5EFDC
+xosview*PoorQualityColor: #C42926
+xosview*FairQualityColor: #8A6800
+xosview*GoodQualityColor: #5F7000
+xosview*wirelessUsedColor: #1D7A73
+xosview*diskInColor: #8A6800
+xosview*diskOutColor: #5F7000
+xosview*diskIdleColor: #F5EFDC
+xosview*diskWriteColor: #C42926
+xosview*diskReadColor: #1D7A73
+
+! dmenu (for xresources-patched dmenu; stock dmenu uses dmenu.sh)
+dmenu.background: #FDF6E3
+dmenu.foreground: #586E75
+dmenu.selbackground: #268BD2
+dmenu.selforeground: #111111
+
+! xclock (XClock* matches any -name instance; xclock* overrides app-defaults)
+XClock*foreground: #1E6FA8
+XClock*background: #FDF6E3
+XClock*hands: #1E6FA8
+XClock*highlight: #C42926
+XClock*hourColor: #268BD2
+XClock*minuteColor: #268BD2
+XClock*secondColor: #8A6800
+XClock*minorColor: #FDF6E3
+XClock*majorColor: #586E75
+xclock*foreground: #1E6FA8
+xclock*background: #FDF6E3
+xclock*hands: #1E6FA8
+xclock*highlight: #C42926
+xclock*hourColor: #268BD2
+xclock*minuteColor: #268BD2
+xclock*secondColor: #8A6800
+xclock*minorColor: #FDF6E3
+xclock*majorColor: #586E75
+
+! oclock
+oclock*background: #FDF6E3
+oclock*BorderColor: #DDD6C1
+oclock*hour: #8A6800
+oclock*minute: #268BD2
+oclock*jewel: #1E6FA8
+
+! xload
+xload*hl: #5F747C
+xload*text: #5F747C
+xload*foreground: #1E6FA8
+xload*background: #FDF6E3
+xload/long*hl: #1D7A73
+xload/long*foreground: #268BD2
+xload/long*background: #EEE8D5
+xload/fast*hl: #8A6800
+xload/fast*foreground: #268BD2
+xload/fast*background: #EEE8D5
+
+! xlogo
+XLogo*foreground: #268BD2
+XLogo*background: #FDF6E3
+
+! oneko
+oneko*foreground: #268BD2
+oneko*background: #EEE8D5
+
+! ex:ft=xdefaults:
+</pre></div><div class="tab-pane" data-pane="light-1">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-1">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-1"># Generated by chauvet-tk export desktop (solarized / light)
+# Theme: Solarized v1.0.0
+
+# Flat semantic variables (literal hex only; i3 set is non-recursive)
+set $theme_bg_alt #F5EFDC
+set $theme_bg #EEE8D5
+set $theme_paper #FDF6E3
+set $theme_panel #EEE8D5
+set $theme_border_strong #93A1A1
+set $theme_border #DDD6C1
+set $theme_fg_strong #073642
+set $theme_fg_muted #5F747C
+set $theme_fg #586E75
+set $theme_accent #268BD2
+set $theme_link #1E6FA8
+set $theme_ok #5F7000
+set $theme_warn #8A6800
+set $theme_err #C42926
+set $theme_info #1D7A73
+
+# Legacy &amp; bar variables (literal hex only)
+set $i3wm_bground #EEE8D5
+set $i3wm_fground #586E75
+set $i3wm_bar_bground #EEE8D5
+set $i3wm_bar_separator #93A1A1
+set $i3wm_titlebar_bground #EEE8D5
+set $i3wm_bar_focus_bd #268BD2
+set $i3wm_bar_focus_bg #268BD2
+set $i3wm_bar_focus_fg #111111
+set $i3wm_bar_active_bd #93A1A1
+set $i3wm_bar_active_bg #EEE8D5
+set $i3wm_bar_active_fg #073642
+set $i3wm_bar_inactive_bd #EEE8D5
+set $i3wm_bar_inactive_bg #EEE8D5
+set $i3wm_bar_inactive_fg #5F747C
+set $i3wm_bar_urgent_bd #C42926
+set $i3wm_bar_urgent_bg #C42926
+set $i3wm_bar_urgent_fg #FFFFFF
+
+# class                  border       background   text         indicator    child_border
+client.focused           #268BD2      #268BD2      #111111      #1D7A73      #268BD2
+client.focused_inactive  #93A1A1      #EEE8D5      #586E75      #1D7A73      #93A1A1
+client.unfocused         #DDD6C1      #F5EFDC      #5F747C      #DDD6C1      #DDD6C1
+client.urgent            #C42926      #C42926      #FFFFFF      #8A6800      #C42926
+client.placeholder       #EEE8D5      #FDF6E3      #5F747C      #EEE8D5      #FDF6E3
+client.background        #FDF6E3
+
+# ex:ft=i3config:
+</pre></div><div class="tab-pane" data-pane="light-2">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-2">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-2"># Generated by chauvet-tk export desktop (solarized / light)
+CHAUVET_THEME=&#x27;solarized&#x27;
+CHAUVET_POLARITY=&#x27;light&#x27;
+DMENU_NB=&#x27;#FDF6E3&#x27;
+DMENU_NF=&#x27;#586E75&#x27;
+DMENU_SB=&#x27;#268BD2&#x27;
+DMENU_SF=&#x27;#111111&#x27;
+DMENU_COLOR_ARGS=&#x27;-nb #FDF6E3 -nf #586E75 -sb #268BD2 -sf #111111&#x27;
+</pre></div><div class="tab-pane" data-pane="light-3">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-3">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-3"># Generated by chauvet-tk export desktop (solarized / light)
+# Theme: Solarized v1.0.0
+
+# Semantic theme options (for custom statuslines / Powerline scripts)
+set -g @chauvet_bg &quot;#EEE8D5&quot;
+set -g @chauvet_bg_alt &quot;#F5EFDC&quot;
+set -g @chauvet_paper &quot;#FDF6E3&quot;
+set -g @chauvet_panel &quot;#EEE8D5&quot;
+set -g @chauvet_border &quot;#DDD6C1&quot;
+set -g @chauvet_border_strong &quot;#93A1A1&quot;
+set -g @chauvet_fg &quot;#586E75&quot;
+set -g @chauvet_fg_strong &quot;#073642&quot;
+set -g @chauvet_fg_muted &quot;#5F747C&quot;
+set -g @chauvet_accent &quot;#268BD2&quot;
+set -g @chauvet_link &quot;#1E6FA8&quot;
+set -g @chauvet_link_visited &quot;#6C71C4&quot;
+set -g @chauvet_ok &quot;#5F7000&quot;
+set -g @chauvet_warn &quot;#8A6800&quot;
+set -g @chauvet_err &quot;#C42926&quot;
+set -g @chauvet_info &quot;#1D7A73&quot;
+set -g @chauvet_on_accent &quot;#111111&quot;
+set -g @chauvet_on_warn &quot;#FFFFFF&quot;
+set -g @chauvet_on_err &quot;#FFFFFF&quot;
+
+# Compatibility options (consumed by chauvet-tmux / legacy status scripts)
+set -g @c_bg &quot;bg=#EEE8D5&quot;
+set -g @c_dark &quot;fg=#93A1A1&quot;
+set -g @c_normal &quot;fg=#5F747C&quot;
+set -g @c_light &quot;fg=#586E75&quot;
+set -g @c_ok &quot;fg=#5F7000&quot;
+set -g @c_fail &quot;fg=#8A6800&quot;
+set -g @c_error &quot;fg=#C42926&quot;
+set -g @c_abnormal &quot;fg=#6C71C4&quot;
+set -g @c_degraded &quot;fg=#268BD2&quot;
+set -g @c_critical &quot;fg=#C42926&quot;
+
+# Core tmux UI styles
+set -g status-style &quot;bg=#EEE8D5,fg=#586E75&quot;
+set -g message-style &quot;bg=#EEE8D5,fg=#073642&quot;
+set -g message-command-style &quot;bg=#F5EFDC,fg=#268BD2&quot;
+set -g mode-style &quot;bg=#8A6800,fg=#FFFFFF&quot;
+set -g display-panes-active-colour &quot;#8A6800&quot;
+set -g display-panes-colour &quot;#5F7000&quot;
+set -g clock-mode-colour &quot;#268BD2&quot;
+set -g pane-border-style &quot;fg=#DDD6C1&quot;
+set -g pane-active-border-style &quot;fg=#268BD2&quot;
+setw -g window-status-style &quot;bg=#EEE8D5,fg=#5F747C&quot;
+setw -g window-status-current-style &quot;bg=#268BD2,fg=#111111,bold&quot;
+setw -g window-status-activity-style &quot;bg=#F5EFDC,fg=#8A6800&quot;
+setw -g window-status-bell-style &quot;bg=#C42926,fg=#FFFFFF,bold&quot;
+
+# ex:ft=tmux:
+</pre></div><div class="tab-pane" data-pane="light-4">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-4">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-4">{
+  &quot;special&quot;: {
+    &quot;background&quot;: &quot;#FDF6E3&quot;,
+    &quot;foreground&quot;: &quot;#586E75&quot;,
+    &quot;cursor&quot;: &quot;#268BD2&quot;
+  },
+  &quot;colors&quot;: {
+    &quot;color0&quot;: &quot;#EEE8D5&quot;,
+    &quot;color1&quot;: &quot;#C42926&quot;,
+    &quot;color2&quot;: &quot;#5F7000&quot;,
+    &quot;color3&quot;: &quot;#8A6800&quot;,
+    &quot;color4&quot;: &quot;#1D7A73&quot;,
+    &quot;color5&quot;: &quot;#6C71C4&quot;,
+    &quot;color6&quot;: &quot;#268BD2&quot;,
+    &quot;color7&quot;: &quot;#586E75&quot;,
+    &quot;color8&quot;: &quot;#93A1A1&quot;,
+    &quot;color9&quot;: &quot;#A6000D&quot;,
+    &quot;color10&quot;: &quot;#4A5800&quot;,
+    &quot;color11&quot;: &quot;#6E5200&quot;,
+    &quot;color12&quot;: &quot;#00625C&quot;,
+    &quot;color13&quot;: &quot;#5659AA&quot;,
+    &quot;color14&quot;: &quot;#0072B5&quot;,
+    &quot;color15&quot;: &quot;#073642&quot;
+  }
+}
+</pre></div><div class="tab-pane" data-pane="light-5">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-5">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-5">-- Generated by chauvet-tk export desktop (solarized / light)
+-- Theme: Solarized v1.0.0
+return {
+  id = &quot;solarized&quot;,
+  name = &quot;Solarized&quot;,
+  polarity = &quot;light&quot;,
+
+  -- Semantic tokens (6-digit hex without &#x27;#&#x27;)
+  bg = &quot;EEE8D5&quot;,
+  bg_alt = &quot;F5EFDC&quot;,
+  paper = &quot;FDF6E3&quot;,
+  panel = &quot;EEE8D5&quot;,
+  border = &quot;DDD6C1&quot;,
+  border_strong = &quot;93A1A1&quot;,
+  fg = &quot;586E75&quot;,
+  fg_strong = &quot;073642&quot;,
+  fg_muted = &quot;5F747C&quot;,
+  accent = &quot;268BD2&quot;,
+  link = &quot;1E6FA8&quot;,
+  link_visited = &quot;6C71C4&quot;,
+  ok = &quot;5F7000&quot;,
+  warn = &quot;8A6800&quot;,
+  err = &quot;C42926&quot;,
+  info = &quot;1D7A73&quot;,
+
+  -- Direct Conky config slots
+  default_color = &quot;586E75&quot;,
+  own_window_colour = &quot;FDF6E3&quot;,
+  default_shade_color = &quot;EEE8D5&quot;,
+  default_outline_color = &quot;EEE8D5&quot;,
+  color0 = &quot;073642&quot;,
+  color1 = &quot;5F747C&quot;,
+  color2 = &quot;6C71C4&quot;,
+  color3 = &quot;5F7000&quot;,
+  color4 = &quot;C42926&quot;,
+  color5 = &quot;8A6800&quot;,
+  color6 = &quot;268BD2&quot;,
+  color7 = &quot;1E6FA8&quot;,
+  color8 = &quot;1D7A73&quot;,
+  color9 = &quot;93A1A1&quot;,
+}
+</pre></div><div class="tab-pane" data-pane="light-6">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-6">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-6"># Generated by chauvet-tk export desktop (solarized / light)
+# Theme: Solarized v1.0.0
+CHAUVET_THEME=&#x27;solarized&#x27;
+CHAUVET_POLARITY=&#x27;light&#x27;
+CHAUVET_BG=&#x27;#EEE8D5&#x27;
+CHAUVET_BG_ALT=&#x27;#F5EFDC&#x27;
+CHAUVET_PAPER=&#x27;#FDF6E3&#x27;
+CHAUVET_PANEL=&#x27;#EEE8D5&#x27;
+CHAUVET_BORDER=&#x27;#DDD6C1&#x27;
+CHAUVET_BORDER_STRONG=&#x27;#93A1A1&#x27;
+CHAUVET_FG=&#x27;#586E75&#x27;
+CHAUVET_FG_STRONG=&#x27;#073642&#x27;
+CHAUVET_FG_MUTED=&#x27;#5F747C&#x27;
+CHAUVET_ACCENT=&#x27;#268BD2&#x27;
+CHAUVET_LINK=&#x27;#1E6FA8&#x27;
+CHAUVET_LINK_VISITED=&#x27;#6C71C4&#x27;
+CHAUVET_OK=&#x27;#5F7000&#x27;
+CHAUVET_WARN=&#x27;#8A6800&#x27;
+CHAUVET_ERR=&#x27;#C42926&#x27;
+CHAUVET_INFO=&#x27;#1D7A73&#x27;
+CHAUVET_ON_ACCENT=&#x27;#111111&#x27;
+CHAUVET_ON_ERR=&#x27;#FFFFFF&#x27;
+</pre></div><div class="tab-pane" data-pane="light-7">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-7">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-7">/* Generated by chauvet-tk export desktop (solarized / light) */
+/* Theme: Solarized v1.0.0 */
+* {
+    c-bg:            #EEE8D5;
+    c-bg-alt:        #F5EFDC;
+    c-paper:         #FDF6E3;
+    c-panel:         #EEE8D5;
+    c-border:        #DDD6C1;
+    c-border-strong: #93A1A1;
+    c-fg:            #586E75;
+    c-fg-strong:     #073642;
+    c-fg-muted:      #5F747C;
+    c-accent:        #268BD2;
+    c-on-accent:     #111111;
+    c-link:          #1E6FA8;
+    c-link-visited:  #6C71C4;
+    c-ok:            #5F7000;
+    c-warn:          #8A6800;
+    c-err:           #C42926;
+    c-on-err:        #FFFFFF;
+    c-info:          #1D7A73;
+}
+</pre></div><div class="tab-pane" data-pane="light-8">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-8">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-8">&quot; Generated by chauvet-tk export desktop (solarized / light)
+&quot; Theme: Solarized v1.0.0
+
+hi clear
+if exists(&quot;syntax_on&quot;)
+  syntax reset
+endif
+
+set background=light
+
+let g:colors_name = &quot;solarized&quot;
+
+if !exists(&#x27;$VIM_THEME_BG&#x27;) || empty($VIM_THEME_BG)
+  let s:bg_enabled = 1
+else
+  let s:bg_enabled = ($VIM_THEME_BG !=# &#x27;0&#x27;)
+endif
+
+if &amp;background ==# &#x27;light&#x27;
+  if s:bg_enabled
+    hi Normal guifg=#586E75 ctermfg=242 guibg=#FDF6E3 ctermbg=230
+    hi LineNr guifg=#93A1A1 ctermfg=247 guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+    hi NonText guifg=#93A1A1 ctermfg=247 guibg=#FDF6E3 ctermbg=230
+    hi EndOfBuffer guifg=#DDD6C1 ctermfg=187 guibg=#FDF6E3 ctermbg=230
+    hi SignColumn guifg=#5F747C ctermfg=242 guibg=#F5EFDC ctermbg=255
+    hi FoldColumn guifg=#268BD2 ctermfg=32 guibg=#F5EFDC ctermbg=255
+  else
+    hi Normal guifg=#586E75 ctermfg=242 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#93A1A1 ctermfg=247 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#93A1A1 ctermfg=247 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#DDD6C1 ctermfg=187 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#5F747C ctermfg=242 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#268BD2 ctermfg=32 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#EEE8D5 ctermbg=254
+  hi CursorLineNr guifg=#8A6800 ctermfg=94 guibg=#F5EFDC ctermbg=255 gui=bold cterm=bold
+  hi VertSplit guifg=#DDD6C1 ctermfg=187 guibg=#EEE8D5 ctermbg=254 gui=NONE cterm=NONE
+  hi StatusLine guifg=#586E75 ctermfg=242 guibg=#EEE8D5 ctermbg=254 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#5F747C ctermfg=242 guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi TabLine guifg=#5F747C ctermfg=242 guibg=#F5EFDC ctermbg=255 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#5F747C ctermfg=242 guibg=#EEE8D5 ctermbg=254 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32 gui=bold cterm=bold
+  hi Pmenu guifg=#586E75 ctermfg=242 guibg=#EEE8D5 ctermbg=254
+  hi PmenuSel guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32 gui=bold cterm=bold
+  hi PmenuSbar guibg=#F5EFDC ctermbg=255
+  hi PmenuThumb guibg=#93A1A1 ctermbg=247
+  hi Visual guifg=#073642 ctermfg=236 guibg=#EEE8D5 ctermbg=254
+  hi VisualNOS guifg=#073642 ctermfg=236 guibg=#EEE8D5 ctermbg=254
+  hi Search guifg=#FFFFFF ctermfg=231 guibg=#8A6800 ctermbg=94
+  hi IncSearch guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32 gui=bold cterm=bold
+  hi MatchParen guifg=#FFFFFF ctermfg=231 guibg=#8A6800 ctermbg=94 gui=bold cterm=bold
+  hi Folded guifg=#5F747C ctermfg=242 guibg=#EEE8D5 ctermbg=254
+  hi Title guifg=#268BD2 ctermfg=32 gui=bold cterm=bold
+  hi Directory guifg=#1E6FA8 ctermfg=25
+  hi SpecialKey guifg=#93A1A1 ctermfg=247
+  hi MoreMsg guifg=#5F7000 ctermfg=58
+  hi Question guifg=#5F7000 ctermfg=58
+  hi WarningMsg guifg=#8A6800 ctermfg=94
+  hi ErrorMsg guifg=#FFFFFF ctermfg=231 guibg=#C42926 ctermbg=160
+  hi Underlined guifg=#1E6FA8 ctermfg=25 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#5F747C ctermfg=242 gui=italic cterm=italic
+  hi Todo guifg=#268BD2 ctermfg=32 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#1D7A73 ctermfg=30
+  hi String guifg=#5F7000 ctermfg=58
+  hi Character guifg=#5F7000 ctermfg=58
+  hi Number guifg=#1E6FA8 ctermfg=25
+  hi Boolean guifg=#1D7A73 ctermfg=30
+  hi Float guifg=#1E6FA8 ctermfg=25
+  hi Identifier guifg=#268BD2 ctermfg=32
+  hi Function guifg=#8A6800 ctermfg=94
+  hi Statement guifg=#6C71C4 ctermfg=61
+  hi Conditional guifg=#6C71C4 ctermfg=61
+  hi Repeat guifg=#6C71C4 ctermfg=61
+  hi Keyword guifg=#6C71C4 ctermfg=61
+  hi Operator guifg=#586E75 ctermfg=242
+  hi Exception guifg=#C42926 ctermfg=160
+  hi PreProc guifg=#8A6800 ctermfg=94
+  hi Include guifg=#8A6800 ctermfg=94
+  hi Define guifg=#8A6800 ctermfg=94
+  hi Macro guifg=#8A6800 ctermfg=94
+  hi Type guifg=#1D7A73 ctermfg=30
+  hi StorageClass guifg=#1D7A73 ctermfg=30
+  hi Structure guifg=#1D7A73 ctermfg=30
+  hi Special guifg=#268BD2 ctermfg=32
+  hi Delimiter guifg=#5F747C ctermfg=242
+  hi Error guifg=#FFFFFF ctermfg=231 guibg=#C42926 ctermbg=160
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#FFFFFF ctermfg=231 guibg=#5F7000 ctermbg=58
+  hi DiffChange guifg=#FFFFFF ctermfg=231 guibg=#1D7A73 ctermbg=30
+  hi DiffDelete guifg=#FFFFFF ctermfg=231 guibg=#C42926 ctermbg=160
+  hi DiffText guifg=#FFFFFF ctermfg=231 guibg=#8A6800 ctermbg=94 gui=bold cterm=bold
+  hi SpellBad guifg=#C42926 ctermfg=160 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#8A6800 ctermfg=94 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#1D7A73 ctermfg=30 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#1E6FA8 ctermfg=25 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#C42926 ctermfg=160
+  hi DiagnosticWarn guifg=#8A6800 ctermfg=94
+  hi DiagnosticInfo guifg=#1D7A73 ctermfg=30
+  hi DiagnosticHint guifg=#1E6FA8 ctermfg=25
+  hi ALEErrorSign guifg=#C42926 ctermfg=160 guibg=#F5EFDC ctermbg=255 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#8A6800 ctermfg=94 guibg=#F5EFDC ctermbg=255 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#EEE8D5&#x27;
+  let g:terminal_color_1 = &#x27;#C42926&#x27;
+  let g:terminal_color_2 = &#x27;#5F7000&#x27;
+  let g:terminal_color_3 = &#x27;#8A6800&#x27;
+  let g:terminal_color_4 = &#x27;#1D7A73&#x27;
+  let g:terminal_color_5 = &#x27;#6C71C4&#x27;
+  let g:terminal_color_6 = &#x27;#268BD2&#x27;
+  let g:terminal_color_7 = &#x27;#586E75&#x27;
+  let g:terminal_color_8 = &#x27;#93A1A1&#x27;
+  let g:terminal_color_9 = &#x27;#A6000D&#x27;
+  let g:terminal_color_10 = &#x27;#4A5800&#x27;
+  let g:terminal_color_11 = &#x27;#6E5200&#x27;
+  let g:terminal_color_12 = &#x27;#00625C&#x27;
+  let g:terminal_color_13 = &#x27;#5659AA&#x27;
+  let g:terminal_color_14 = &#x27;#0072B5&#x27;
+  let g:terminal_color_15 = &#x27;#073642&#x27;
+else
+  if s:bg_enabled
+    hi Normal guifg=#93A1A1 ctermfg=247 guibg=#002B36 ctermbg=235
+    hi LineNr guifg=#586E75 ctermfg=242 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+    hi NonText guifg=#586E75 ctermfg=242 guibg=#002B36 ctermbg=235
+    hi EndOfBuffer guifg=#194C58 ctermfg=238 guibg=#002B36 ctermbg=235
+    hi SignColumn guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236
+    hi FoldColumn guifg=#2AA198 ctermfg=37 guibg=#073642 ctermbg=236
+  else
+    hi Normal guifg=#93A1A1 ctermfg=247 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#586E75 ctermfg=242 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#586E75 ctermfg=242 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#194C58 ctermfg=238 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#839496 ctermfg=246 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#2AA198 ctermfg=37 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#073642 ctermbg=236
+  hi CursorLineNr guifg=#B58900 ctermfg=136 guibg=#073642 ctermbg=236 gui=bold cterm=bold
+  hi VertSplit guifg=#194C58 ctermfg=238 guibg=#00212B ctermbg=234 gui=NONE cterm=NONE
+  hi StatusLine guifg=#93A1A1 ctermfg=247 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi TabLine guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#839496 ctermfg=246 guibg=#00212B ctermbg=234 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#111111 ctermfg=233 guibg=#2AA198 ctermbg=37 gui=bold cterm=bold
+  hi Pmenu guifg=#93A1A1 ctermfg=247 guibg=#073642 ctermbg=236
+  hi PmenuSel guifg=#111111 ctermfg=233 guibg=#2AA198 ctermbg=37 gui=bold cterm=bold
+  hi PmenuSbar guibg=#073642 ctermbg=236
+  hi PmenuThumb guibg=#586E75 ctermbg=242
+  hi Visual guifg=#EEE8D5 ctermfg=254 guibg=#073642 ctermbg=236
+  hi VisualNOS guifg=#EEE8D5 ctermfg=254 guibg=#073642 ctermbg=236
+  hi Search guifg=#111111 ctermfg=233 guibg=#B58900 ctermbg=136
+  hi IncSearch guifg=#111111 ctermfg=233 guibg=#2AA198 ctermbg=37 gui=bold cterm=bold
+  hi MatchParen guifg=#111111 ctermfg=233 guibg=#B58900 ctermbg=136 gui=bold cterm=bold
+  hi Folded guifg=#839496 ctermfg=246 guibg=#073642 ctermbg=236
+  hi Title guifg=#2AA198 ctermfg=37 gui=bold cterm=bold
+  hi Directory guifg=#268BD2 ctermfg=32
+  hi SpecialKey guifg=#586E75 ctermfg=242
+  hi MoreMsg guifg=#859900 ctermfg=100
+  hi Question guifg=#859900 ctermfg=100
+  hi WarningMsg guifg=#B58900 ctermfg=136
+  hi ErrorMsg guifg=#FFFFFF ctermfg=231 guibg=#DC322F ctermbg=160
+  hi Underlined guifg=#268BD2 ctermfg=32 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#839496 ctermfg=246 gui=italic cterm=italic
+  hi Todo guifg=#2AA198 ctermfg=37 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#268BD2 ctermfg=32
+  hi String guifg=#859900 ctermfg=100
+  hi Character guifg=#859900 ctermfg=100
+  hi Number guifg=#268BD2 ctermfg=32
+  hi Boolean guifg=#268BD2 ctermfg=32
+  hi Float guifg=#268BD2 ctermfg=32
+  hi Identifier guifg=#2AA198 ctermfg=37
+  hi Function guifg=#B58900 ctermfg=136
+  hi Statement guifg=#B58900 ctermfg=136
+  hi Conditional guifg=#B58900 ctermfg=136
+  hi Repeat guifg=#B58900 ctermfg=136
+  hi Keyword guifg=#B58900 ctermfg=136
+  hi Operator guifg=#93A1A1 ctermfg=247
+  hi Exception guifg=#DC322F ctermfg=160
+  hi PreProc guifg=#B58900 ctermfg=136
+  hi Include guifg=#B58900 ctermfg=136
+  hi Define guifg=#B58900 ctermfg=136
+  hi Macro guifg=#B58900 ctermfg=136
+  hi Type guifg=#268BD2 ctermfg=32
+  hi StorageClass guifg=#268BD2 ctermfg=32
+  hi Structure guifg=#268BD2 ctermfg=32
+  hi Special guifg=#2AA198 ctermfg=37
+  hi Delimiter guifg=#839496 ctermfg=246
+  hi Error guifg=#FFFFFF ctermfg=231 guibg=#DC322F ctermbg=160
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#111111 ctermfg=233 guibg=#859900 ctermbg=100
+  hi DiffChange guifg=#111111 ctermfg=233 guibg=#268BD2 ctermbg=32
+  hi DiffDelete guifg=#FFFFFF ctermfg=231 guibg=#DC322F ctermbg=160
+  hi DiffText guifg=#111111 ctermfg=233 guibg=#B58900 ctermbg=136 gui=bold cterm=bold
+  hi SpellBad guifg=#DC322F ctermfg=160 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#B58900 ctermfg=136 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#268BD2 ctermfg=32 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#268BD2 ctermfg=32 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#DC322F ctermfg=160
+  hi DiagnosticWarn guifg=#B58900 ctermfg=136
+  hi DiagnosticInfo guifg=#268BD2 ctermfg=32
+  hi DiagnosticHint guifg=#268BD2 ctermfg=32
+  hi ALEErrorSign guifg=#DC322F ctermfg=160 guibg=#073642 ctermbg=236 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#B58900 ctermfg=136 guibg=#073642 ctermbg=236 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#00212B&#x27;
+  let g:terminal_color_1 = &#x27;#DC322F&#x27;
+  let g:terminal_color_2 = &#x27;#859900&#x27;
+  let g:terminal_color_3 = &#x27;#B58900&#x27;
+  let g:terminal_color_4 = &#x27;#268BD2&#x27;
+  let g:terminal_color_5 = &#x27;#B58900&#x27;
+  let g:terminal_color_6 = &#x27;#2AA198&#x27;
+  let g:terminal_color_7 = &#x27;#93A1A1&#x27;
+  let g:terminal_color_8 = &#x27;#586E75&#x27;
+  let g:terminal_color_9 = &#x27;#F95048&#x27;
+  let g:terminal_color_10 = &#x27;#9DB232&#x27;
+  let g:terminal_color_11 = &#x27;#CFA232&#x27;
+  let g:terminal_color_12 = &#x27;#45A4ED&#x27;
+  let g:terminal_color_13 = &#x27;#CFA232&#x27;
+  let g:terminal_color_14 = &#x27;#4ABAB1&#x27;
+  let g:terminal_color_15 = &#x27;#EEE8D5&#x27;
+endif
+
+&quot; ex:ft=vim:
+</pre></div><div class="tab-pane" data-pane="light-9">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-solarized-light-9">Copy</button>  </div>  <pre class="code" id="cfg-solarized-light-9">&quot; Generated by chauvet-tk export desktop (solarized / light)
+&quot; Theme: Solarized v1.0.0
+
+set background=light
+
+if &amp;background ==# &#x27;light&#x27;
+  let s:N1 = [ &#x27;#111111&#x27;, &#x27;#268BD2&#x27;, 233, 32 ]
+  let s:N2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:N3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:I1 = [ &#x27;#FFFFFF&#x27;, &#x27;#1E6FA8&#x27;, 231, 25 ]
+  let s:I2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:I3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:V1 = [ &#x27;#FFFFFF&#x27;, &#x27;#8A6800&#x27;, 231, 94 ]
+  let s:V2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:V3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:R1 = [ &#x27;#FFFFFF&#x27;, &#x27;#C42926&#x27;, 231, 160 ]
+  let s:R2 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:R3 = [ &#x27;#586E75&#x27;, &#x27;#EEE8D5&#x27;, 242, 254 ]
+  let s:IA = [ &#x27;#5F747C&#x27;, &#x27;#F5EFDC&#x27;, 242, 255 ]
+  let s:WA = [ &#x27;#FFFFFF&#x27;, &#x27;#8A6800&#x27;, 231, 94 ]
+  let s:ER = [ &#x27;#FFFFFF&#x27;, &#x27;#C42926&#x27;, 231, 160 ]
+  let s:TS = [ &#x27;#111111&#x27;, &#x27;#268BD2&#x27;, 233, 32 ]
+else
+  let s:N1 = [ &#x27;#111111&#x27;, &#x27;#2AA198&#x27;, 233, 37 ]
+  let s:N2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:N3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:I1 = [ &#x27;#111111&#x27;, &#x27;#268BD2&#x27;, 233, 32 ]
+  let s:I2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:I3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:V1 = [ &#x27;#111111&#x27;, &#x27;#B58900&#x27;, 233, 136 ]
+  let s:V2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:V3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:R1 = [ &#x27;#FFFFFF&#x27;, &#x27;#DC322F&#x27;, 231, 160 ]
+  let s:R2 = [ &#x27;#93A1A1&#x27;, &#x27;#073642&#x27;, 247, 236 ]
+  let s:R3 = [ &#x27;#93A1A1&#x27;, &#x27;#00212B&#x27;, 247, 234 ]
+  let s:IA = [ &#x27;#839496&#x27;, &#x27;#073642&#x27;, 246, 236 ]
+  let s:WA = [ &#x27;#111111&#x27;, &#x27;#B58900&#x27;, 233, 136 ]
+  let s:ER = [ &#x27;#FFFFFF&#x27;, &#x27;#DC322F&#x27;, 231, 160 ]
+  let s:TS = [ &#x27;#111111&#x27;, &#x27;#2AA198&#x27;, 233, 37 ]
+endif
+
+let g:airline#themes#solarized#palette = {}
+let g:airline#themes#solarized#palette.normal = airline#themes#generate_color_map(s:N1, s:N2, s:N3)
+let g:airline#themes#solarized#palette.insert = airline#themes#generate_color_map(s:I1, s:I2, s:I3)
+let g:airline#themes#solarized#palette.insert_replace = {
+      \ &#x27;airline_a&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ &#x27;airline_z&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#solarized#palette.visual = airline#themes#generate_color_map(s:V1, s:V2, s:V3)
+let g:airline#themes#solarized#palette.replace = airline#themes#generate_color_map(s:R1, s:R2, s:R3)
+let g:airline#themes#solarized#palette.inactive = airline#themes#generate_color_map(s:IA, s:IA, s:IA)
+let g:airline#themes#solarized#palette.accents = {
+      \ &#x27;red&#x27;: [ s:ER[1], &#x27;&#x27;, s:ER[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#solarized#palette.tabline = {
+      \ &#x27;airline_tab&#x27;:     s:N2,
+      \ &#x27;airline_tabsel&#x27;:  s:TS,
+      \ &#x27;airline_tabtype&#x27;: s:V1,
+      \ &#x27;airline_tabfill&#x27;: s:IA,
+      \ &#x27;airline_tabmod&#x27;:  s:WA,
+      \ }
+let g:airline#themes#solarized#palette.normal.airline_warning = s:WA
+let g:airline#themes#solarized#palette.normal.airline_error = s:ER
+
+&quot; ex:ft=vim:
+</pre></div></div></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  var SPEC_KEYS = ["desktop", "editor", "dashlets", "configs"];
+  var specMode = "multi";
+
+  function setUiScheme(scheme) {
+    var val = scheme === "dark" || scheme === "light" ? scheme : "auto";
+    document.documentElement.setAttribute("data-ui-scheme", val);
+    document.querySelectorAll("[data-set-ui-scheme]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setUiScheme === val ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-ui-scheme", val); } catch (_) {}
+  }
+  function setPol(pol) {
+    document.documentElement.setAttribute("data-polarity", pol);
+    document.querySelectorAll("[data-set-pol]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setPol === pol ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-pol", pol); } catch (_) {}
+  }
+  function setVimBg(val) {
+    document.documentElement.setAttribute("data-vim-bg", val);
+    document.querySelectorAll("[data-set-vim-bg]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setVimBg === val ? "true" : "false");
+    });
+  }
+  function setS1View(val) {
+    var v = val === "both" ? "both" : "active";
+    document.documentElement.setAttribute("data-s1-view", v);
+    document.querySelectorAll("button[data-set-s1-view]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setS1View === v ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-s1-view", v); } catch (_) {}
+  }
+  function getActiveSpecs() {
+    return SPEC_KEYS.filter(function (k) {
+      return document.documentElement.getAttribute("data-spec-" + k) === "1";
+    });
+  }
+  function applySpecs(activeList, mode) {
+    var set = {};
+    activeList.forEach(function (k) {
+      if (SPEC_KEYS.indexOf(k) !== -1) set[k] = true;
+    });
+    var finalList = SPEC_KEYS.filter(function (k) { return set[k]; });
+    if (!finalList.length) finalList = ["desktop"];
+    if (mode === "tabs" && finalList.length > 1) finalList = [finalList[0]];
+    specMode = mode === "tabs" ? "tabs" : "multi";
+    document.documentElement.setAttribute("data-spec-mode", specMode);
+    SPEC_KEYS.forEach(function (k) {
+      var on = finalList.indexOf(k) !== -1;
+      document.documentElement.setAttribute("data-spec-" + k, on ? "1" : "0");
+      document.querySelectorAll('[data-spec-toggle="' + k + '"]').forEach(function (btn) {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    document.querySelectorAll("button[data-set-spec-mode]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setSpecMode === specMode ? "true" : "false");
+    });
+    try {
+      localStorage.setItem("chauvet-studio-spec-mode", specMode);
+      localStorage.setItem("chauvet-studio-specs", JSON.stringify(finalList));
+    } catch (_) {}
+  }
+  function activateTab(group, target) {
+    var btns = group.querySelectorAll("[data-tab]");
+    var panes = group.querySelectorAll("[data-pane]");
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.tab === target); });
+    panes.forEach(function (p) { p.classList.toggle("active", p.dataset.pane === target); });
+  }
+  function bindHeader() {
+    document.querySelectorAll("[data-set-ui-scheme]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setUiScheme(btn.dataset.setUiScheme); });
+    });
+    document.querySelectorAll("[data-set-pol]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setPol(btn.dataset.setPol); });
+    });
+    document.querySelectorAll("[data-set-vim-bg]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setVimBg(btn.dataset.setVimBg); });
+    });
+  }
+  var mainEl = document.querySelector("main");
+  if (mainEl) {
+    mainEl.addEventListener("click", function (ev) {
+      var s1Btn = ev.target.closest("button[data-set-s1-view]");
+      if (s1Btn) {
+        setS1View(s1Btn.dataset.setS1View);
+        return;
+      }
+      var modeBtn = ev.target.closest("button[data-set-spec-mode]");
+      if (modeBtn) {
+        applySpecs(getActiveSpecs(), modeBtn.dataset.setSpecMode);
+        return;
+      }
+      var allBtn = ev.target.closest("button[data-spec-all]");
+      if (allBtn) {
+        applySpecs(SPEC_KEYS.slice(), "multi");
+        return;
+      }
+      var specBtn = ev.target.closest("button[data-spec-toggle]");
+      if (specBtn) {
+        var key = specBtn.dataset.specToggle;
+        if (specMode === "tabs" || ev.shiftKey) {
+          applySpecs([key], specMode);
+        } else {
+          var cur = getActiveSpecs();
+          var idx = cur.indexOf(key);
+          if (idx === -1) {
+            cur.push(key);
+          } else if (cur.length > 1) {
+            cur.splice(idx, 1);
+          }
+          applySpecs(cur, "multi");
+        }
+        return;
+      }
+      var tabBtn = ev.target.closest("button[data-tab]");
+      if (tabBtn) {
+        var group = tabBtn.closest("[data-tab-group]");
+        if (group) activateTab(group, tabBtn.dataset.tab);
+        return;
+      }
+      var copyBtn = ev.target.closest("button[data-copy-target]");
+      if (copyBtn) {
+        var el = document.getElementById(copyBtn.dataset.copyTarget);
+        if (!el || !navigator.clipboard) return;
+        navigator.clipboard.writeText(el.textContent).then(function () {
+          var old = copyBtn.textContent;
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = old; }, 1200);
+        });
+      }
+    });
+  }
+  bindHeader();
+  var defPol = document.documentElement.getAttribute("data-default-pol") || "dark";
+  var savedUi = null;
+  var savedPol = null;
+  var savedS1 = null;
+  var savedMode = null;
+  var savedSpecs = null;
+  try {
+    savedUi = localStorage.getItem("chauvet-studio-ui-scheme");
+    savedPol = localStorage.getItem("chauvet-studio-pol");
+    savedS1 = localStorage.getItem("chauvet-studio-s1-view");
+    savedMode = localStorage.getItem("chauvet-studio-spec-mode");
+    var rawSpecs = localStorage.getItem("chauvet-studio-specs");
+    if (rawSpecs) savedSpecs = JSON.parse(rawSpecs);
+  } catch (_) {}
+  setUiScheme(savedUi || "auto");
+  setPol(savedPol === "light" || savedPol === "dark" ? savedPol : defPol);
+  setVimBg("1");
+  setS1View(savedS1 || "active");
+  applySpecs(
+    Array.isArray(savedSpecs) && savedSpecs.length ? savedSpecs : ["desktop", "editor"],
+    savedMode || "multi"
+  );
+  window.__chauvetStudio = {
+    setUiScheme: setUiScheme,
+    setPol: setPol,
+    setVimBg: setVimBg,
+    setS1View: setS1View,
+    applySpecs: applySpecs,
+    activateTab: activateTab
+  };
+})();
+</script>
+</body>
+</html>

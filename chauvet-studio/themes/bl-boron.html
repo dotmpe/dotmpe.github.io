@@ -1,0 +1,2904 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-scheme="auto" data-polarity="dark" data-default-pol="dark" data-vim-bg="1" data-s1-view="active" data-spec-mode="multi" data-spec-desktop="1" data-spec-editor="1" data-spec-dashlets="0" data-spec-configs="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BunsenLabs Boron — chauvet-studio</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ui-bg: Canvas;
+  --ui-fg: CanvasText;
+  --ui-field: Field;
+  --ui-field-fg: FieldText;
+  --ui-btn-bg: ButtonFace;
+  --ui-btn-fg: ButtonText;
+  --ui-muted: GrayText;
+  --ui-link: LinkText;
+  --ui-accent: Highlight;
+  --ui-accent: AccentColor;
+  --ui-accent-fg: HighlightText;
+  --ui-accent-fg: AccentColorText;
+  --ui-panel: Canvas;
+  --ui-panel: color-mix(in srgb, Canvas 95%, CanvasText 5%);
+  --ui-panel-alt: Canvas;
+  --ui-panel-alt: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+  --ui-border: GrayText;
+  --ui-border: color-mix(in srgb, CanvasText 22%, Canvas);
+  --ui-border-strong: GrayText;
+  --ui-border-strong: color-mix(in srgb, CanvasText 38%, Canvas);
+  --ui-select: ButtonFace;
+  --ui-select: color-mix(in srgb, AccentColor 14%, Canvas);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[data-ui-scheme="dark"] { color-scheme: dark; }
+html[data-ui-scheme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  line-height: 1.4;
+}
+.is-hidden { display: none; }
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--ui-panel);
+  border-bottom: 1px solid var(--ui-border);
+}
+header.topbar a {
+  color: var(--ui-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+header.topbar h1 {
+  margin: 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meta-sub {
+  color: var(--ui-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 6px;
+  border-right: 1px solid var(--ui-border);
+}
+.ctrl-group:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+.ctrl-label {
+  color: var(--ui-muted);
+  font-size: 0.72rem;
+  font-family: ui-monospace, monospace;
+  margin-right: 2px;
+}
+button.ctrl {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+button.ctrl:hover:not(:disabled) {
+  background: var(--ui-panel-alt);
+}
+button.ctrl:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.ctrl.primary,
+button.ctrl[aria-pressed="true"],
+button.ctrl.active {
+  background: var(--ui-accent);
+  color: var(--ui-accent-fg);
+  border-color: var(--ui-accent);
+  font-weight: 600;
+}
+button.ctrl.mini {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+main {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section.stage {
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+section.stage > h2 {
+  margin: 0 0 8px 0;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.workspace-split {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.workspace-split.is-editable {
+  grid-template-columns: minmax(400px, 530px) minmax(0, 1fr);
+}
+@media (max-width: 980px) {
+  .workspace-split,
+  .workspace-split.is-editable {
+    grid-template-columns: 1fr;
+  }
+}
+.badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  border: 1px solid var(--ui-border);
+  color: var(--ui-fg);
+  background: var(--ui-panel);
+  white-space: nowrap;
+}
+.badge.aaa {
+  border: 1.5px solid var(--ui-border-strong);
+  color: var(--ui-fg);
+  background: var(--ui-panel-alt);
+}
+.badge.aa {
+  border: 1px solid var(--ui-border-strong);
+  color: var(--ui-fg);
+  background: var(--ui-panel);
+}
+.badge.aa-large {
+  border: 1px dashed var(--ui-border-strong);
+  color: var(--ui-muted);
+}
+.badge.fail {
+  border: 1px dotted var(--ui-fg);
+  color: var(--ui-muted);
+  font-style: italic;
+}
+.badge.live {
+  border-color: var(--ui-accent);
+  background: var(--ui-select);
+  color: var(--ui-fg);
+}
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+.theme-card:hover { border-color: var(--ui-accent); }
+.theme-card h3 { margin: 0; font-size: 0.98rem; }
+.theme-card p { margin: 0; color: var(--ui-muted); font-size: 0.82rem; }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  height: 18px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+}
+.swatch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-bg);
+}
+.swatch-strip-cell,
+button.swatch-strip-btn {
+  display: block;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  border: 1px solid var(--ui-border);
+  padding: 0;
+}
+button.swatch-strip-btn { cursor: pointer; }
+button.swatch-strip-btn:hover,
+button.swatch-strip-btn.selected-row {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 0;
+  z-index: 2;
+}
+.ramp-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.ramp-cell {
+  border-radius: 3px;
+  border: 1px solid var(--ui-border);
+  padding: 5px 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-align: center;
+}
+.strip-label {
+  font-size: 0.72rem;
+  color: var(--ui-muted);
+  margin-bottom: 4px;
+  font-family: ui-monospace, monospace;
+}
+.pol-dark, .pol-light { display: none; }
+html[data-polarity="dark"] .pol-dark { display: block; }
+html[data-polarity="light"] .pol-light { display: block; }
+html[data-s1-view="both"] #stage-1 .pol-dark,
+html[data-s1-view="both"] #stage-1 .pol-light { display: block; }
+.stage1-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.spec-pane {
+  display: none;
+  margin-bottom: 12px;
+}
+.spec-pane:last-child { margin-bottom: 0; }
+html[data-spec-desktop="1"] .spec-pane[data-spec-pane="desktop"],
+html[data-spec-editor="1"] .spec-pane[data-spec-pane="editor"],
+html[data-spec-dashlets="1"] .spec-pane[data-spec-pane="dashlets"],
+html[data-spec-configs="1"] .spec-pane[data-spec-pane="configs"] { display: block; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.74rem;
+}
+table.data th, table.data td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: middle;
+}
+table.data th {
+  color: var(--ui-muted);
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  font-size: 0.71rem;
+}
+tr.selected-row {
+  background: var(--ui-select);
+}
+.chip {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--ui-border-strong);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.chip-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+}
+.editor-box {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.78rem;
+}
+.vim-body {
+  padding: 10px 12px;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.45;
+  transition: background 0.15s ease;
+}
+html[data-vim-bg="0"] .vim-body {
+  background: transparent !important;
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, CanvasText 10%, transparent) 0,
+    color-mix(in srgb, CanvasText 10%, transparent) 8px,
+    color-mix(in srgb, CanvasText 3%, transparent) 8px,
+    color-mix(in srgb, CanvasText 3%, transparent) 16px
+  ) !important;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bar-chips { display: flex; gap: 0; align-items: stretch; }
+.bar-chip { padding: 2px 7px; font-weight: 700; }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+pre.code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.74rem;
+  overflow-x: auto;
+  max-height: 360px;
+}
+details.wb-collapse {
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  background: var(--ui-bg);
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+details.wb-collapse > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ui-fg);
+  user-select: none;
+}
+details.wb-collapse[open] > summary {
+  margin-bottom: 8px;
+}
+.wb-panel {
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-bg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.wb-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wb-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .wb-grid { grid-template-columns: 1fr; }
+}
+.wb-preview-swatch {
+  width: 100%;
+  height: 70px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  margin-bottom: 5px;
+}
+.wb-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 72px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+.wb-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+.wb-fields label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ui-muted);
+}
+input.wb-input, select.wb-select {
+  padding: 3px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-field);
+  color: var(--ui-field-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.73rem;
+}
+select.wb-select { max-width: 145px; }
+select.tmap-select { max-width: 105px; font-size: 0.68rem; padding: 2px 3px; }
+.tmap-cell { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tmap-chip { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--ui-border-strong); display: inline-block; flex-shrink: 0; }
+.tmap-override { font-weight: 700; text-decoration: underline; }
+input.wb-hex { width: 70px; }
+.wb-status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-panel);
+  color: var(--ui-fg);
+  font-size: 0.78rem;
+  font-family: ui-monospace, monospace;
+  display: none;
+  max-width: 420px;
+}
+.wb-status.show { display: block; }
+.wb-status.ok { border: 1.5px solid var(--ui-border-strong); color: var(--ui-fg); }
+.wb-status.err { border: 1.5px dashed var(--ui-fg); color: var(--ui-fg); }
+.map-cell {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.theme-colors-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.tc-btn:hover, .tc-btn.active { border-color: var(--ui-accent); background: var(--ui-select); }
+.tc-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--ui-border-strong);
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1><a href="../index.html">&larr; Index</a> <span>BunsenLabs Boron</span> <span class="meta-sub">bl-boron v1.0.0 &middot; BunsenLabs-boron.rgb.tsv</span> </h1>
+  <div class="controls">
+    <span class="ctrl-group"><span class="ctrl-label">UI</span><button class="ctrl mini" type="button" data-set-ui-scheme="auto">Auto</button><button class="ctrl mini" type="button" data-set-ui-scheme="dark">Dark</button><button class="ctrl mini" type="button" data-set-ui-scheme="light">Light</button></span>
+    <span class="ctrl-group"><span class="ctrl-label">Theme</span><button class="ctrl mini" type="button" data-set-pol="dark">Dark</button><button class="ctrl mini" type="button" data-set-pol="light">Light</button></span>
+    <span class="ctrl-group"><button class="ctrl mini" type="button" data-set-vim-bg="1">$VIM_THEME_BG=1</button><button class="ctrl mini" type="button" data-set-vim-bg="0">$VIM_THEME_BG=0</button></span>
+  </div>
+</header>
+<main>
+  <section class="stage" id="stage-0">
+    <h2>Stage 0 — Source Swatches <span class="meta-sub">BunsenLabs-boron.rgb.tsv &middot; 20 swatches</span></h2>
+        <div id="stage-0-body">
+<div class="swatch-strip"><span class="swatch-strip-cell" style="background:#2B454F" title="#0 BunsenBoron0 #2B454F"></span><span class="swatch-strip-cell" style="background:#BC4B4F" title="#1 BunsenBoron1 #BC4B4F"></span><span class="swatch-strip-cell" style="background:#4BBC97" title="#2 BunsenBoron2 #4BBC97"></span><span class="swatch-strip-cell" style="background:#BC7B4B" title="#3 BunsenBoron3 #BC7B4B"></span><span class="swatch-strip-cell" style="background:#4B8BAD" title="#4 BunsenBoron4 #4B8BAD"></span><span class="swatch-strip-cell" style="background:#BC5B4B" title="#5 BunsenBoron5 #BC5B4B"></span><span class="swatch-strip-cell" style="background:#678B8B" title="#6 BunsenBoron6 #678B8B"></span><span class="swatch-strip-cell" style="background:#AFBCC9" title="#7 BunsenBoron7 #AFBCC9"></span><span class="swatch-strip-cell" style="background:#1E2B2E" title="#8 BunsenBoronBg #1E2B2E"></span><span class="swatch-strip-cell" style="background:#346078" title="#9 BunsenBoron8 #346078"></span><span class="swatch-strip-cell" style="background:#D54F53" title="#10 BunsenBoron9 #D54F53"></span><span class="swatch-strip-cell" style="background:#4FD5A9" title="#11 BunsenBoron10 #4FD5A9"></span><span class="swatch-strip-cell" style="background:#D5884F" title="#12 BunsenBoron11 #D5884F"></span><span class="swatch-strip-cell" style="background:#4F9BC3" title="#13 BunsenBoron12 #4F9BC3"></span><span class="swatch-strip-cell" style="background:#D56A4F" title="#14 BunsenBoron13 #D56A4F"></span><span class="swatch-strip-cell" style="background:#709B9B" title="#15 BunsenBoron14 #709B9B"></span><span class="swatch-strip-cell" style="background:#FFFFFF" title="#16 BunsenBoron15 #FFFFFF"></span><span class="swatch-strip-cell" style="background:#D7E8E8" title="#17 BunsenBoronFg #D7E8E8"></span><span class="swatch-strip-cell" style="background:#162022" title="#18 BunsenBoronBarBg #162022"></span><span class="swatch-strip-cell" style="background:#78CC96" title="#19 BunsenBoronTitleBarBg #78CC96"></span></div>
+<details class="wb-collapse" data-collapse="stage0-table"><summary>Swatch table (20 swatches) &mdash; hex, OKLCH, Lab, xterm, contrast</summary><div style="overflow-x:auto;">
+<table class="data"><thead><tr><th>#</th><th>Chip</th><th>Name</th><th>Hex</th><th>OKLCH (L C H)</th><th>CIE Lab</th><th>xterm</th><th>vs dark paper</th><th>vs light paper</th><th>Note</th></tr></thead><tbody><tr><td>0</td><td><span class="chip" style="background:#2B454F"></span></td><td>BunsenBoron0</td><td>#2B454F</td><td>0.374 0.036 224.2&deg;</td><td>27.7 -6.9 -9.1</td><td>238</td><td><span class="badge fail">1.44 FAIL</span></td><td><span class="badge aaa">9.66 AAA</span></td><td>Dark blue grey</td></tr><tr><td>1</td><td><span class="chip" style="background:#BC4B4F"></span></td><td>BunsenBoron1</td><td>#BC4B4F</td><td>0.564 0.146 21.0&deg;</td><td>47.4 +45.9 +21.3</td><td>131</td><td><span class="badge fail">2.96 FAIL</span></td><td><span class="badge aa">4.69 AA</span></td><td>Dusty red</td></tr><tr><td>2</td><td><span class="chip" style="background:#4BBC97"></span></td><td>BunsenBoron2</td><td>#4BBC97</td><td>0.720 0.117 168.3&deg;</td><td>69.3 -41.0 +9.3</td><td>72</td><td><span class="badge aa">6.21 AA</span></td><td><span class="badge fail">2.23 FAIL</span></td><td>Greeny blue</td></tr><tr><td>3</td><td><span class="chip" style="background:#BC7B4B"></span></td><td>BunsenBoron3</td><td>#BC7B4B</td><td>0.641 0.103 56.1&deg;</td><td>57.4 +20.5 +36.3</td><td>137</td><td><span class="badge aa-large">4.22 AA-large</span></td><td><span class="badge aa-large">3.29 AA-large</span></td><td>Clay brown</td></tr><tr><td>4</td><td><span class="chip" style="background:#4B8BAD"></span></td><td>BunsenBoron4</td><td>#4B8BAD</td><td>0.608 0.084 233.7&deg;</td><td>55.0 -10.5 -24.2</td><td>67</td><td><span class="badge aa-large">3.89 AA-large</span></td><td><span class="badge aa-large">3.57 AA-large</span></td><td>Dirty blue</td></tr><tr><td>5</td><td><span class="chip" style="background:#BC5B4B"></span></td><td>BunsenBoron5</td><td>#BC5B4B</td><td>0.586 0.129 30.9&deg;</td><td>50.3 +37.7 +27.5</td><td>131</td><td><span class="badge aa-large">3.29 AA-large</span></td><td><span class="badge aa-large">4.22 AA-large</span></td><td>Dark salmon</td></tr><tr><td>6</td><td><span class="chip" style="background:#678B8B"></span></td><td>BunsenBoron6</td><td>#678B8B</td><td>0.610 0.040 196.1&deg;</td><td>55.3 -12.5 -4.1</td><td>66</td><td><span class="badge aa-large">3.92 AA-large</span></td><td><span class="badge aa-large">3.54 AA-large</span></td><td>Steel grey</td></tr><tr><td>7</td><td><span class="chip" style="background:#AFBCC9"></span></td><td>BunsenBoron7</td><td>#AFBCC9</td><td>0.789 0.023 248.1&deg;</td><td>75.6 -1.8 -8.1</td><td>250</td><td><span class="badge aaa">7.54 AAA</span></td><td><span class="badge fail">1.84 FAIL</span></td><td>Bluey grey</td></tr><tr><td>8</td><td><span class="chip" style="background:#1E2B2E"></span></td><td>BunsenBoronBg</td><td>#1E2B2E</td><td>0.278 0.019 213.5&deg;</td><td>16.5 -4.6 -3.7</td><td>235</td><td><span class="badge fail">1.00 FAIL</span></td><td><span class="badge aaa">13.87 AAA</span></td><td>Charcoal</td></tr><tr><td>9</td><td><span class="chip" style="background:#346078"></span></td><td>BunsenBoron8</td><td>#346078</td><td>0.468 0.062 234.1&deg;</td><td>38.6 -7.7 -18.2</td><td>24</td><td><span class="badge fail">2.15 FAIL</span></td><td><span class="badge aa">6.46 AA</span></td><td>Metallic blue</td></tr><tr><td>10</td><td><span class="chip" style="background:#D54F53"></span></td><td>BunsenBoron9</td><td>#D54F53</td><td>0.609 0.169 21.9&deg;</td><td>52.2 +52.9 +26.1</td><td>167</td><td><span class="badge aa-large">3.52 AA-large</span></td><td><span class="badge aa-large">3.94 AA-large</span></td><td>Faded red</td></tr><tr><td>11</td><td><span class="chip" style="background:#4FD5A9"></span></td><td>BunsenBoron10</td><td>#4FD5A9</td><td>0.788 0.133 167.7&deg;</td><td>77.3 -46.8 +11.1</td><td>79</td><td><span class="badge aaa">7.93 AAA</span></td><td><span class="badge fail">1.75 FAIL</span></td><td>Green blue</td></tr><tr><td>12</td><td><span class="chip" style="background:#D5884F"></span></td><td>BunsenBoron11</td><td>#D5884F</td><td>0.695 0.119 55.7&deg;</td><td>63.6 +24.1 +42.3</td><td>173</td><td><span class="badge aa">5.18 AA</span></td><td><span class="badge fail">2.68 FAIL</span></td><td>Clay brown</td></tr><tr><td>13</td><td><span class="chip" style="background:#4F9BC3"></span></td><td>BunsenBoron12</td><td>#4F9BC3</td><td>0.657 0.096 233.8&deg;</td><td>60.8 -11.6 -27.7</td><td>67</td><td><span class="badge aa">4.73 AA</span></td><td><span class="badge fail">2.93 FAIL</span></td><td>Dirty blue</td></tr><tr><td>14</td><td><span class="chip" style="background:#D56A4F"></span></td><td>BunsenBoron13</td><td>#D56A4F</td><td>0.645 0.141 35.3&deg;</td><td>57.1 +39.9 +34.5</td><td>167</td><td><span class="badge aa-large">4.17 AA-large</span></td><td><span class="badge aa-large">3.33 AA-large</span></td><td>Terracota</td></tr><tr><td>15</td><td><span class="chip" style="background:#709B9B"></span></td><td>BunsenBoron14</td><td>#709B9B</td><td>0.658 0.047 196.1&deg;</td><td>61.0 -14.5 -4.7</td><td>246</td><td><span class="badge aa">4.76 AA</span></td><td><span class="badge fail">2.92 FAIL</span></td><td>Greyish teal</td></tr><tr><td>16</td><td><span class="chip" style="background:#FFFFFF"></span></td><td>BunsenBoron15</td><td>#FFFFFF</td><td>1.000 0.000 0.0&deg;</td><td>100.0 -0.0 +0.0</td><td>231</td><td><span class="badge aaa">14.58 AAA</span></td><td><span class="badge fail">1.05 FAIL</span></td><td>White</td></tr><tr><td>17</td><td><span class="chip" style="background:#D7E8E8"></span></td><td>BunsenBoronFg</td><td>#D7E8E8</td><td>0.918 0.018 196.8&deg;</td><td>90.8 -5.6 -1.9</td><td>254</td><td><span class="badge aaa">11.52 AAA</span></td><td><span class="badge fail">1.20 FAIL</span></td><td>Silver</td></tr><tr><td>18</td><td><span class="chip" style="background:#162022"></span></td><td>BunsenBoronBarBg</td><td>#162022</td><td>0.235 0.015 211.2&deg;</td><td>11.4 -3.8 -2.8</td><td>234</td><td><span class="badge fail">1.14 FAIL</span></td><td><span class="badge aaa">15.80 AAA</span></td><td>Bar background</td></tr><tr><td>19</td><td><span class="chip" style="background:#78CC96"></span></td><td>BunsenBoronTitleBarBg</td><td>#78CC96</td><td>0.777 0.113 154.6&deg;</td><td>75.7 -37.4 +19.1</td><td>79</td><td><span class="badge aaa">7.55 AAA</span></td><td><span class="badge fail">1.84 FAIL</span></td><td>Title bar background</td></tr></tbody></table>
+</div>
+</details>
+<details class="wb-collapse" data-collapse="stage0-plot"><summary>OKLCH Lightness/Chroma scatter &amp; Hue wheel</summary><div class="svg-wrap pol-dark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="BunsenLabs Boron OKLCH plot (dark)">
+  <rect x="0" y="0" width="760" height="280" rx="8" fill="#1E2B2E"/>
+  <text x="54" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">OKLCH Lightness vs Chroma</text>
+  <rect x="54" y="36" width="350" height="200" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <line x1="54.0" y1="196.0" x2="404.0" y2="196.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="200.0" text-anchor="end" font-family="monospace" font-size="10" fill="#8FB0B0">0.2</text>
+  <line x1="54.0" y1="156.0" x2="404.0" y2="156.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="160.0" text-anchor="end" font-family="monospace" font-size="10" fill="#8FB0B0">0.4</text>
+  <line x1="54.0" y1="116.0" x2="404.0" y2="116.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="120.0" text-anchor="end" font-family="monospace" font-size="10" fill="#8FB0B0">0.6</text>
+  <line x1="54.0" y1="76.0" x2="404.0" y2="76.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="80.0" text-anchor="end" font-family="monospace" font-size="10" fill="#8FB0B0">0.8</text>
+  <line x1="112.3" y1="36.0" x2="112.3" y2="236.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="112.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">0.05</text>
+  <line x1="170.7" y1="36.0" x2="170.7" y2="236.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="170.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">0.10</text>
+  <line x1="229.0" y1="36.0" x2="229.0" y2="236.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="229.0" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">0.15</text>
+  <line x1="287.3" y1="36.0" x2="287.3" y2="236.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="287.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">0.20</text>
+  <line x1="345.7" y1="36.0" x2="345.7" y2="236.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="345.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">0.25</text>
+  <text x="229.0" y="268.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#8FB0B0">Chroma (C)</text>
+  <text x="16" y="136.0" text-anchor="middle" transform="rotate(-90 16 136.0)" font-family="sans-serif" font-size="10" fill="#8FB0B0">Lightness (L)</text>
+  <circle cx="96.0" cy="161.3" r="6.5" fill="#2B454F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron0 #2B454F | L=0.374 C=0.036 H=224.2</title></circle>
+  <circle cx="224.4" cy="123.2" r="6.5" fill="#BC4B4F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron1 #BC4B4F | L=0.564 C=0.146 H=21.0</title></circle>
+  <circle cx="190.3" cy="91.9" r="6.5" fill="#4BBC97" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron2 #4BBC97 | L=0.720 C=0.117 H=168.3</title></circle>
+  <circle cx="174.5" cy="107.9" r="6.5" fill="#BC7B4B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron3 #BC7B4B | L=0.641 C=0.103 H=56.1</title></circle>
+  <circle cx="151.6" cy="114.4" r="6.5" fill="#4B8BAD" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron4 #4B8BAD | L=0.608 C=0.084 H=233.7</title></circle>
+  <circle cx="203.9" cy="118.8" r="6.5" fill="#BC5B4B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron5 #BC5B4B | L=0.586 C=0.129 H=30.9</title></circle>
+  <circle cx="100.8" cy="114.0" r="6.5" fill="#678B8B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron6 #678B8B | L=0.610 C=0.040 H=196.1</title></circle>
+  <circle cx="81.3" cy="78.2" r="6.5" fill="#AFBCC9" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron7 #AFBCC9 | L=0.789 C=0.023 H=248.1</title></circle>
+  <circle cx="75.6" cy="180.3" r="6.5" fill="#1E2B2E" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronBg #1E2B2E | L=0.278 C=0.019 H=213.5</title></circle>
+  <circle cx="126.8" cy="142.4" r="6.5" fill="#346078" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron8 #346078 | L=0.468 C=0.062 H=234.1</title></circle>
+  <circle cx="251.0" cy="114.2" r="6.5" fill="#D54F53" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron9 #D54F53 | L=0.609 C=0.169 H=21.9</title></circle>
+  <circle cx="209.6" cy="78.4" r="6.5" fill="#4FD5A9" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron10 #4FD5A9 | L=0.788 C=0.133 H=167.7</title></circle>
+  <circle cx="193.2" cy="97.0" r="6.5" fill="#D5884F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron11 #D5884F | L=0.695 C=0.119 H=55.7</title></circle>
+  <circle cx="166.0" cy="104.6" r="6.5" fill="#4F9BC3" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron12 #4F9BC3 | L=0.657 C=0.096 H=233.8</title></circle>
+  <circle cx="218.6" cy="107.0" r="6.5" fill="#D56A4F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron13 #D56A4F | L=0.645 C=0.141 H=35.3</title></circle>
+  <circle cx="108.4" cy="104.3" r="6.5" fill="#709B9B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron14 #709B9B | L=0.658 C=0.047 H=196.1</title></circle>
+  <circle cx="54.0" cy="36.0" r="6.5" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron15 #FFFFFF | L=1.000 C=0.000 H=0.0</title></circle>
+  <circle cx="75.1" cy="52.3" r="6.5" fill="#D7E8E8" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronFg #D7E8E8 | L=0.918 C=0.018 H=196.8</title></circle>
+  <circle cx="71.2" cy="189.0" r="6.5" fill="#162022" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronBarBg #162022 | L=0.235 C=0.015 H=211.2</title></circle>
+  <circle cx="186.3" cy="80.6" r="6.5" fill="#78CC96" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronTitleBarBg #78CC96 | L=0.777 C=0.113 H=154.6</title></circle>
+  <text x="585" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#FFFFFF">OKLCH Hue / Chroma Wheel</text>
+  <circle cx="585.0" cy="140.0" r="30.4" fill="none" stroke="#314E59" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="60.7" fill="none" stroke="#314E59" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="92.0" fill="none" stroke="#314E59" stroke-width="0.9" opacity="0.8"/>
+  <line x1="585.0" y1="140.0" x2="677.0" y2="140.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="693.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">0°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="48.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="37.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">90°</text>
+  <line x1="585.0" y1="140.0" x2="493.0" y2="140.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="477.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">180°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="232.0" stroke="#314E59" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="249.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#8FB0B0">270°</text>
+  <circle cx="577.1" cy="147.7" r="6.2" fill="#2B454F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron0 #2B454F | L=0.374 C=0.036 H=224.2</title></circle>
+  <circle cx="626.8" cy="124.0" r="6.2" fill="#BC4B4F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron1 #BC4B4F | L=0.564 C=0.146 H=21.0</title></circle>
+  <circle cx="549.9" cy="132.7" r="6.2" fill="#4BBC97" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron2 #4BBC97 | L=0.720 C=0.117 H=168.3</title></circle>
+  <circle cx="602.7" cy="113.7" r="6.2" fill="#BC7B4B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron3 #BC7B4B | L=0.641 C=0.103 H=56.1</title></circle>
+  <circle cx="569.8" cy="160.7" r="6.2" fill="#4B8BAD" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron4 #4B8BAD | L=0.608 C=0.084 H=233.7</title></circle>
+  <circle cx="618.8" cy="119.7" r="6.2" fill="#BC5B4B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron5 #BC5B4B | L=0.586 C=0.129 H=30.9</title></circle>
+  <circle cx="573.2" cy="143.4" r="6.2" fill="#678B8B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron6 #678B8B | L=0.610 C=0.040 H=196.1</title></circle>
+  <circle cx="582.3" cy="146.7" r="6.2" fill="#AFBCC9" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron7 #AFBCC9 | L=0.789 C=0.023 H=248.1</title></circle>
+  <circle cx="580.3" cy="143.1" r="6.2" fill="#1E2B2E" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronBg #1E2B2E | L=0.278 C=0.019 H=213.5</title></circle>
+  <circle cx="573.8" cy="155.5" r="6.2" fill="#346078" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron8 #346078 | L=0.468 C=0.062 H=234.1</title></circle>
+  <circle cx="633.0" cy="120.7" r="6.2" fill="#D54F53" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron9 #D54F53 | L=0.609 C=0.169 H=21.9</title></circle>
+  <circle cx="545.0" cy="131.3" r="6.2" fill="#4FD5A9" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron10 #4FD5A9 | L=0.788 C=0.133 H=167.7</title></circle>
+  <circle cx="605.6" cy="109.8" r="6.2" fill="#D5884F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron11 #D5884F | L=0.695 C=0.119 H=55.7</title></circle>
+  <circle cx="567.6" cy="163.8" r="6.2" fill="#4F9BC3" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron12 #4F9BC3 | L=0.657 C=0.096 H=233.8</title></circle>
+  <circle cx="620.3" cy="115.0" r="6.2" fill="#D56A4F" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron13 #D56A4F | L=0.645 C=0.141 H=35.3</title></circle>
+  <circle cx="571.2" cy="144.0" r="6.2" fill="#709B9B" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron14 #709B9B | L=0.658 C=0.047 H=196.1</title></circle>
+  <circle cx="585.0" cy="140.0" r="6.2" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoron15 #FFFFFF | L=1.000 C=0.000 H=0.0</title></circle>
+  <circle cx="579.7" cy="141.6" r="6.2" fill="#D7E8E8" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronFg #D7E8E8 | L=0.918 C=0.018 H=196.8</title></circle>
+  <circle cx="581.1" cy="142.3" r="6.2" fill="#162022" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronBarBg #162022 | L=0.235 C=0.015 H=211.2</title></circle>
+  <circle cx="553.6" cy="125.1" r="6.2" fill="#78CC96" stroke="#FFFFFF" stroke-width="1" opacity="0.95"><title>BunsenBoronTitleBarBg #78CC96 | L=0.777 C=0.113 H=154.6</title></circle>
+</svg>
+</div>
+<div class="svg-wrap pol-light"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" role="img" aria-label="BunsenLabs Boron OKLCH plot (light)">
+  <rect x="0" y="0" width="760" height="280" rx="8" fill="#F6FAFA"/>
+  <text x="54" y="22" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E2B2E">OKLCH Lightness vs Chroma</text>
+  <rect x="54" y="36" width="350" height="200" fill="#E4EFEF" stroke="#BFD4D4" stroke-width="1"/>
+  <line x1="54.0" y1="196.0" x2="404.0" y2="196.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="200.0" text-anchor="end" font-family="monospace" font-size="10" fill="#4F6F73">0.2</text>
+  <line x1="54.0" y1="156.0" x2="404.0" y2="156.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="160.0" text-anchor="end" font-family="monospace" font-size="10" fill="#4F6F73">0.4</text>
+  <line x1="54.0" y1="116.0" x2="404.0" y2="116.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="120.0" text-anchor="end" font-family="monospace" font-size="10" fill="#4F6F73">0.6</text>
+  <line x1="54.0" y1="76.0" x2="404.0" y2="76.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="46.0" y="80.0" text-anchor="end" font-family="monospace" font-size="10" fill="#4F6F73">0.8</text>
+  <line x1="112.3" y1="36.0" x2="112.3" y2="236.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="112.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">0.05</text>
+  <line x1="170.7" y1="36.0" x2="170.7" y2="236.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="170.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">0.10</text>
+  <line x1="229.0" y1="36.0" x2="229.0" y2="236.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="229.0" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">0.15</text>
+  <line x1="287.3" y1="36.0" x2="287.3" y2="236.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="287.3" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">0.20</text>
+  <line x1="345.7" y1="36.0" x2="345.7" y2="236.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="3,3" opacity="0.7"/>
+  <text x="345.7" y="251.0" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">0.25</text>
+  <text x="229.0" y="268.0" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#4F6F73">Chroma (C)</text>
+  <text x="16" y="136.0" text-anchor="middle" transform="rotate(-90 16 136.0)" font-family="sans-serif" font-size="10" fill="#4F6F73">Lightness (L)</text>
+  <circle cx="96.0" cy="161.3" r="6.5" fill="#2B454F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron0 #2B454F | L=0.374 C=0.036 H=224.2</title></circle>
+  <circle cx="224.4" cy="123.2" r="6.5" fill="#BC4B4F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron1 #BC4B4F | L=0.564 C=0.146 H=21.0</title></circle>
+  <circle cx="190.3" cy="91.9" r="6.5" fill="#4BBC97" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron2 #4BBC97 | L=0.720 C=0.117 H=168.3</title></circle>
+  <circle cx="174.5" cy="107.9" r="6.5" fill="#BC7B4B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron3 #BC7B4B | L=0.641 C=0.103 H=56.1</title></circle>
+  <circle cx="151.6" cy="114.4" r="6.5" fill="#4B8BAD" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron4 #4B8BAD | L=0.608 C=0.084 H=233.7</title></circle>
+  <circle cx="203.9" cy="118.8" r="6.5" fill="#BC5B4B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron5 #BC5B4B | L=0.586 C=0.129 H=30.9</title></circle>
+  <circle cx="100.8" cy="114.0" r="6.5" fill="#678B8B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron6 #678B8B | L=0.610 C=0.040 H=196.1</title></circle>
+  <circle cx="81.3" cy="78.2" r="6.5" fill="#AFBCC9" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron7 #AFBCC9 | L=0.789 C=0.023 H=248.1</title></circle>
+  <circle cx="75.6" cy="180.3" r="6.5" fill="#1E2B2E" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronBg #1E2B2E | L=0.278 C=0.019 H=213.5</title></circle>
+  <circle cx="126.8" cy="142.4" r="6.5" fill="#346078" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron8 #346078 | L=0.468 C=0.062 H=234.1</title></circle>
+  <circle cx="251.0" cy="114.2" r="6.5" fill="#D54F53" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron9 #D54F53 | L=0.609 C=0.169 H=21.9</title></circle>
+  <circle cx="209.6" cy="78.4" r="6.5" fill="#4FD5A9" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron10 #4FD5A9 | L=0.788 C=0.133 H=167.7</title></circle>
+  <circle cx="193.2" cy="97.0" r="6.5" fill="#D5884F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron11 #D5884F | L=0.695 C=0.119 H=55.7</title></circle>
+  <circle cx="166.0" cy="104.6" r="6.5" fill="#4F9BC3" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron12 #4F9BC3 | L=0.657 C=0.096 H=233.8</title></circle>
+  <circle cx="218.6" cy="107.0" r="6.5" fill="#D56A4F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron13 #D56A4F | L=0.645 C=0.141 H=35.3</title></circle>
+  <circle cx="108.4" cy="104.3" r="6.5" fill="#709B9B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron14 #709B9B | L=0.658 C=0.047 H=196.1</title></circle>
+  <circle cx="54.0" cy="36.0" r="6.5" fill="#FFFFFF" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron15 #FFFFFF | L=1.000 C=0.000 H=0.0</title></circle>
+  <circle cx="75.1" cy="52.3" r="6.5" fill="#D7E8E8" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronFg #D7E8E8 | L=0.918 C=0.018 H=196.8</title></circle>
+  <circle cx="71.2" cy="189.0" r="6.5" fill="#162022" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronBarBg #162022 | L=0.235 C=0.015 H=211.2</title></circle>
+  <circle cx="186.3" cy="80.6" r="6.5" fill="#78CC96" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronTitleBarBg #78CC96 | L=0.777 C=0.113 H=154.6</title></circle>
+  <text x="585" y="22" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="700" fill="#1E2B2E">OKLCH Hue / Chroma Wheel</text>
+  <circle cx="585.0" cy="140.0" r="30.4" fill="none" stroke="#BFD4D4" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="60.7" fill="none" stroke="#BFD4D4" stroke-width="0.9" opacity="0.8"/>
+  <circle cx="585.0" cy="140.0" r="92.0" fill="none" stroke="#BFD4D4" stroke-width="0.9" opacity="0.8"/>
+  <line x1="585.0" y1="140.0" x2="677.0" y2="140.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="693.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">0°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="48.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="37.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">90°</text>
+  <line x1="585.0" y1="140.0" x2="493.0" y2="140.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="477.0" y="143.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">180°</text>
+  <line x1="585.0" y1="140.0" x2="585.0" y2="232.0" stroke="#BFD4D4" stroke-width="0.7" stroke-dasharray="2,3" opacity="0.7"/>
+  <text x="585.0" y="249.5" text-anchor="middle" font-family="monospace" font-size="10" fill="#4F6F73">270°</text>
+  <circle cx="577.1" cy="147.7" r="6.2" fill="#2B454F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron0 #2B454F | L=0.374 C=0.036 H=224.2</title></circle>
+  <circle cx="626.8" cy="124.0" r="6.2" fill="#BC4B4F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron1 #BC4B4F | L=0.564 C=0.146 H=21.0</title></circle>
+  <circle cx="549.9" cy="132.7" r="6.2" fill="#4BBC97" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron2 #4BBC97 | L=0.720 C=0.117 H=168.3</title></circle>
+  <circle cx="602.7" cy="113.7" r="6.2" fill="#BC7B4B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron3 #BC7B4B | L=0.641 C=0.103 H=56.1</title></circle>
+  <circle cx="569.8" cy="160.7" r="6.2" fill="#4B8BAD" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron4 #4B8BAD | L=0.608 C=0.084 H=233.7</title></circle>
+  <circle cx="618.8" cy="119.7" r="6.2" fill="#BC5B4B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron5 #BC5B4B | L=0.586 C=0.129 H=30.9</title></circle>
+  <circle cx="573.2" cy="143.4" r="6.2" fill="#678B8B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron6 #678B8B | L=0.610 C=0.040 H=196.1</title></circle>
+  <circle cx="582.3" cy="146.7" r="6.2" fill="#AFBCC9" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron7 #AFBCC9 | L=0.789 C=0.023 H=248.1</title></circle>
+  <circle cx="580.3" cy="143.1" r="6.2" fill="#1E2B2E" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronBg #1E2B2E | L=0.278 C=0.019 H=213.5</title></circle>
+  <circle cx="573.8" cy="155.5" r="6.2" fill="#346078" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron8 #346078 | L=0.468 C=0.062 H=234.1</title></circle>
+  <circle cx="633.0" cy="120.7" r="6.2" fill="#D54F53" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron9 #D54F53 | L=0.609 C=0.169 H=21.9</title></circle>
+  <circle cx="545.0" cy="131.3" r="6.2" fill="#4FD5A9" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron10 #4FD5A9 | L=0.788 C=0.133 H=167.7</title></circle>
+  <circle cx="605.6" cy="109.8" r="6.2" fill="#D5884F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron11 #D5884F | L=0.695 C=0.119 H=55.7</title></circle>
+  <circle cx="567.6" cy="163.8" r="6.2" fill="#4F9BC3" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron12 #4F9BC3 | L=0.657 C=0.096 H=233.8</title></circle>
+  <circle cx="620.3" cy="115.0" r="6.2" fill="#D56A4F" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron13 #D56A4F | L=0.645 C=0.141 H=35.3</title></circle>
+  <circle cx="571.2" cy="144.0" r="6.2" fill="#709B9B" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron14 #709B9B | L=0.658 C=0.047 H=196.1</title></circle>
+  <circle cx="585.0" cy="140.0" r="6.2" fill="#FFFFFF" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoron15 #FFFFFF | L=1.000 C=0.000 H=0.0</title></circle>
+  <circle cx="579.7" cy="141.6" r="6.2" fill="#D7E8E8" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronFg #D7E8E8 | L=0.918 C=0.018 H=196.8</title></circle>
+  <circle cx="581.1" cy="142.3" r="6.2" fill="#162022" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronBarBg #162022 | L=0.235 C=0.015 H=211.2</title></circle>
+  <circle cx="553.6" cy="125.1" r="6.2" fill="#78CC96" stroke="#1E2B2E" stroke-width="1" opacity="0.95"><title>BunsenBoronTitleBarBg #78CC96 | L=0.777 C=0.113 H=154.6</title></circle>
+</svg>
+</div>
+</details>
+
+    </div>
+  </section>
+  <div class="workspace-split">
+    <section class="stage" id="stage-1">
+      <h2>Stage 1 — Semantic Tokens <span class="controls"><span class="ctrl-group"><span class="ctrl-label">Show</span><button class="ctrl mini" type="button" data-set-s1-view="active">Active</button><button class="ctrl mini" type="button" data-set-s1-view="both">Both</button></span><span class="meta-sub">theme-BunsenLabs-boron.srgb.yaml</span></span></h2>
+      <div id="stage-1-body">
+<div class="stage1-stack">
+  <div class="pol-dark"><h3 style="margin:0 0 6px 0;font-size:0.84rem;">Dark polarity</h3><div style="overflow-x:auto;"><table class="data"><thead><tr><th>Token</th><th>Color</th><th>vs paper</th></tr></thead><tbody><tr><td>bg</td><td><span class="chip-hex"><span class="chip" style="background:#162022"></span><span>#162022</span></span></td><td><span class="badge fail">1.14 FAIL</span></td></tr><tr><td>bg.alt</td><td><span class="chip-hex"><span class="chip" style="background:#1A2629"></span><span>#1A2629</span></span></td><td><span class="badge fail">1.06 FAIL</span></td></tr><tr><td>paper</td><td><span class="chip-hex"><span class="chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></td><td><span class="badge fail">1.00 FAIL</span></td></tr><tr><td>panel</td><td><span class="chip-hex"><span class="chip" style="background:#253940"></span><span>#253940</span></span></td><td><span class="badge fail">1.21 FAIL</span></td></tr><tr><td>border</td><td><span class="chip-hex"><span class="chip" style="background:#314E59"></span><span>#314E59</span></span></td><td><span class="badge fail">1.64 FAIL</span></td></tr><tr><td>border.strong</td><td><span class="chip-hex"><span class="chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="badge fail">2.15 FAIL</span></td></tr><tr><td>fg</td><td><span class="chip-hex"><span class="chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></td><td><span class="badge aaa">11.52 AAA</span></td></tr><tr><td>fg.strong</td><td><span class="chip-hex"><span class="chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td><td><span class="badge aaa">14.58 AAA</span></td></tr><tr><td>fg.muted</td><td><span class="chip-hex"><span class="chip" style="background:#8FB0B0"></span><span>#8FB0B0</span></span></td><td><span class="badge aa">6.25 AA</span></td></tr><tr><td>accent</td><td><span class="chip-hex"><span class="chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td><td><span class="badge aaa">7.93 AAA</span></td></tr><tr><td>link</td><td><span class="chip-hex"><span class="chip" style="background:#4BBC97"></span><span>#4BBC97</span></span></td><td><span class="badge aa">6.21 AA</span></td></tr><tr><td>link.visited</td><td><span class="chip-hex"><span class="chip" style="background:#D5884F"></span><span>#D5884F</span></span></td><td><span class="badge aa">5.18 AA</span></td></tr><tr><td>ok</td><td><span class="chip-hex"><span class="chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td><td><span class="badge aaa">7.93 AAA</span></td></tr><tr><td>warn</td><td><span class="chip-hex"><span class="chip" style="background:#D5884F"></span><span>#D5884F</span></span></td><td><span class="badge aa">5.18 AA</span></td></tr><tr><td>err</td><td><span class="chip-hex"><span class="chip" style="background:#D54F53"></span><span>#D54F53</span></span></td><td><span class="badge aa-large">3.52 AA-large</span></td></tr><tr><td>info</td><td><span class="chip-hex"><span class="chip" style="background:#4F9BC3"></span><span>#4F9BC3</span></span></td><td><span class="badge aa">4.73 AA</span></td></tr></tbody></table></div><div class="strip-label" style="margin-top:8px;">Derived ANSI (color0..color15)</div><div class="strip"><span style="background:#2B454F" title="color0: #2B454F"></span><span style="background:#BC4B4F" title="color1: #BC4B4F"></span><span style="background:#4BBC97" title="color2: #4BBC97"></span><span style="background:#BC7B4B" title="color3: #BC7B4B"></span><span style="background:#4B8BAD" title="color4: #4B8BAD"></span><span style="background:#BC5B4B" title="color5: #BC5B4B"></span><span style="background:#678B8B" title="color6: #678B8B"></span><span style="background:#AFBCC9" title="color7: #AFBCC9"></span><span style="background:#346078" title="color8: #346078"></span><span style="background:#D54F53" title="color9: #D54F53"></span><span style="background:#4FD5A9" title="color10: #4FD5A9"></span><span style="background:#D5884F" title="color11: #D5884F"></span><span style="background:#4F9BC3" title="color12: #4F9BC3"></span><span style="background:#D56A4F" title="color13: #D56A4F"></span><span style="background:#709B9B" title="color14: #709B9B"></span><span style="background:#FFFFFF" title="color15: #FFFFFF"></span></div></div>
+  <div class="pol-light"><h3 style="margin:0 0 6px 0;font-size:0.84rem;">Light polarity</h3><div style="overflow-x:auto;"><table class="data"><thead><tr><th>Token</th><th>Color</th><th>vs paper</th></tr></thead><tbody><tr><td>bg</td><td><span class="chip-hex"><span class="chip" style="background:#E4EFEF"></span><span>#E4EFEF</span></span></td><td><span class="badge fail">1.12 FAIL</span></td></tr><tr><td>bg.alt</td><td><span class="chip-hex"><span class="chip" style="background:#EBF4F4"></span><span>#EBF4F4</span></span></td><td><span class="badge fail">1.06 FAIL</span></td></tr><tr><td>paper</td><td><span class="chip-hex"><span class="chip" style="background:#F6FAFA"></span><span>#F6FAFA</span></span></td><td><span class="badge fail">1.00 FAIL</span></td></tr><tr><td>panel</td><td><span class="chip-hex"><span class="chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></td><td><span class="badge fail">1.20 FAIL</span></td></tr><tr><td>border</td><td><span class="chip-hex"><span class="chip" style="background:#BFD4D4"></span><span>#BFD4D4</span></span></td><td><span class="badge fail">1.47 FAIL</span></td></tr><tr><td>border.strong</td><td><span class="chip-hex"><span class="chip" style="background:#94B4B6"></span><span>#94B4B6</span></span></td><td><span class="badge fail">2.11 FAIL</span></td></tr><tr><td>fg</td><td><span class="chip-hex"><span class="chip" style="background:#2B454F"></span><span>#2B454F</span></span></td><td><span class="badge aaa">9.66 AAA</span></td></tr><tr><td>fg.strong</td><td><span class="chip-hex"><span class="chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></td><td><span class="badge aaa">13.87 AAA</span></td></tr><tr><td>fg.muted</td><td><span class="chip-hex"><span class="chip" style="background:#4F6F73"></span><span>#4F6F73</span></span></td><td><span class="badge aa">5.18 AA</span></td></tr><tr><td>accent</td><td><span class="chip-hex"><span class="chip" style="background:#278064"></span><span>#278064</span></span></td><td><span class="badge aa">4.58 AA</span></td></tr><tr><td>link</td><td><span class="chip-hex"><span class="chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="badge aa">6.46 AA</span></td></tr><tr><td>link.visited</td><td><span class="chip-hex"><span class="chip" style="background:#9A5230"></span><span>#9A5230</span></span></td><td><span class="badge aa">5.51 AA</span></td></tr><tr><td>ok</td><td><span class="chip-hex"><span class="chip" style="background:#2C8A6B"></span><span>#2C8A6B</span></span></td><td><span class="badge aa-large">4.03 AA-large</span></td></tr><tr><td>warn</td><td><span class="chip-hex"><span class="chip" style="background:#9E6233"></span><span>#9E6233</span></span></td><td><span class="badge aa">4.70 AA</span></td></tr><tr><td>err</td><td><span class="chip-hex"><span class="chip" style="background:#BC4B4F"></span><span>#BC4B4F</span></span></td><td><span class="badge aa">4.69 AA</span></td></tr><tr><td>info</td><td><span class="chip-hex"><span class="chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="badge aa">6.46 AA</span></td></tr></tbody></table></div><div class="strip-label" style="margin-top:8px;">Derived ANSI (color0..color15)</div><div class="strip"><span style="background:#E4EFEF" title="color0: #E4EFEF"></span><span style="background:#BC4B4F" title="color1: #BC4B4F"></span><span style="background:#2C8A6B" title="color2: #2C8A6B"></span><span style="background:#9E6233" title="color3: #9E6233"></span><span style="background:#346078" title="color4: #346078"></span><span style="background:#9A5230" title="color5: #9A5230"></span><span style="background:#278064" title="color6: #278064"></span><span style="background:#2B454F" title="color7: #2B454F"></span><span style="background:#94B4B6" title="color8: #94B4B6"></span><span style="background:#A13239" title="color9: #A13239"></span><span style="background:#017254" title="color10: #017254"></span><span style="background:#854B1A" title="color11: #854B1A"></span><span style="background:#1D4A61" title="color12: #1D4A61"></span><span style="background:#813B18" title="color13: #813B18"></span><span style="background:#00684E" title="color14: #00684E"></span><span style="background:#1E2B2E" title="color15: #1E2B2E"></span></div></div>
+</div>
+      </div>
+    </section>
+    <section class="stage" id="stage-2">
+      <h2>Stage 2 — Specimens <span class="controls"><span class="ctrl-group"><button class="ctrl mini" type="button" data-spec-toggle="desktop">Desktop</button><button class="ctrl mini" type="button" data-spec-toggle="editor">Editor</button><button class="ctrl mini" type="button" data-spec-toggle="dashlets">Dashlets</button><button class="ctrl mini" type="button" data-spec-toggle="configs">Configs</button></span><span class="ctrl-group"><button class="ctrl mini" type="button" data-set-spec-mode="multi">Multi</button><button class="ctrl mini" type="button" data-set-spec-mode="tabs">Tabs</button><button class="ctrl mini" type="button" data-spec-all>All</button></span></span></h2>
+      <div id="stage-2-body">
+<div class="spec-pane" data-spec-pane="desktop"><div class="pol-dark svg-wrap">  <div class="strip-label">dmenu (dark) — nb/nf/sb/sf bar</div>  <div style="margin-bottom:8px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 30" role="img" aria-label="bl-boron dark dmenu preview">
+  <rect x="0" y="0" width="640" height="30" fill="#1E2B2E"/>
+  <rect x="0" y="0" width="62" height="30" fill="#4FD5A9"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#D7E8E8">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#D7E8E8" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#4FD5A9"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#D7E8E8">&lt; &gt;</text>
+</svg>
+</div>  <div class="strip-label">Mini i3 desktop (dark) — waves wallpaper, tiled windows, Rofi, Conky, i3bar</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="bl-boron dark i3 desktop preview">
+<defs>
+    <linearGradient id="wp-bl-boron-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#101A1C"/>
+      <stop offset="20.0%" stop-color="#121D1F"/>
+      <stop offset="40.0%" stop-color="#141F21"/>
+      <stop offset="60.0%" stop-color="#172224"/>
+      <stop offset="80.0%" stop-color="#192427"/>
+      <stop offset="100.0%" stop-color="#1B272A"/>
+    </linearGradient>
+    <radialGradient id="wp-bl-boron-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#2B6C71" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#2B6C71" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#2B6C71" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#2B6C71" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#2B6C71" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#2B6C71" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#2B6C71" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="wp-bl-boron-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#1C292C"/>
+      <stop offset="20.0%" stop-color="#1D2A2E"/>
+      <stop offset="40.0%" stop-color="#1E2C2F"/>
+      <stop offset="60.0%" stop-color="#1E2D31"/>
+      <stop offset="80.0%" stop-color="#1F2F32"/>
+      <stop offset="100.0%" stop-color="#203034"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#223338"/>
+      <stop offset="20.0%" stop-color="#23373C"/>
+      <stop offset="40.0%" stop-color="#253A40"/>
+      <stop offset="60.0%" stop-color="#263E44"/>
+      <stop offset="80.0%" stop-color="#274148"/>
+      <stop offset="100.0%" stop-color="#28454C"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#223439"/>
+      <stop offset="20.0%" stop-color="#213236"/>
+      <stop offset="40.0%" stop-color="#203034"/>
+      <stop offset="60.0%" stop-color="#1E2D31"/>
+      <stop offset="80.0%" stop-color="#1D2B2F"/>
+      <stop offset="100.0%" stop-color="#1C292C"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#182325"/>
+      <stop offset="20.0%" stop-color="#182224"/>
+      <stop offset="40.0%" stop-color="#172224"/>
+      <stop offset="60.0%" stop-color="#172123"/>
+      <stop offset="80.0%" stop-color="#162123"/>
+      <stop offset="100.0%" stop-color="#162022"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#4FD5A9" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#4ED1A6" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#4CC59D" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#4ECCA3" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#4BBC97" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-bl-boron-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-bl-boron-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#wp-bl-boron-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#1E2B2E" fill-opacity="0.90" stroke="#314E59" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#1A2629"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#8FB0B0">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#4FD5A9">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#8FB0B0">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#D5884F">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#D7E8E8">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#4F9BC3">OK: bl-boron (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#1E2B2E" fill-opacity="0.94" stroke="#4FD5A9" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#4FD5A9" stroke="#4FD5A9" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#4F9BC3"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#D5884F">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#D7E8E8">id: <tspan fill="#4FD5A9">bl-boron</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#D7E8E8">accent: <tspan fill="#4FD5A9">#4FD5A9</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#8FB0B0">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#1E2B2E" fill-opacity="0.96" stroke="#346078" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#D7E8E8">rofi &gt; <tspan fill="#4FD5A9">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#4FD5A9"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#D7E8E8">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#D7E8E8">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#8FB0B0">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#8FB0B0">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#1E2B2E" fill-opacity="0.72" stroke="#314E59" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#346078" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#D7E8E8">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#4FD5A9"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#D7E8E8">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#D5884F"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#D7E8E8">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#4FD5A9"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#346078" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#D7E8E8">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#D7E8E8">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#D7E8E8">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#8FB0B0">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#4FD5A9">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#162022"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#346078" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#4FD5A9" stroke="#4FD5A9" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#253940" stroke="#346078" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFFFF">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#162022" stroke="#162022" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#8FB0B0">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#D54F53" stroke="#D54F53" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#D7E8E8"><tspan fill="#4FD5A9">WIFI 82%</tspan><tspan fill="#346078">  |  </tspan><tspan fill="#D7E8E8">MEM 3.4G</tspan><tspan fill="#346078">  |  </tspan><tspan fill="#4FD5A9">BAT 96%</tspan><tspan fill="#346078">  |  </tspan>13:40</text>
+</svg>
+  <details class="wb-collapse" data-collapse="stage2-mapping-dark"><summary>i3 &amp; dmenu slot overrides (dark) &mdash; underlined = explicit override</summary><div style="overflow-x:auto;"><div class="strip-label">i3 client classes</div><table class="data"><thead><tr><th>Class</th><th>border</th><th>bg</th><th>text</th><th>indicator</th><th>child_border</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="focused.border: #4FD5A9 (default)"><span class="tmap-chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td><td><span class="tmap-cell" title="focused.bg: #4FD5A9 (default)"><span class="tmap-chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td><td><span class="tmap-cell" title="focused.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td><td><span class="tmap-cell" title="focused.indicator: #4F9BC3 (default)"><span class="tmap-chip" style="background:#4F9BC3"></span><span>#4F9BC3</span></span></td><td><span class="tmap-cell" title="focused.child_border: #4FD5A9 (default)"><span class="tmap-chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td></tr><tr><td>focused_inactive</td><td><span class="tmap-cell" title="focused_inactive.border: #346078 (default)"><span class="tmap-chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="tmap-cell" title="focused_inactive.bg: #253940 (default)"><span class="tmap-chip" style="background:#253940"></span><span>#253940</span></span></td><td><span class="tmap-cell" title="focused_inactive.text: #D7E8E8 (default)"><span class="tmap-chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></td><td><span class="tmap-cell" title="focused_inactive.indicator: #4F9BC3 (default)"><span class="tmap-chip" style="background:#4F9BC3"></span><span>#4F9BC3</span></span></td><td><span class="tmap-cell" title="focused_inactive.child_border: #346078 (default)"><span class="tmap-chip" style="background:#346078"></span><span>#346078</span></span></td></tr><tr><td>unfocused</td><td><span class="tmap-cell" title="unfocused.border: #314E59 (default)"><span class="tmap-chip" style="background:#314E59"></span><span>#314E59</span></span></td><td><span class="tmap-cell" title="unfocused.bg: #1A2629 (default)"><span class="tmap-chip" style="background:#1A2629"></span><span>#1A2629</span></span></td><td><span class="tmap-cell" title="unfocused.text: #8FB0B0 (default)"><span class="tmap-chip" style="background:#8FB0B0"></span><span>#8FB0B0</span></span></td><td><span class="tmap-cell" title="unfocused.indicator: #314E59 (default)"><span class="tmap-chip" style="background:#314E59"></span><span>#314E59</span></span></td><td><span class="tmap-cell" title="unfocused.child_border: #314E59 (default)"><span class="tmap-chip" style="background:#314E59"></span><span>#314E59</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="urgent.border: #D54F53 (default)"><span class="tmap-chip" style="background:#D54F53"></span><span>#D54F53</span></span></td><td><span class="tmap-cell" title="urgent.bg: #D54F53 (default)"><span class="tmap-chip" style="background:#D54F53"></span><span>#D54F53</span></span></td><td><span class="tmap-cell" title="urgent.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td><td><span class="tmap-cell" title="urgent.indicator: #D5884F (default)"><span class="tmap-chip" style="background:#D5884F"></span><span>#D5884F</span></span></td><td><span class="tmap-cell" title="urgent.child_border: #D54F53 (default)"><span class="tmap-chip" style="background:#D54F53"></span><span>#D54F53</span></span></td></tr><tr><td>placeholder</td><td><span class="tmap-cell" title="placeholder.border: #162022 (default)"><span class="tmap-chip" style="background:#162022"></span><span>#162022</span></span></td><td><span class="tmap-cell" title="placeholder.bg: #1E2B2E (default)"><span class="tmap-chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></td><td><span class="tmap-cell" title="placeholder.text: #8FB0B0 (default)"><span class="tmap-chip" style="background:#8FB0B0"></span><span>#8FB0B0</span></span></td><td><span class="tmap-cell" title="placeholder.indicator: #162022 (default)"><span class="tmap-chip" style="background:#162022"></span><span>#162022</span></span></td><td><span class="tmap-cell" title="placeholder.child_border: #1E2B2E (default)"><span class="tmap-chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></td></tr></tbody></table><div class="wb-fields" style="margin-bottom:8px;"><span>background: <span class="tmap-cell" title="background: #1E2B2E (default)"><span class="tmap-chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></span><span>bar.bg: <span class="tmap-cell" title="bar.bg: #162022 (default)"><span class="tmap-chip" style="background:#162022"></span><span>#162022</span></span></span><span>bar.statusline: <span class="tmap-cell" title="bar.statusline: #D7E8E8 (default)"><span class="tmap-chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></span><span>bar.separator: <span class="tmap-cell" title="bar.separator: #346078 (default)"><span class="tmap-chip" style="background:#346078"></span><span>#346078</span></span></span></div><div class="strip-label">i3 bar workspaces</div><table class="data"><thead><tr><th>State</th><th>border</th><th>bg</th><th>text</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="bar.focused.border: #4FD5A9 (default)"><span class="tmap-chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td><td><span class="tmap-cell" title="bar.focused.bg: #4FD5A9 (default)"><span class="tmap-chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></td><td><span class="tmap-cell" title="bar.focused.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td></tr><tr><td>active</td><td><span class="tmap-cell" title="bar.active.border: #346078 (default)"><span class="tmap-chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="tmap-cell" title="bar.active.bg: #253940 (default)"><span class="tmap-chip" style="background:#253940"></span><span>#253940</span></span></td><td><span class="tmap-cell" title="bar.active.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td></tr><tr><td>inactive</td><td><span class="tmap-cell" title="bar.inactive.border: #162022 (default)"><span class="tmap-chip" style="background:#162022"></span><span>#162022</span></span></td><td><span class="tmap-cell" title="bar.inactive.bg: #162022 (default)"><span class="tmap-chip" style="background:#162022"></span><span>#162022</span></span></td><td><span class="tmap-cell" title="bar.inactive.text: #8FB0B0 (default)"><span class="tmap-chip" style="background:#8FB0B0"></span><span>#8FB0B0</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="bar.urgent.border: #D54F53 (default)"><span class="tmap-chip" style="background:#D54F53"></span><span>#D54F53</span></span></td><td><span class="tmap-cell" title="bar.urgent.bg: #D54F53 (default)"><span class="tmap-chip" style="background:#D54F53"></span><span>#D54F53</span></span></td><td><span class="tmap-cell" title="bar.urgent.text: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></td></tr></tbody></table><div class="strip-label" style="margin-top:8px;">dmenu</div><div class="wb-fields"><span>nb: <span class="tmap-cell" title="nb: #1E2B2E (default)"><span class="tmap-chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></span><span>nf: <span class="tmap-cell" title="nf: #D7E8E8 (default)"><span class="tmap-chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></span><span>sb: <span class="tmap-cell" title="sb: #4FD5A9 (default)"><span class="tmap-chip" style="background:#4FD5A9"></span><span>#4FD5A9</span></span></span><span>sf: <span class="tmap-cell" title="sf: #111111 (default)"><span class="tmap-chip" style="background:#111111"></span><span>#111111</span></span></span></div></div></details></div><div class="pol-light svg-wrap">  <div class="strip-label">dmenu (light) — nb/nf/sb/sf bar</div>  <div style="margin-bottom:8px;"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 30" role="img" aria-label="bl-boron light dmenu preview">
+  <rect x="0" y="0" width="640" height="30" fill="#F6FAFA"/>
+  <rect x="0" y="0" width="62" height="30" fill="#278064"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#2B454F">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#2B454F" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2B454F">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#278064"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2B454F">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2B454F">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2B454F">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#2B454F">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#2B454F">&lt; &gt;</text>
+</svg>
+</div>  <div class="strip-label">Mini i3 desktop (light) — waves wallpaper, tiled windows, Rofi, Conky, i3bar</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="bl-boron light i3 desktop preview">
+<defs>
+    <linearGradient id="wp-bl-boron-light-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#F5F9F9"/>
+      <stop offset="20.0%" stop-color="#F3F8F8"/>
+      <stop offset="40.0%" stop-color="#F1F7F7"/>
+      <stop offset="60.0%" stop-color="#EFF5F5"/>
+      <stop offset="80.0%" stop-color="#EDF4F4"/>
+      <stop offset="100.0%" stop-color="#EBF3F3"/>
+    </linearGradient>
+    <radialGradient id="wp-bl-boron-light-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#A6CAC7" stop-opacity="0.1100"/>
+      <stop offset="16.7%" stop-color="#A6CAC7" stop-opacity="0.1026"/>
+      <stop offset="33.3%" stop-color="#A6CAC7" stop-opacity="0.0825"/>
+      <stop offset="50.0%" stop-color="#A6CAC7" stop-opacity="0.0550"/>
+      <stop offset="66.7%" stop-color="#A6CAC7" stop-opacity="0.0275"/>
+      <stop offset="83.3%" stop-color="#A6CAC7" stop-opacity="0.0074"/>
+      <stop offset="100.0%" stop-color="#A6CAC7" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="wp-bl-boron-light-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#F1F7F7"/>
+      <stop offset="20.0%" stop-color="#EEF5F5"/>
+      <stop offset="40.0%" stop-color="#EAF3F3"/>
+      <stop offset="60.0%" stop-color="#E7F1F1"/>
+      <stop offset="80.0%" stop-color="#E3EFEF"/>
+      <stop offset="100.0%" stop-color="#E0EDED"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-light-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#E1EEEE"/>
+      <stop offset="20.0%" stop-color="#DCEBEB"/>
+      <stop offset="40.0%" stop-color="#D7E7E8"/>
+      <stop offset="60.0%" stop-color="#D3E4E4"/>
+      <stop offset="80.0%" stop-color="#CEE0E1"/>
+      <stop offset="100.0%" stop-color="#C9DDDE"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-light-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#DCEAEA"/>
+      <stop offset="20.0%" stop-color="#DFECEC"/>
+      <stop offset="40.0%" stop-color="#E2EEEE"/>
+      <stop offset="60.0%" stop-color="#E6F0F0"/>
+      <stop offset="80.0%" stop-color="#E9F2F2"/>
+      <stop offset="100.0%" stop-color="#ECF4F4"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-light-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#E8F2F2"/>
+      <stop offset="20.0%" stop-color="#E6F0F0"/>
+      <stop offset="40.0%" stop-color="#E4EEEE"/>
+      <stop offset="60.0%" stop-color="#E1ECEC"/>
+      <stop offset="80.0%" stop-color="#DFEAEA"/>
+      <stop offset="100.0%" stop-color="#DDE8E8"/>
+    </linearGradient>
+    <linearGradient id="wp-bl-boron-light-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#278064" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#1B7C6B" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#216C79" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#157673" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#346078" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-bl-boron-light-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#wp-bl-boron-light-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-light-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-light-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-light-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#wp-bl-boron-light-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#wp-bl-boron-light-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.18"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#F6FAFA" fill-opacity="0.90" stroke="#BFD4D4" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#EBF4F4"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#4F6F73">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#2C8A6B">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#4F6F73">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#9E6233">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#2B454F">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#346078">OK: bl-boron (light)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#F6FAFA" fill-opacity="0.94" stroke="#278064" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#278064" stroke="#278064" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#346078"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#9A5230">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#2B454F">id: <tspan fill="#2C8A6B">bl-boron</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#2B454F">accent: <tspan fill="#278064">#278064</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#4F6F73">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#F6FAFA" fill-opacity="0.96" stroke="#94B4B6" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#E4EFEF" stroke="#BFD4D4" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#2B454F">rofi &gt; <tspan fill="#278064">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#278064"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#2B454F">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#2B454F">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#4F6F73">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#4F6F73">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#F6FAFA" fill-opacity="0.72" stroke="#BFD4D4" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#1E2B2E">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#94B4B6" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#2B454F">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#EBF4F4"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#2C8A6B"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#2B454F">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#EBF4F4"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#9E6233"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#2B454F">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#EBF4F4"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#278064"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#1E2B2E">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#94B4B6" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#2B454F">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#2B454F">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#2B454F">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#4F6F73">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#278064">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#E4EFEF"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#94B4B6" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#278064" stroke="#278064" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#D7E8E8" stroke="#94B4B6" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#1E2B2E">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#E4EFEF" stroke="#E4EFEF" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#4F6F73">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#BC4B4F" stroke="#BC4B4F" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#2B454F"><tspan fill="#2C8A6B">WIFI 82%</tspan><tspan fill="#94B4B6">  |  </tspan><tspan fill="#2B454F">MEM 3.4G</tspan><tspan fill="#94B4B6">  |  </tspan><tspan fill="#278064">BAT 96%</tspan><tspan fill="#94B4B6">  |  </tspan>13:40</text>
+</svg>
+  <details class="wb-collapse" data-collapse="stage2-mapping-light"><summary>i3 &amp; dmenu slot overrides (light) &mdash; underlined = explicit override</summary><div style="overflow-x:auto;"><div class="strip-label">i3 client classes</div><table class="data"><thead><tr><th>Class</th><th>border</th><th>bg</th><th>text</th><th>indicator</th><th>child_border</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="focused.border: #278064 (default)"><span class="tmap-chip" style="background:#278064"></span><span>#278064</span></span></td><td><span class="tmap-cell" title="focused.bg: #278064 (default)"><span class="tmap-chip" style="background:#278064"></span><span>#278064</span></span></td><td><span class="tmap-cell" title="focused.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td><td><span class="tmap-cell" title="focused.indicator: #346078 (default)"><span class="tmap-chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="tmap-cell" title="focused.child_border: #278064 (default)"><span class="tmap-chip" style="background:#278064"></span><span>#278064</span></span></td></tr><tr><td>focused_inactive</td><td><span class="tmap-cell" title="focused_inactive.border: #94B4B6 (default)"><span class="tmap-chip" style="background:#94B4B6"></span><span>#94B4B6</span></span></td><td><span class="tmap-cell" title="focused_inactive.bg: #D7E8E8 (default)"><span class="tmap-chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></td><td><span class="tmap-cell" title="focused_inactive.text: #2B454F (default)"><span class="tmap-chip" style="background:#2B454F"></span><span>#2B454F</span></span></td><td><span class="tmap-cell" title="focused_inactive.indicator: #346078 (default)"><span class="tmap-chip" style="background:#346078"></span><span>#346078</span></span></td><td><span class="tmap-cell" title="focused_inactive.child_border: #94B4B6 (default)"><span class="tmap-chip" style="background:#94B4B6"></span><span>#94B4B6</span></span></td></tr><tr><td>unfocused</td><td><span class="tmap-cell" title="unfocused.border: #BFD4D4 (default)"><span class="tmap-chip" style="background:#BFD4D4"></span><span>#BFD4D4</span></span></td><td><span class="tmap-cell" title="unfocused.bg: #EBF4F4 (default)"><span class="tmap-chip" style="background:#EBF4F4"></span><span>#EBF4F4</span></span></td><td><span class="tmap-cell" title="unfocused.text: #4F6F73 (default)"><span class="tmap-chip" style="background:#4F6F73"></span><span>#4F6F73</span></span></td><td><span class="tmap-cell" title="unfocused.indicator: #BFD4D4 (default)"><span class="tmap-chip" style="background:#BFD4D4"></span><span>#BFD4D4</span></span></td><td><span class="tmap-cell" title="unfocused.child_border: #BFD4D4 (default)"><span class="tmap-chip" style="background:#BFD4D4"></span><span>#BFD4D4</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="urgent.border: #BC4B4F (default)"><span class="tmap-chip" style="background:#BC4B4F"></span><span>#BC4B4F</span></span></td><td><span class="tmap-cell" title="urgent.bg: #BC4B4F (default)"><span class="tmap-chip" style="background:#BC4B4F"></span><span>#BC4B4F</span></span></td><td><span class="tmap-cell" title="urgent.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td><td><span class="tmap-cell" title="urgent.indicator: #9E6233 (default)"><span class="tmap-chip" style="background:#9E6233"></span><span>#9E6233</span></span></td><td><span class="tmap-cell" title="urgent.child_border: #BC4B4F (default)"><span class="tmap-chip" style="background:#BC4B4F"></span><span>#BC4B4F</span></span></td></tr><tr><td>placeholder</td><td><span class="tmap-cell" title="placeholder.border: #E4EFEF (default)"><span class="tmap-chip" style="background:#E4EFEF"></span><span>#E4EFEF</span></span></td><td><span class="tmap-cell" title="placeholder.bg: #F6FAFA (default)"><span class="tmap-chip" style="background:#F6FAFA"></span><span>#F6FAFA</span></span></td><td><span class="tmap-cell" title="placeholder.text: #4F6F73 (default)"><span class="tmap-chip" style="background:#4F6F73"></span><span>#4F6F73</span></span></td><td><span class="tmap-cell" title="placeholder.indicator: #E4EFEF (default)"><span class="tmap-chip" style="background:#E4EFEF"></span><span>#E4EFEF</span></span></td><td><span class="tmap-cell" title="placeholder.child_border: #F6FAFA (default)"><span class="tmap-chip" style="background:#F6FAFA"></span><span>#F6FAFA</span></span></td></tr></tbody></table><div class="wb-fields" style="margin-bottom:8px;"><span>background: <span class="tmap-cell" title="background: #F6FAFA (default)"><span class="tmap-chip" style="background:#F6FAFA"></span><span>#F6FAFA</span></span></span><span>bar.bg: <span class="tmap-cell" title="bar.bg: #E4EFEF (default)"><span class="tmap-chip" style="background:#E4EFEF"></span><span>#E4EFEF</span></span></span><span>bar.statusline: <span class="tmap-cell" title="bar.statusline: #2B454F (default)"><span class="tmap-chip" style="background:#2B454F"></span><span>#2B454F</span></span></span><span>bar.separator: <span class="tmap-cell" title="bar.separator: #94B4B6 (default)"><span class="tmap-chip" style="background:#94B4B6"></span><span>#94B4B6</span></span></span></div><div class="strip-label">i3 bar workspaces</div><table class="data"><thead><tr><th>State</th><th>border</th><th>bg</th><th>text</th></tr></thead><tbody><tr><td>focused</td><td><span class="tmap-cell" title="bar.focused.border: #278064 (default)"><span class="tmap-chip" style="background:#278064"></span><span>#278064</span></span></td><td><span class="tmap-cell" title="bar.focused.bg: #278064 (default)"><span class="tmap-chip" style="background:#278064"></span><span>#278064</span></span></td><td><span class="tmap-cell" title="bar.focused.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td></tr><tr><td>active</td><td><span class="tmap-cell" title="bar.active.border: #94B4B6 (default)"><span class="tmap-chip" style="background:#94B4B6"></span><span>#94B4B6</span></span></td><td><span class="tmap-cell" title="bar.active.bg: #D7E8E8 (default)"><span class="tmap-chip" style="background:#D7E8E8"></span><span>#D7E8E8</span></span></td><td><span class="tmap-cell" title="bar.active.text: #1E2B2E (default)"><span class="tmap-chip" style="background:#1E2B2E"></span><span>#1E2B2E</span></span></td></tr><tr><td>inactive</td><td><span class="tmap-cell" title="bar.inactive.border: #E4EFEF (default)"><span class="tmap-chip" style="background:#E4EFEF"></span><span>#E4EFEF</span></span></td><td><span class="tmap-cell" title="bar.inactive.bg: #E4EFEF (default)"><span class="tmap-chip" style="background:#E4EFEF"></span><span>#E4EFEF</span></span></td><td><span class="tmap-cell" title="bar.inactive.text: #4F6F73 (default)"><span class="tmap-chip" style="background:#4F6F73"></span><span>#4F6F73</span></span></td></tr><tr><td>urgent</td><td><span class="tmap-cell" title="bar.urgent.border: #BC4B4F (default)"><span class="tmap-chip" style="background:#BC4B4F"></span><span>#BC4B4F</span></span></td><td><span class="tmap-cell" title="bar.urgent.bg: #BC4B4F (default)"><span class="tmap-chip" style="background:#BC4B4F"></span><span>#BC4B4F</span></span></td><td><span class="tmap-cell" title="bar.urgent.text: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></td></tr></tbody></table><div class="strip-label" style="margin-top:8px;">dmenu</div><div class="wb-fields"><span>nb: <span class="tmap-cell" title="nb: #F6FAFA (default)"><span class="tmap-chip" style="background:#F6FAFA"></span><span>#F6FAFA</span></span></span><span>nf: <span class="tmap-cell" title="nf: #2B454F (default)"><span class="tmap-chip" style="background:#2B454F"></span><span>#2B454F</span></span></span><span>sb: <span class="tmap-cell" title="sb: #278064 (default)"><span class="tmap-chip" style="background:#278064"></span><span>#278064</span></span></span><span>sf: <span class="tmap-cell" title="sf: #FFFFFF (default)"><span class="tmap-chip" style="background:#FFFFFF"></span><span>#FFFFFF</span></span></span></div></div></details></div></div>
+<div class="spec-pane" data-spec-pane="editor"><div class="pol-dark">  <div class="strip-label">Vim + Airline + Tmux (dark) — toggle $VIM_THEME_BG above</div>  <div class="editor-box">  <div class="vim-body" style="background:#1E2B2E;color:#D7E8E8"><span style="color:#8FB0B0;font-style:italic"># Chauvet semantic Vim + Airline + Tmux specimen</span>
+<span style="color:#D5884F">def</span> <span style="color:#D5884F">render_theme</span>(<span style="color:#4FD5A9">theme_id</span>: <span style="color:#4F9BC3">str</span> = <span style="color:#4FD5A9">"bl-boron"</span>) -&gt; <span style="color:#4F9BC3">dict</span>:
+    <span style="color:#D5884F">return</span> {
+        <span style="color:#4FD5A9">"polarity"</span>: <span style="color:#4FD5A9">"dark"</span>,
+        <span style="color:#4FD5A9">"contrast"</span>: <span style="color:#4BBC97">11.8</span>,
+        <span style="color:#4FD5A9">"ok"</span>: <span style="color:#4F9BC3">True</span>,
+        <span style="color:#4FD5A9;text-decoration:underline">TODO</span>: <span style="color:#D54F53">"check syntax"</span>,
+    }
+</div>  <div class="bar-row" style="background:#162022;color:#D7E8E8">    <div class="bar-chips">      <span class="bar-chip" style="background:#4FD5A9;color:#111111">NORMAL</span>      <span class="bar-chip" style="background:#4BBC97;color:#111111">INSERT</span>      <span class="bar-chip" style="background:#D5884F;color:#111111">VISUAL</span>      <span class="bar-chip" style="background:#D54F53;color:#111111">REPLACE</span>      <span class="bar-chip" style="background:#253940;color:#D7E8E8">airline</span>    </div>    <span style="color:#8FB0B0">utf-8 &middot; python &middot; Ln 1</span>  </div>  <div class="bar-row" style="background:#1A2629;color:#8FB0B0;border-top:1px solid #314E59">    <div class="bar-chips">      <span class="bar-chip" style="background:#4FD5A9;color:#111111">0:sh</span>      <span class="bar-chip" style="background:#162022;color:#8FB0B0">1:vim</span>      <span class="bar-chip" style="background:#1A2629;color:#D5884F">2:logs*</span>    </div>    <span style="color:#4FD5A9">tmux</span>    <span style="color:#8FB0B0">bl-boron/dark</span>  </div></div></div><div class="pol-light">  <div class="strip-label">Vim + Airline + Tmux (light) — toggle $VIM_THEME_BG above</div>  <div class="editor-box">  <div class="vim-body" style="background:#F6FAFA;color:#2B454F"><span style="color:#4F6F73;font-style:italic"># Chauvet semantic Vim + Airline + Tmux specimen</span>
+<span style="color:#9A5230">def</span> <span style="color:#9E6233">render_theme</span>(<span style="color:#278064">theme_id</span>: <span style="color:#346078">str</span> = <span style="color:#2C8A6B">"bl-boron"</span>) -&gt; <span style="color:#346078">dict</span>:
+    <span style="color:#9A5230">return</span> {
+        <span style="color:#2C8A6B">"polarity"</span>: <span style="color:#2C8A6B">"light"</span>,
+        <span style="color:#2C8A6B">"contrast"</span>: <span style="color:#346078">11.8</span>,
+        <span style="color:#2C8A6B">"ok"</span>: <span style="color:#346078">True</span>,
+        <span style="color:#278064;text-decoration:underline">TODO</span>: <span style="color:#BC4B4F">"check syntax"</span>,
+    }
+</div>  <div class="bar-row" style="background:#E4EFEF;color:#2B454F">    <div class="bar-chips">      <span class="bar-chip" style="background:#278064;color:#FFFFFF">NORMAL</span>      <span class="bar-chip" style="background:#346078;color:#111111">INSERT</span>      <span class="bar-chip" style="background:#9E6233;color:#FFFFFF">VISUAL</span>      <span class="bar-chip" style="background:#BC4B4F;color:#FFFFFF">REPLACE</span>      <span class="bar-chip" style="background:#D7E8E8;color:#2B454F">airline</span>    </div>    <span style="color:#4F6F73">utf-8 &middot; python &middot; Ln 1</span>  </div>  <div class="bar-row" style="background:#EBF4F4;color:#4F6F73;border-top:1px solid #BFD4D4">    <div class="bar-chips">      <span class="bar-chip" style="background:#278064;color:#FFFFFF">0:sh</span>      <span class="bar-chip" style="background:#E4EFEF;color:#4F6F73">1:vim</span>      <span class="bar-chip" style="background:#EBF4F4;color:#9E6233">2:logs*</span>    </div>    <span style="color:#2C8A6B">tmux</span>    <span style="color:#4F6F73">bl-boron/light</span>  </div></div></div></div>
+<div class="spec-pane" data-spec-pane="dashlets"><div class="pol-dark svg-wrap">  <div class="strip-label">X11 dashlets (dark) — xosview, xclock, oclock, xload</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" role="img" aria-label="X11 dashlets preview (dark)">
+  <rect x="0" y="0" width="640" height="130" rx="8" fill="#1A2629"/>
+  <rect x="16" y="14" width="208" height="102" rx="4" fill="#1E2B2E" stroke="none"/>
+  <text x="26" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#8FB0B0">xosview</text>
+  <text x="26" y="52" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">LOAD</text>
+  <rect x="64" y="44" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="44" width="28" height="9" fill="#4FD5A9"/>
+  <rect x="92" y="44" width="16" height="9" fill="#D5884F"/>
+  <rect x="108" y="44" width="6" height="9" fill="#D54F53"/>
+  <text x="26" y="69" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">CPU</text>
+  <rect x="64" y="61" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="61" width="38" height="9" fill="#D5884F"/>
+  <rect x="102" y="61" width="18" height="9" fill="#D54F53"/>
+  <rect x="120" y="61" width="14" height="9" fill="#8FB0B0"/>
+  <text x="26" y="86" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">MEM</text>
+  <rect x="64" y="78" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="78" width="48" height="9" fill="#D5884F"/>
+  <rect x="112" y="78" width="20" height="9" fill="#8FB0B0"/>
+  <rect x="132" y="78" width="24" height="9" fill="#D7E8E8"/>
+  <rect x="156" y="78" width="16" height="9" fill="#4FD5A9"/>
+  <text x="26" y="103" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">NET</text>
+  <rect x="64" y="95" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="95" width="22" height="9" fill="#D5884F"/>
+  <rect x="86" y="95" width="34" height="9" fill="#4F9BC3"/>
+  <rect x="242" y="14" width="104" height="102" rx="4" fill="#1E2B2E" stroke="#314E59" stroke-width="1"/>
+  <circle cx="294.0" cy="65.0" r="40.0" fill="#1E2B2E" stroke="#8FB0B0" stroke-width="1.2"/>
+  <line x1="294.0" y1="31.0" x2="294.0" y2="26.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="311.0" y1="35.6" x2="313.5" y2="31.2" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="323.4" y1="48.0" x2="327.8" y2="45.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="328.0" y1="65.0" x2="333.0" y2="65.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="323.4" y1="82.0" x2="327.8" y2="84.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="311.0" y1="94.4" x2="313.5" y2="98.8" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="294.0" y1="99.0" x2="294.0" y2="104.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="277.0" y1="94.4" x2="274.5" y2="98.8" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="264.6" y1="82.0" x2="260.2" y2="84.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="260.0" y1="65.0" x2="255.0" y2="65.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="264.6" y1="48.0" x2="260.2" y2="45.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="277.0" y1="35.6" x2="274.5" y2="31.2" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="294.0" y1="65.0" x2="279.0" y2="51.0" stroke="#4FD5A9" stroke-width="3" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="314.0" y2="47.0" stroke="#4FD5A9" stroke-width="2" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="306.0" y2="91.0" stroke="#D5884F" stroke-width="1.1"/>
+  <circle cx="294.0" cy="65.0" r="2.5" fill="#D54F53"/>
+  <text x="294.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#8FB0B0">xclock</text>
+  <rect x="362" y="14" width="104" height="102" rx="4" fill="#1E2B2E" stroke="#314E59" stroke-width="1"/>
+  <circle cx="414.0" cy="65.0" r="38.0" fill="#1E2B2E" stroke="#314E59" stroke-width="5"/>
+  <polygon points="414.0,33.0 410.0,41.0 418.0,41.0" fill="#4BBC97"/>
+  <line x1="414.0" y1="65.0" x2="402.0" y2="51.0" stroke="#D5884F" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="414.0" y1="65.0" x2="432.0" y2="49.0" stroke="#4FD5A9" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="414.0" cy="65.0" r="3" fill="#4BBC97"/>
+  <text x="414.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#8FB0B0">oclock</text>
+  <rect x="482" y="14" width="142" height="102" rx="4" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <text x="492" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#8FB0B0">xload</text>
+  <line x1="490" y1="50" x2="616" y2="50" stroke="#8FB0B0" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="74" x2="616" y2="74" stroke="#8FB0B0" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="98" x2="616" y2="98" stroke="#8FB0B0" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <rect x="492" y="90" width="4" height="14" fill="#4BBC97" opacity="0.88"/>
+  <rect x="498" y="86" width="4" height="18" fill="#4BBC97" opacity="0.88"/>
+  <rect x="504" y="82" width="4" height="22" fill="#4BBC97" opacity="0.88"/>
+  <rect x="510" y="88" width="4" height="16" fill="#4BBC97" opacity="0.88"/>
+  <rect x="516" y="76" width="4" height="28" fill="#4BBC97" opacity="0.88"/>
+  <rect x="522" y="66" width="4" height="38" fill="#4BBC97" opacity="0.88"/>
+  <rect x="528" y="58" width="4" height="46" fill="#4BBC97" opacity="0.88"/>
+  <rect x="534" y="70" width="4" height="34" fill="#4BBC97" opacity="0.88"/>
+  <rect x="540" y="80" width="4" height="24" fill="#4BBC97" opacity="0.88"/>
+  <rect x="546" y="74" width="4" height="30" fill="#4BBC97" opacity="0.88"/>
+  <rect x="552" y="52" width="4" height="52" fill="#4BBC97" opacity="0.88"/>
+  <rect x="558" y="44" width="4" height="60" fill="#4BBC97" opacity="0.88"/>
+  <rect x="564" y="60" width="4" height="44" fill="#4BBC97" opacity="0.88"/>
+  <rect x="570" y="68" width="4" height="36" fill="#4BBC97" opacity="0.88"/>
+  <rect x="576" y="76" width="4" height="28" fill="#4BBC97" opacity="0.88"/>
+  <rect x="582" y="72" width="4" height="32" fill="#4BBC97" opacity="0.88"/>
+  <rect x="588" y="64" width="4" height="40" fill="#4BBC97" opacity="0.88"/>
+  <rect x="594" y="78" width="4" height="26" fill="#4BBC97" opacity="0.88"/>
+  <rect x="600" y="84" width="4" height="20" fill="#4BBC97" opacity="0.88"/>
+  <rect x="606" y="80" width="4" height="24" fill="#4BBC97" opacity="0.88"/>
+  <line x1="490" y1="104" x2="616" y2="104" stroke="#346078" stroke-width="1"/>
+</svg>
+</div><div class="pol-light svg-wrap">  <div class="strip-label">X11 dashlets (light) — xosview, xclock, oclock, xload</div>  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 130" role="img" aria-label="X11 dashlets preview (light)">
+  <rect x="0" y="0" width="640" height="130" rx="8" fill="#EBF4F4"/>
+  <rect x="16" y="14" width="208" height="102" rx="4" fill="#F6FAFA" stroke="none"/>
+  <text x="26" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#4F6F73">xosview</text>
+  <text x="26" y="52" font-family="monospace" font-size="8.5" font-weight="700" fill="#278064">LOAD</text>
+  <rect x="64" y="44" width="148" height="9" fill="#EBF4F4" stroke="#94B4B6" stroke-width="0.6"/>
+  <rect x="64" y="44" width="28" height="9" fill="#2C8A6B"/>
+  <rect x="92" y="44" width="16" height="9" fill="#9E6233"/>
+  <rect x="108" y="44" width="6" height="9" fill="#BC4B4F"/>
+  <text x="26" y="69" font-family="monospace" font-size="8.5" font-weight="700" fill="#278064">CPU</text>
+  <rect x="64" y="61" width="148" height="9" fill="#EBF4F4" stroke="#94B4B6" stroke-width="0.6"/>
+  <rect x="64" y="61" width="38" height="9" fill="#9E6233"/>
+  <rect x="102" y="61" width="18" height="9" fill="#BC4B4F"/>
+  <rect x="120" y="61" width="14" height="9" fill="#4F6F73"/>
+  <text x="26" y="86" font-family="monospace" font-size="8.5" font-weight="700" fill="#278064">MEM</text>
+  <rect x="64" y="78" width="148" height="9" fill="#EBF4F4" stroke="#94B4B6" stroke-width="0.6"/>
+  <rect x="64" y="78" width="48" height="9" fill="#9E6233"/>
+  <rect x="112" y="78" width="20" height="9" fill="#4F6F73"/>
+  <rect x="132" y="78" width="24" height="9" fill="#2B454F"/>
+  <rect x="156" y="78" width="16" height="9" fill="#2C8A6B"/>
+  <text x="26" y="103" font-family="monospace" font-size="8.5" font-weight="700" fill="#278064">NET</text>
+  <rect x="64" y="95" width="148" height="9" fill="#EBF4F4" stroke="#94B4B6" stroke-width="0.6"/>
+  <rect x="64" y="95" width="22" height="9" fill="#9E6233"/>
+  <rect x="86" y="95" width="34" height="9" fill="#346078"/>
+  <rect x="242" y="14" width="104" height="102" rx="4" fill="#F6FAFA" stroke="#BFD4D4" stroke-width="1"/>
+  <circle cx="294.0" cy="65.0" r="40.0" fill="#F6FAFA" stroke="#4F6F73" stroke-width="1.2"/>
+  <line x1="294.0" y1="31.0" x2="294.0" y2="26.0" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="311.0" y1="35.6" x2="313.5" y2="31.2" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="323.4" y1="48.0" x2="327.8" y2="45.5" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="328.0" y1="65.0" x2="333.0" y2="65.0" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="323.4" y1="82.0" x2="327.8" y2="84.5" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="311.0" y1="94.4" x2="313.5" y2="98.8" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="294.0" y1="99.0" x2="294.0" y2="104.0" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="277.0" y1="94.4" x2="274.5" y2="98.8" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="264.6" y1="82.0" x2="260.2" y2="84.5" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="260.0" y1="65.0" x2="255.0" y2="65.0" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="264.6" y1="48.0" x2="260.2" y2="45.5" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="277.0" y1="35.6" x2="274.5" y2="31.2" stroke="#2B454F" stroke-width="1.6"/>
+  <line x1="294.0" y1="65.0" x2="279.0" y2="51.0" stroke="#278064" stroke-width="3" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="314.0" y2="47.0" stroke="#278064" stroke-width="2" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="306.0" y2="91.0" stroke="#9E6233" stroke-width="1.1"/>
+  <circle cx="294.0" cy="65.0" r="2.5" fill="#BC4B4F"/>
+  <text x="294.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#4F6F73">xclock</text>
+  <rect x="362" y="14" width="104" height="102" rx="4" fill="#F6FAFA" stroke="#BFD4D4" stroke-width="1"/>
+  <circle cx="414.0" cy="65.0" r="38.0" fill="#F6FAFA" stroke="#BFD4D4" stroke-width="5"/>
+  <polygon points="414.0,33.0 410.0,41.0 418.0,41.0" fill="#346078"/>
+  <line x1="414.0" y1="65.0" x2="402.0" y2="51.0" stroke="#9E6233" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="414.0" y1="65.0" x2="432.0" y2="49.0" stroke="#278064" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="414.0" cy="65.0" r="3" fill="#346078"/>
+  <text x="414.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#4F6F73">oclock</text>
+  <rect x="482" y="14" width="142" height="102" rx="4" fill="#E4EFEF" stroke="#BFD4D4" stroke-width="1"/>
+  <text x="492" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#4F6F73">xload</text>
+  <line x1="490" y1="50" x2="616" y2="50" stroke="#4F6F73" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="74" x2="616" y2="74" stroke="#4F6F73" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="98" x2="616" y2="98" stroke="#4F6F73" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <rect x="492" y="90" width="4" height="14" fill="#346078" opacity="0.88"/>
+  <rect x="498" y="86" width="4" height="18" fill="#346078" opacity="0.88"/>
+  <rect x="504" y="82" width="4" height="22" fill="#346078" opacity="0.88"/>
+  <rect x="510" y="88" width="4" height="16" fill="#346078" opacity="0.88"/>
+  <rect x="516" y="76" width="4" height="28" fill="#346078" opacity="0.88"/>
+  <rect x="522" y="66" width="4" height="38" fill="#346078" opacity="0.88"/>
+  <rect x="528" y="58" width="4" height="46" fill="#346078" opacity="0.88"/>
+  <rect x="534" y="70" width="4" height="34" fill="#346078" opacity="0.88"/>
+  <rect x="540" y="80" width="4" height="24" fill="#346078" opacity="0.88"/>
+  <rect x="546" y="74" width="4" height="30" fill="#346078" opacity="0.88"/>
+  <rect x="552" y="52" width="4" height="52" fill="#346078" opacity="0.88"/>
+  <rect x="558" y="44" width="4" height="60" fill="#346078" opacity="0.88"/>
+  <rect x="564" y="60" width="4" height="44" fill="#346078" opacity="0.88"/>
+  <rect x="570" y="68" width="4" height="36" fill="#346078" opacity="0.88"/>
+  <rect x="576" y="76" width="4" height="28" fill="#346078" opacity="0.88"/>
+  <rect x="582" y="72" width="4" height="32" fill="#346078" opacity="0.88"/>
+  <rect x="588" y="64" width="4" height="40" fill="#346078" opacity="0.88"/>
+  <rect x="594" y="78" width="4" height="26" fill="#346078" opacity="0.88"/>
+  <rect x="600" y="84" width="4" height="20" fill="#346078" opacity="0.88"/>
+  <rect x="606" y="80" width="4" height="24" fill="#346078" opacity="0.88"/>
+  <line x1="490" y1="104" x2="616" y2="104" stroke="#94B4B6" stroke-width="1"/>
+</svg>
+</div></div>
+<div class="spec-pane" data-spec-pane="configs"><div class="pol-dark">  <div class="strip-label">Generated desktop configs (dark)</div>  <div data-tab-group>  <div class="tabs"><button class="ctrl mini active" type="button" data-tab="dark-0">Xresources.theme</button><button class="ctrl mini" type="button" data-tab="dark-1">i3-colors.conf</button><button class="ctrl mini" type="button" data-tab="dark-2">dmenu.sh</button><button class="ctrl mini" type="button" data-tab="dark-3">tmux-colors.conf</button><button class="ctrl mini" type="button" data-tab="dark-4">pywal.json</button><button class="ctrl mini" type="button" data-tab="dark-5">conky-colors.lua</button><button class="ctrl mini" type="button" data-tab="dark-6">colors.sh</button><button class="ctrl mini" type="button" data-tab="dark-7">rofi-colors.rasi</button><button class="ctrl mini" type="button" data-tab="dark-8">vim-colors.vim</button><button class="ctrl mini" type="button" data-tab="dark-9">vim-airline.vim</button></div>  <div class="tab-pane active" data-pane="dark-0">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-0">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-0">! Generated by chauvet-tk export desktop (bl-boron / dark)
+! Theme: BunsenLabs Boron v1.0.0
+
+#define Color0  #2B454F
+#define Color1  #BC4B4F
+#define Color2  #4BBC97
+#define Color3  #BC7B4B
+#define Color4  #4B8BAD
+#define Color5  #BC5B4B
+#define Color6  #678B8B
+#define Color7  #AFBCC9
+#define Color8  #346078
+#define Color9  #D54F53
+#define Color10 #4FD5A9
+#define Color11 #D5884F
+#define Color12 #4F9BC3
+#define Color13 #D56A4F
+#define Color14 #709B9B
+#define Color15 #FFFFFF
+#define ColorBg #1E2B2E
+#define ColorFg #D7E8E8
+#define backgroundColor #1E2B2E
+#define foregroundColor #D7E8E8
+#define cursorColor #4FD5A9
+
+*.foreground: ColorFg
+*.background: ColorBg
+*.cursorColor: cursorColor
+XTerm*Foreground: ColorFg
+XTerm*Background: ColorBg
+*.color0: Color0
+*.color1: Color1
+*.color2: Color2
+*.color3: Color3
+*.color4: Color4
+*.color5: Color5
+*.color6: Color6
+*.color7: Color7
+*.color8: Color8
+*.color9: Color9
+*.color10: Color10
+*.color11: Color11
+*.color12: Color12
+*.color13: Color13
+*.color14: Color14
+*.color15: Color15
+
+! i3wm resources (consumed by set_from_resource in i3 config)
+i3wm.background: #162022
+i3wm.foreground: #FFFFFF
+i3wm.bar-background: #162022
+i3wm.bar-separator: #346078
+i3wm.bar.background: #162022
+i3wm.bar.statusline: #D7E8E8
+i3wm.bar.separator: #346078
+i3wm.bar.focus.bd: #4FD5A9
+i3wm.bar.focus.bg: #4FD5A9
+i3wm.bar.focus.fg: #111111
+i3wm.bar.active.bd: #346078
+i3wm.bar.active.bg: #253940
+i3wm.bar.active.fg: #FFFFFF
+i3wm.bar.inactive.bd: #162022
+i3wm.bar.inactive.bg: #162022
+i3wm.bar.inactive.fg: #8FB0B0
+i3wm.bar.urgent.bd: #D54F53
+i3wm.bar.urgent.bg: #D54F53
+i3wm.bar.urgent.fg: #111111
+i3wm.color00: #4FD5A9
+i3wm.color01: #253940
+i3wm.color02: #4F9BC3
+i3wm.color03: #1A2629
+i3wm.color04: #314E59
+i3wm.color05: #346078
+i3wm.color06: #162022
+i3wm.color07: #8FB0B0
+i3wm.color08: #253940
+i3wm.color09: #D54F53
+i3wm.color10: #D54F53
+i3wm.color11: #1A2629
+i3wm.color12: #346078
+i3wm.color13: #D54F53
+i3wm.color14: #D5884F
+i3wm.color15: #4FD5A9
+i3wm.color16: #D5884F
+i3wm.color17: #D5884F
+i3wm.color18: #1E2B2E
+i3wm.color19: #4FD5A9
+i3wm.color20: #D7E8E8
+
+! i3-nice-gui
+i3-nice-gui.title.background: #253940
+i3-nice-gui.title.foreground: #FFFFFF
+i3-nice-gui.title.borderColor: #346078
+
+! xmenu
+xmenu*foreground: #D7E8E8
+xmenu*background: #1E2B2E
+XMenu.background: #1E2B2E
+XMenu.foreground: #D7E8E8
+XMenu.activeBackground: #4FD5A9
+XMenu.activeForeground: #111111
+XMenu.separatorColor: #314E59
+XMenu.borderColor: #346078
+
+! xosview (XOsview* matches any -name instance; xosview* overrides app-defaults)
+XOsview*borderwidth: 0
+XOsview*borderColor: #1E2B2E
+XOsview*foreground: #346078
+XOsview*background: #1E2B2E
+XOsview*meterLabelColor: #4FD5A9
+XOsview*usedLabelColor: #8FB0B0
+XOsview*loadProcColor: #4FD5A9
+XOsview*loadWarnColor: #D5884F
+XOsview*loadCritColor: #D54F53
+XOsview*loadIdleColor: #1A2629
+XOsview*cpuUserColor: #D5884F
+XOsview*cpuSystemColor: #D54F53
+XOsview*cpuWaitColor: #8FB0B0
+XOsview*cpuFreeColor: #1A2629
+XOsview*memUsedColor: #D5884F
+XOsview*memBufferColor: #8FB0B0
+XOsview*memCacheColor: #D7E8E8
+XOsview*memFreeColor: #4FD5A9
+XOsview*memSlabColor: #4F9BC3
+XOsview*swapUsedColor: #4FD5A9
+XOsview*swapFreeColor: #1A2629
+XOsview*pageInColor: #4FD5A9
+XOsview*pageOutColor: #4F9BC3
+XOsview*pageIdleColor: #1A2629
+XOsview*netInColor: #D5884F
+XOsview*netOutColor: #4F9BC3
+XOsview*netBackground: #1A2629
+XOsview*intOnColor: #D54F53
+XOsview*intOffColor: #4FD5A9
+XOsview*intBackground: #1A2629
+XOsview*irqrateUsedColor: #4F9BC3
+XOsview*irqrateIdleColor: #1A2629
+XOsview*lmstempActColor: #4FD5A9
+XOsview*lmstempHighColor: #D54F53
+XOsview*lmstempIdleColor: #1A2629
+XOsview*acpitempActColor: #4FD5A9
+XOsview*acpitempHighColor: #D54F53
+XOsview*acpitempIdleColor: #1A2629
+XOsview*coretempActColor: #4FD5A9
+XOsview*coretempHighColor: #D54F53
+XOsview*coretempIdleColor: #1A2629
+XOsview*PoorQualityColor: #D54F53
+XOsview*FairQualityColor: #D5884F
+XOsview*GoodQualityColor: #4FD5A9
+XOsview*wirelessUsedColor: #4F9BC3
+XOsview*diskInColor: #D5884F
+XOsview*diskOutColor: #4FD5A9
+XOsview*diskIdleColor: #1A2629
+XOsview*diskWriteColor: #D54F53
+XOsview*diskReadColor: #4F9BC3
+xosview*borderwidth: 0
+xosview*borderColor: #1E2B2E
+xosview*foreground: #346078
+xosview*background: #1E2B2E
+xosview*meterLabelColor: #4FD5A9
+xosview*usedLabelColor: #8FB0B0
+xosview*loadProcColor: #4FD5A9
+xosview*loadWarnColor: #D5884F
+xosview*loadCritColor: #D54F53
+xosview*loadIdleColor: #1A2629
+xosview*cpuUserColor: #D5884F
+xosview*cpuSystemColor: #D54F53
+xosview*cpuWaitColor: #8FB0B0
+xosview*cpuFreeColor: #1A2629
+xosview*memUsedColor: #D5884F
+xosview*memBufferColor: #8FB0B0
+xosview*memCacheColor: #D7E8E8
+xosview*memFreeColor: #4FD5A9
+xosview*memSlabColor: #4F9BC3
+xosview*swapUsedColor: #4FD5A9
+xosview*swapFreeColor: #1A2629
+xosview*pageInColor: #4FD5A9
+xosview*pageOutColor: #4F9BC3
+xosview*pageIdleColor: #1A2629
+xosview*netInColor: #D5884F
+xosview*netOutColor: #4F9BC3
+xosview*netBackground: #1A2629
+xosview*intOnColor: #D54F53
+xosview*intOffColor: #4FD5A9
+xosview*intBackground: #1A2629
+xosview*irqrateUsedColor: #4F9BC3
+xosview*irqrateIdleColor: #1A2629
+xosview*lmstempActColor: #4FD5A9
+xosview*lmstempHighColor: #D54F53
+xosview*lmstempIdleColor: #1A2629
+xosview*acpitempActColor: #4FD5A9
+xosview*acpitempHighColor: #D54F53
+xosview*acpitempIdleColor: #1A2629
+xosview*coretempActColor: #4FD5A9
+xosview*coretempHighColor: #D54F53
+xosview*coretempIdleColor: #1A2629
+xosview*PoorQualityColor: #D54F53
+xosview*FairQualityColor: #D5884F
+xosview*GoodQualityColor: #4FD5A9
+xosview*wirelessUsedColor: #4F9BC3
+xosview*diskInColor: #D5884F
+xosview*diskOutColor: #4FD5A9
+xosview*diskIdleColor: #1A2629
+xosview*diskWriteColor: #D54F53
+xosview*diskReadColor: #4F9BC3
+
+! dmenu (for xresources-patched dmenu; stock dmenu uses dmenu.sh)
+dmenu.background: #1E2B2E
+dmenu.foreground: #D7E8E8
+dmenu.selbackground: #4FD5A9
+dmenu.selforeground: #111111
+
+! xclock (XClock* matches any -name instance; xclock* overrides app-defaults)
+XClock*foreground: #4BBC97
+XClock*background: #1E2B2E
+XClock*hands: #4BBC97
+XClock*highlight: #D54F53
+XClock*hourColor: #4FD5A9
+XClock*minuteColor: #4FD5A9
+XClock*secondColor: #D5884F
+XClock*minorColor: #1E2B2E
+XClock*majorColor: #D7E8E8
+xclock*foreground: #4BBC97
+xclock*background: #1E2B2E
+xclock*hands: #4BBC97
+xclock*highlight: #D54F53
+xclock*hourColor: #4FD5A9
+xclock*minuteColor: #4FD5A9
+xclock*secondColor: #D5884F
+xclock*minorColor: #1E2B2E
+xclock*majorColor: #D7E8E8
+
+! oclock
+oclock*background: #1E2B2E
+oclock*BorderColor: #314E59
+oclock*hour: #D5884F
+oclock*minute: #4FD5A9
+oclock*jewel: #4BBC97
+
+! xload
+xload*hl: #8FB0B0
+xload*text: #8FB0B0
+xload*foreground: #4BBC97
+xload*background: #1E2B2E
+xload/long*hl: #4F9BC3
+xload/long*foreground: #4FD5A9
+xload/long*background: #162022
+xload/fast*hl: #D5884F
+xload/fast*foreground: #4FD5A9
+xload/fast*background: #162022
+
+! xlogo
+XLogo*foreground: #4FD5A9
+XLogo*background: #1E2B2E
+
+! oneko
+oneko*foreground: #4FD5A9
+oneko*background: #162022
+
+! ex:ft=xdefaults:
+</pre></div><div class="tab-pane" data-pane="dark-1">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-1">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-1"># Generated by chauvet-tk export desktop (bl-boron / dark)
+# Theme: BunsenLabs Boron v1.0.0
+
+# Flat semantic variables (literal hex only; i3 set is non-recursive)
+set $theme_bg_alt #1A2629
+set $theme_bg #162022
+set $theme_paper #1E2B2E
+set $theme_panel #253940
+set $theme_border_strong #346078
+set $theme_border #314E59
+set $theme_fg_strong #FFFFFF
+set $theme_fg_muted #8FB0B0
+set $theme_fg #D7E8E8
+set $theme_accent #4FD5A9
+set $theme_link #4BBC97
+set $theme_ok #4FD5A9
+set $theme_warn #D5884F
+set $theme_err #D54F53
+set $theme_info #4F9BC3
+
+# Legacy &amp; bar variables (literal hex only)
+set $i3wm_bground #162022
+set $i3wm_fground #D7E8E8
+set $i3wm_bar_bground #162022
+set $i3wm_bar_separator #346078
+set $i3wm_titlebar_bground #162022
+set $i3wm_bar_focus_bd #4FD5A9
+set $i3wm_bar_focus_bg #4FD5A9
+set $i3wm_bar_focus_fg #111111
+set $i3wm_bar_active_bd #346078
+set $i3wm_bar_active_bg #253940
+set $i3wm_bar_active_fg #FFFFFF
+set $i3wm_bar_inactive_bd #162022
+set $i3wm_bar_inactive_bg #162022
+set $i3wm_bar_inactive_fg #8FB0B0
+set $i3wm_bar_urgent_bd #D54F53
+set $i3wm_bar_urgent_bg #D54F53
+set $i3wm_bar_urgent_fg #111111
+
+# class                  border       background   text         indicator    child_border
+client.focused           #4FD5A9      #4FD5A9      #111111      #4F9BC3      #4FD5A9
+client.focused_inactive  #346078      #253940      #D7E8E8      #4F9BC3      #346078
+client.unfocused         #314E59      #1A2629      #8FB0B0      #314E59      #314E59
+client.urgent            #D54F53      #D54F53      #111111      #D5884F      #D54F53
+client.placeholder       #162022      #1E2B2E      #8FB0B0      #162022      #1E2B2E
+client.background        #1E2B2E
+
+# ex:ft=i3config:
+</pre></div><div class="tab-pane" data-pane="dark-2">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-2">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-2"># Generated by chauvet-tk export desktop (bl-boron / dark)
+CHAUVET_THEME=&#x27;bl-boron&#x27;
+CHAUVET_POLARITY=&#x27;dark&#x27;
+DMENU_NB=&#x27;#1E2B2E&#x27;
+DMENU_NF=&#x27;#D7E8E8&#x27;
+DMENU_SB=&#x27;#4FD5A9&#x27;
+DMENU_SF=&#x27;#111111&#x27;
+DMENU_COLOR_ARGS=&#x27;-nb #1E2B2E -nf #D7E8E8 -sb #4FD5A9 -sf #111111&#x27;
+</pre></div><div class="tab-pane" data-pane="dark-3">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-3">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-3"># Generated by chauvet-tk export desktop (bl-boron / dark)
+# Theme: BunsenLabs Boron v1.0.0
+
+# Semantic theme options (for custom statuslines / Powerline scripts)
+set -g @chauvet_bg &quot;#162022&quot;
+set -g @chauvet_bg_alt &quot;#1A2629&quot;
+set -g @chauvet_paper &quot;#1E2B2E&quot;
+set -g @chauvet_panel &quot;#253940&quot;
+set -g @chauvet_border &quot;#314E59&quot;
+set -g @chauvet_border_strong &quot;#346078&quot;
+set -g @chauvet_fg &quot;#D7E8E8&quot;
+set -g @chauvet_fg_strong &quot;#FFFFFF&quot;
+set -g @chauvet_fg_muted &quot;#8FB0B0&quot;
+set -g @chauvet_accent &quot;#4FD5A9&quot;
+set -g @chauvet_link &quot;#4BBC97&quot;
+set -g @chauvet_link_visited &quot;#D5884F&quot;
+set -g @chauvet_ok &quot;#4FD5A9&quot;
+set -g @chauvet_warn &quot;#D5884F&quot;
+set -g @chauvet_err &quot;#D54F53&quot;
+set -g @chauvet_info &quot;#4F9BC3&quot;
+set -g @chauvet_on_accent &quot;#111111&quot;
+set -g @chauvet_on_warn &quot;#111111&quot;
+set -g @chauvet_on_err &quot;#111111&quot;
+
+# Compatibility options (consumed by chauvet-tmux / legacy status scripts)
+set -g @c_bg &quot;bg=#162022&quot;
+set -g @c_dark &quot;fg=#346078&quot;
+set -g @c_normal &quot;fg=#8FB0B0&quot;
+set -g @c_light &quot;fg=#D7E8E8&quot;
+set -g @c_ok &quot;fg=#4FD5A9&quot;
+set -g @c_fail &quot;fg=#D5884F&quot;
+set -g @c_error &quot;fg=#D54F53&quot;
+set -g @c_abnormal &quot;fg=#D5884F&quot;
+set -g @c_degraded &quot;fg=#4FD5A9&quot;
+set -g @c_critical &quot;fg=#D54F53&quot;
+
+# Core tmux UI styles
+set -g status-style &quot;bg=#162022,fg=#D7E8E8&quot;
+set -g message-style &quot;bg=#253940,fg=#FFFFFF&quot;
+set -g message-command-style &quot;bg=#1A2629,fg=#4FD5A9&quot;
+set -g mode-style &quot;bg=#D5884F,fg=#111111&quot;
+set -g display-panes-active-colour &quot;#D5884F&quot;
+set -g display-panes-colour &quot;#4FD5A9&quot;
+set -g clock-mode-colour &quot;#4FD5A9&quot;
+set -g pane-border-style &quot;fg=#314E59&quot;
+set -g pane-active-border-style &quot;fg=#4FD5A9&quot;
+setw -g window-status-style &quot;bg=#162022,fg=#8FB0B0&quot;
+setw -g window-status-current-style &quot;bg=#4FD5A9,fg=#111111,bold&quot;
+setw -g window-status-activity-style &quot;bg=#1A2629,fg=#D5884F&quot;
+setw -g window-status-bell-style &quot;bg=#D54F53,fg=#111111,bold&quot;
+
+# ex:ft=tmux:
+</pre></div><div class="tab-pane" data-pane="dark-4">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-4">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-4">{
+  &quot;special&quot;: {
+    &quot;background&quot;: &quot;#1E2B2E&quot;,
+    &quot;foreground&quot;: &quot;#D7E8E8&quot;,
+    &quot;cursor&quot;: &quot;#4FD5A9&quot;
+  },
+  &quot;colors&quot;: {
+    &quot;color0&quot;: &quot;#2B454F&quot;,
+    &quot;color1&quot;: &quot;#BC4B4F&quot;,
+    &quot;color2&quot;: &quot;#4BBC97&quot;,
+    &quot;color3&quot;: &quot;#BC7B4B&quot;,
+    &quot;color4&quot;: &quot;#4B8BAD&quot;,
+    &quot;color5&quot;: &quot;#BC5B4B&quot;,
+    &quot;color6&quot;: &quot;#678B8B&quot;,
+    &quot;color7&quot;: &quot;#AFBCC9&quot;,
+    &quot;color8&quot;: &quot;#346078&quot;,
+    &quot;color9&quot;: &quot;#D54F53&quot;,
+    &quot;color10&quot;: &quot;#4FD5A9&quot;,
+    &quot;color11&quot;: &quot;#D5884F&quot;,
+    &quot;color12&quot;: &quot;#4F9BC3&quot;,
+    &quot;color13&quot;: &quot;#D56A4F&quot;,
+    &quot;color14&quot;: &quot;#709B9B&quot;,
+    &quot;color15&quot;: &quot;#FFFFFF&quot;
+  }
+}
+</pre></div><div class="tab-pane" data-pane="dark-5">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-5">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-5">-- Generated by chauvet-tk export desktop (bl-boron / dark)
+-- Theme: BunsenLabs Boron v1.0.0
+return {
+  id = &quot;bl-boron&quot;,
+  name = &quot;BunsenLabs Boron&quot;,
+  polarity = &quot;dark&quot;,
+
+  -- Semantic tokens (6-digit hex without &#x27;#&#x27;)
+  bg = &quot;162022&quot;,
+  bg_alt = &quot;1A2629&quot;,
+  paper = &quot;1E2B2E&quot;,
+  panel = &quot;253940&quot;,
+  border = &quot;314E59&quot;,
+  border_strong = &quot;346078&quot;,
+  fg = &quot;D7E8E8&quot;,
+  fg_strong = &quot;FFFFFF&quot;,
+  fg_muted = &quot;8FB0B0&quot;,
+  accent = &quot;4FD5A9&quot;,
+  link = &quot;4BBC97&quot;,
+  link_visited = &quot;D5884F&quot;,
+  ok = &quot;4FD5A9&quot;,
+  warn = &quot;D5884F&quot;,
+  err = &quot;D54F53&quot;,
+  info = &quot;4F9BC3&quot;,
+
+  -- Direct Conky config slots
+  default_color = &quot;D7E8E8&quot;,
+  own_window_colour = &quot;1E2B2E&quot;,
+  default_shade_color = &quot;162022&quot;,
+  default_outline_color = &quot;162022&quot;,
+  color0 = &quot;FFFFFF&quot;,
+  color1 = &quot;8FB0B0&quot;,
+  color2 = &quot;D5884F&quot;,
+  color3 = &quot;4FD5A9&quot;,
+  color4 = &quot;D54F53&quot;,
+  color5 = &quot;D5884F&quot;,
+  color6 = &quot;4FD5A9&quot;,
+  color7 = &quot;4BBC97&quot;,
+  color8 = &quot;4F9BC3&quot;,
+  color9 = &quot;346078&quot;,
+}
+</pre></div><div class="tab-pane" data-pane="dark-6">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-6">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-6"># Generated by chauvet-tk export desktop (bl-boron / dark)
+# Theme: BunsenLabs Boron v1.0.0
+CHAUVET_THEME=&#x27;bl-boron&#x27;
+CHAUVET_POLARITY=&#x27;dark&#x27;
+CHAUVET_BG=&#x27;#162022&#x27;
+CHAUVET_BG_ALT=&#x27;#1A2629&#x27;
+CHAUVET_PAPER=&#x27;#1E2B2E&#x27;
+CHAUVET_PANEL=&#x27;#253940&#x27;
+CHAUVET_BORDER=&#x27;#314E59&#x27;
+CHAUVET_BORDER_STRONG=&#x27;#346078&#x27;
+CHAUVET_FG=&#x27;#D7E8E8&#x27;
+CHAUVET_FG_STRONG=&#x27;#FFFFFF&#x27;
+CHAUVET_FG_MUTED=&#x27;#8FB0B0&#x27;
+CHAUVET_ACCENT=&#x27;#4FD5A9&#x27;
+CHAUVET_LINK=&#x27;#4BBC97&#x27;
+CHAUVET_LINK_VISITED=&#x27;#D5884F&#x27;
+CHAUVET_OK=&#x27;#4FD5A9&#x27;
+CHAUVET_WARN=&#x27;#D5884F&#x27;
+CHAUVET_ERR=&#x27;#D54F53&#x27;
+CHAUVET_INFO=&#x27;#4F9BC3&#x27;
+CHAUVET_ON_ACCENT=&#x27;#111111&#x27;
+CHAUVET_ON_ERR=&#x27;#111111&#x27;
+</pre></div><div class="tab-pane" data-pane="dark-7">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-7">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-7">/* Generated by chauvet-tk export desktop (bl-boron / dark) */
+/* Theme: BunsenLabs Boron v1.0.0 */
+* {
+    c-bg:            #162022;
+    c-bg-alt:        #1A2629;
+    c-paper:         #1E2B2E;
+    c-panel:         #253940;
+    c-border:        #314E59;
+    c-border-strong: #346078;
+    c-fg:            #D7E8E8;
+    c-fg-strong:     #FFFFFF;
+    c-fg-muted:      #8FB0B0;
+    c-accent:        #4FD5A9;
+    c-on-accent:     #111111;
+    c-link:          #4BBC97;
+    c-link-visited:  #D5884F;
+    c-ok:            #4FD5A9;
+    c-warn:          #D5884F;
+    c-err:           #D54F53;
+    c-on-err:        #111111;
+    c-info:          #4F9BC3;
+}
+</pre></div><div class="tab-pane" data-pane="dark-8">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-8">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-8">&quot; Generated by chauvet-tk export desktop (bl-boron / dark)
+&quot; Theme: BunsenLabs Boron v1.0.0
+
+hi clear
+if exists(&quot;syntax_on&quot;)
+  syntax reset
+endif
+
+set background=dark
+
+let g:colors_name = &quot;bl_boron&quot;
+
+if !exists(&#x27;$VIM_THEME_BG&#x27;) || empty($VIM_THEME_BG)
+  let s:bg_enabled = 1
+else
+  let s:bg_enabled = ($VIM_THEME_BG !=# &#x27;0&#x27;)
+endif
+
+if &amp;background ==# &#x27;light&#x27;
+  if s:bg_enabled
+    hi Normal guifg=#2B454F ctermfg=238 guibg=#F6FAFA ctermbg=231
+    hi LineNr guifg=#94B4B6 ctermfg=109 guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+    hi NonText guifg=#94B4B6 ctermfg=109 guibg=#F6FAFA ctermbg=231
+    hi EndOfBuffer guifg=#BFD4D4 ctermfg=152 guibg=#F6FAFA ctermbg=231
+    hi SignColumn guifg=#4F6F73 ctermfg=242 guibg=#EBF4F4 ctermbg=255
+    hi FoldColumn guifg=#278064 ctermfg=29 guibg=#EBF4F4 ctermbg=255
+  else
+    hi Normal guifg=#2B454F ctermfg=238 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#94B4B6 ctermfg=109 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#94B4B6 ctermfg=109 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#BFD4D4 ctermfg=152 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#4F6F73 ctermfg=242 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#278064 ctermfg=29 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#D7E8E8 ctermbg=254
+  hi CursorLineNr guifg=#9E6233 ctermfg=130 guibg=#EBF4F4 ctermbg=255 gui=bold cterm=bold
+  hi VertSplit guifg=#BFD4D4 ctermfg=152 guibg=#E4EFEF ctermbg=255 gui=NONE cterm=NONE
+  hi StatusLine guifg=#2B454F ctermfg=238 guibg=#D7E8E8 ctermbg=254 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#4F6F73 ctermfg=242 guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi TabLine guifg=#4F6F73 ctermfg=242 guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#4F6F73 ctermfg=242 guibg=#E4EFEF ctermbg=255 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#FFFFFF ctermfg=231 guibg=#278064 ctermbg=29 gui=bold cterm=bold
+  hi Pmenu guifg=#2B454F ctermfg=238 guibg=#D7E8E8 ctermbg=254
+  hi PmenuSel guifg=#FFFFFF ctermfg=231 guibg=#278064 ctermbg=29 gui=bold cterm=bold
+  hi PmenuSbar guibg=#EBF4F4 ctermbg=255
+  hi PmenuThumb guibg=#94B4B6 ctermbg=109
+  hi Visual guifg=#1E2B2E ctermfg=235 guibg=#D7E8E8 ctermbg=254
+  hi VisualNOS guifg=#1E2B2E ctermfg=235 guibg=#D7E8E8 ctermbg=254
+  hi Search guifg=#FFFFFF ctermfg=231 guibg=#9E6233 ctermbg=130
+  hi IncSearch guifg=#FFFFFF ctermfg=231 guibg=#278064 ctermbg=29 gui=bold cterm=bold
+  hi MatchParen guifg=#FFFFFF ctermfg=231 guibg=#9E6233 ctermbg=130 gui=bold cterm=bold
+  hi Folded guifg=#4F6F73 ctermfg=242 guibg=#D7E8E8 ctermbg=254
+  hi Title guifg=#278064 ctermfg=29 gui=bold cterm=bold
+  hi Directory guifg=#346078 ctermfg=24
+  hi SpecialKey guifg=#94B4B6 ctermfg=109
+  hi MoreMsg guifg=#2C8A6B ctermfg=29
+  hi Question guifg=#2C8A6B ctermfg=29
+  hi WarningMsg guifg=#9E6233 ctermfg=130
+  hi ErrorMsg guifg=#FFFFFF ctermfg=231 guibg=#BC4B4F ctermbg=131
+  hi Underlined guifg=#346078 ctermfg=24 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#4F6F73 ctermfg=242 gui=italic cterm=italic
+  hi Todo guifg=#278064 ctermfg=29 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#346078 ctermfg=24
+  hi String guifg=#2C8A6B ctermfg=29
+  hi Character guifg=#2C8A6B ctermfg=29
+  hi Number guifg=#346078 ctermfg=24
+  hi Boolean guifg=#346078 ctermfg=24
+  hi Float guifg=#346078 ctermfg=24
+  hi Identifier guifg=#278064 ctermfg=29
+  hi Function guifg=#9E6233 ctermfg=130
+  hi Statement guifg=#9A5230 ctermfg=130
+  hi Conditional guifg=#9A5230 ctermfg=130
+  hi Repeat guifg=#9A5230 ctermfg=130
+  hi Keyword guifg=#9A5230 ctermfg=130
+  hi Operator guifg=#2B454F ctermfg=238
+  hi Exception guifg=#BC4B4F ctermfg=131
+  hi PreProc guifg=#9E6233 ctermfg=130
+  hi Include guifg=#9E6233 ctermfg=130
+  hi Define guifg=#9E6233 ctermfg=130
+  hi Macro guifg=#9E6233 ctermfg=130
+  hi Type guifg=#346078 ctermfg=24
+  hi StorageClass guifg=#346078 ctermfg=24
+  hi Structure guifg=#346078 ctermfg=24
+  hi Special guifg=#278064 ctermfg=29
+  hi Delimiter guifg=#4F6F73 ctermfg=242
+  hi Error guifg=#FFFFFF ctermfg=231 guibg=#BC4B4F ctermbg=131
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#111111 ctermfg=233 guibg=#2C8A6B ctermbg=29
+  hi DiffChange guifg=#FFFFFF ctermfg=231 guibg=#346078 ctermbg=24
+  hi DiffDelete guifg=#FFFFFF ctermfg=231 guibg=#BC4B4F ctermbg=131
+  hi DiffText guifg=#FFFFFF ctermfg=231 guibg=#9E6233 ctermbg=130 gui=bold cterm=bold
+  hi SpellBad guifg=#BC4B4F ctermfg=131 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#9E6233 ctermfg=130 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#346078 ctermfg=24 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#346078 ctermfg=24 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#BC4B4F ctermfg=131
+  hi DiagnosticWarn guifg=#9E6233 ctermfg=130
+  hi DiagnosticInfo guifg=#346078 ctermfg=24
+  hi DiagnosticHint guifg=#346078 ctermfg=24
+  hi ALEErrorSign guifg=#BC4B4F ctermfg=131 guibg=#EBF4F4 ctermbg=255 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#9E6233 ctermfg=130 guibg=#EBF4F4 ctermbg=255 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#E4EFEF&#x27;
+  let g:terminal_color_1 = &#x27;#BC4B4F&#x27;
+  let g:terminal_color_2 = &#x27;#2C8A6B&#x27;
+  let g:terminal_color_3 = &#x27;#9E6233&#x27;
+  let g:terminal_color_4 = &#x27;#346078&#x27;
+  let g:terminal_color_5 = &#x27;#9A5230&#x27;
+  let g:terminal_color_6 = &#x27;#278064&#x27;
+  let g:terminal_color_7 = &#x27;#2B454F&#x27;
+  let g:terminal_color_8 = &#x27;#94B4B6&#x27;
+  let g:terminal_color_9 = &#x27;#A13239&#x27;
+  let g:terminal_color_10 = &#x27;#017254&#x27;
+  let g:terminal_color_11 = &#x27;#854B1A&#x27;
+  let g:terminal_color_12 = &#x27;#1D4A61&#x27;
+  let g:terminal_color_13 = &#x27;#813B18&#x27;
+  let g:terminal_color_14 = &#x27;#00684E&#x27;
+  let g:terminal_color_15 = &#x27;#1E2B2E&#x27;
+else
+  if s:bg_enabled
+    hi Normal guifg=#D7E8E8 ctermfg=254 guibg=#1E2B2E ctermbg=235
+    hi LineNr guifg=#346078 ctermfg=24 guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+    hi NonText guifg=#346078 ctermfg=24 guibg=#1E2B2E ctermbg=235
+    hi EndOfBuffer guifg=#314E59 ctermfg=239 guibg=#1E2B2E ctermbg=235
+    hi SignColumn guifg=#8FB0B0 ctermfg=109 guibg=#1A2629 ctermbg=235
+    hi FoldColumn guifg=#4FD5A9 ctermfg=79 guibg=#1A2629 ctermbg=235
+  else
+    hi Normal guifg=#D7E8E8 ctermfg=254 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#346078 ctermfg=24 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#346078 ctermfg=24 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#314E59 ctermfg=239 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#8FB0B0 ctermfg=109 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#4FD5A9 ctermfg=79 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#253940 ctermbg=237
+  hi CursorLineNr guifg=#D5884F ctermfg=173 guibg=#1A2629 ctermbg=235 gui=bold cterm=bold
+  hi VertSplit guifg=#314E59 ctermfg=239 guibg=#162022 ctermbg=234 gui=NONE cterm=NONE
+  hi StatusLine guifg=#D7E8E8 ctermfg=254 guibg=#253940 ctermbg=237 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#8FB0B0 ctermfg=109 guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi TabLine guifg=#8FB0B0 ctermfg=109 guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#8FB0B0 ctermfg=109 guibg=#162022 ctermbg=234 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79 gui=bold cterm=bold
+  hi Pmenu guifg=#D7E8E8 ctermfg=254 guibg=#253940 ctermbg=237
+  hi PmenuSel guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79 gui=bold cterm=bold
+  hi PmenuSbar guibg=#1A2629 ctermbg=235
+  hi PmenuThumb guibg=#346078 ctermbg=24
+  hi Visual guifg=#FFFFFF ctermfg=231 guibg=#253940 ctermbg=237
+  hi VisualNOS guifg=#FFFFFF ctermfg=231 guibg=#253940 ctermbg=237
+  hi Search guifg=#111111 ctermfg=233 guibg=#D5884F ctermbg=173
+  hi IncSearch guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79 gui=bold cterm=bold
+  hi MatchParen guifg=#111111 ctermfg=233 guibg=#D5884F ctermbg=173 gui=bold cterm=bold
+  hi Folded guifg=#8FB0B0 ctermfg=109 guibg=#253940 ctermbg=237
+  hi Title guifg=#4FD5A9 ctermfg=79 gui=bold cterm=bold
+  hi Directory guifg=#4BBC97 ctermfg=72
+  hi SpecialKey guifg=#346078 ctermfg=24
+  hi MoreMsg guifg=#4FD5A9 ctermfg=79
+  hi Question guifg=#4FD5A9 ctermfg=79
+  hi WarningMsg guifg=#D5884F ctermfg=173
+  hi ErrorMsg guifg=#111111 ctermfg=233 guibg=#D54F53 ctermbg=167
+  hi Underlined guifg=#4BBC97 ctermfg=72 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#8FB0B0 ctermfg=109 gui=italic cterm=italic
+  hi Todo guifg=#4FD5A9 ctermfg=79 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#4F9BC3 ctermfg=67
+  hi String guifg=#4FD5A9 ctermfg=79
+  hi Character guifg=#4FD5A9 ctermfg=79
+  hi Number guifg=#4BBC97 ctermfg=72
+  hi Boolean guifg=#4F9BC3 ctermfg=67
+  hi Float guifg=#4BBC97 ctermfg=72
+  hi Identifier guifg=#4FD5A9 ctermfg=79
+  hi Function guifg=#D5884F ctermfg=173
+  hi Statement guifg=#D5884F ctermfg=173
+  hi Conditional guifg=#D5884F ctermfg=173
+  hi Repeat guifg=#D5884F ctermfg=173
+  hi Keyword guifg=#D5884F ctermfg=173
+  hi Operator guifg=#D7E8E8 ctermfg=254
+  hi Exception guifg=#D54F53 ctermfg=167
+  hi PreProc guifg=#D5884F ctermfg=173
+  hi Include guifg=#D5884F ctermfg=173
+  hi Define guifg=#D5884F ctermfg=173
+  hi Macro guifg=#D5884F ctermfg=173
+  hi Type guifg=#4F9BC3 ctermfg=67
+  hi StorageClass guifg=#4F9BC3 ctermfg=67
+  hi Structure guifg=#4F9BC3 ctermfg=67
+  hi Special guifg=#4FD5A9 ctermfg=79
+  hi Delimiter guifg=#8FB0B0 ctermfg=109
+  hi Error guifg=#111111 ctermfg=233 guibg=#D54F53 ctermbg=167
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79
+  hi DiffChange guifg=#111111 ctermfg=233 guibg=#4F9BC3 ctermbg=67
+  hi DiffDelete guifg=#111111 ctermfg=233 guibg=#D54F53 ctermbg=167
+  hi DiffText guifg=#111111 ctermfg=233 guibg=#D5884F ctermbg=173 gui=bold cterm=bold
+  hi SpellBad guifg=#D54F53 ctermfg=167 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#D5884F ctermfg=173 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#4F9BC3 ctermfg=67 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#4BBC97 ctermfg=72 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#D54F53 ctermfg=167
+  hi DiagnosticWarn guifg=#D5884F ctermfg=173
+  hi DiagnosticInfo guifg=#4F9BC3 ctermfg=67
+  hi DiagnosticHint guifg=#4BBC97 ctermfg=72
+  hi ALEErrorSign guifg=#D54F53 ctermfg=167 guibg=#1A2629 ctermbg=235 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#D5884F ctermfg=173 guibg=#1A2629 ctermbg=235 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#2B454F&#x27;
+  let g:terminal_color_1 = &#x27;#BC4B4F&#x27;
+  let g:terminal_color_2 = &#x27;#4BBC97&#x27;
+  let g:terminal_color_3 = &#x27;#BC7B4B&#x27;
+  let g:terminal_color_4 = &#x27;#4B8BAD&#x27;
+  let g:terminal_color_5 = &#x27;#BC5B4B&#x27;
+  let g:terminal_color_6 = &#x27;#678B8B&#x27;
+  let g:terminal_color_7 = &#x27;#AFBCC9&#x27;
+  let g:terminal_color_8 = &#x27;#346078&#x27;
+  let g:terminal_color_9 = &#x27;#D54F53&#x27;
+  let g:terminal_color_10 = &#x27;#4FD5A9&#x27;
+  let g:terminal_color_11 = &#x27;#D5884F&#x27;
+  let g:terminal_color_12 = &#x27;#4F9BC3&#x27;
+  let g:terminal_color_13 = &#x27;#D56A4F&#x27;
+  let g:terminal_color_14 = &#x27;#709B9B&#x27;
+  let g:terminal_color_15 = &#x27;#FFFFFF&#x27;
+endif
+
+&quot; ex:ft=vim:
+</pre></div><div class="tab-pane" data-pane="dark-9">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-dark-9">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-dark-9">&quot; Generated by chauvet-tk export desktop (bl-boron / dark)
+&quot; Theme: BunsenLabs Boron v1.0.0
+
+set background=dark
+
+if &amp;background ==# &#x27;light&#x27;
+  let s:N1 = [ &#x27;#FFFFFF&#x27;, &#x27;#278064&#x27;, 231, 29 ]
+  let s:N2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:N3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:I1 = [ &#x27;#FFFFFF&#x27;, &#x27;#346078&#x27;, 231, 24 ]
+  let s:I2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:I3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:V1 = [ &#x27;#FFFFFF&#x27;, &#x27;#9E6233&#x27;, 231, 130 ]
+  let s:V2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:V3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:R1 = [ &#x27;#FFFFFF&#x27;, &#x27;#BC4B4F&#x27;, 231, 131 ]
+  let s:R2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:R3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:IA = [ &#x27;#4F6F73&#x27;, &#x27;#EBF4F4&#x27;, 242, 255 ]
+  let s:WA = [ &#x27;#FFFFFF&#x27;, &#x27;#9E6233&#x27;, 231, 130 ]
+  let s:ER = [ &#x27;#FFFFFF&#x27;, &#x27;#BC4B4F&#x27;, 231, 131 ]
+  let s:TS = [ &#x27;#FFFFFF&#x27;, &#x27;#278064&#x27;, 231, 29 ]
+else
+  let s:N1 = [ &#x27;#111111&#x27;, &#x27;#4FD5A9&#x27;, 233, 79 ]
+  let s:N2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:N3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:I1 = [ &#x27;#111111&#x27;, &#x27;#4BBC97&#x27;, 233, 72 ]
+  let s:I2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:I3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:V1 = [ &#x27;#111111&#x27;, &#x27;#D5884F&#x27;, 233, 173 ]
+  let s:V2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:V3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:R1 = [ &#x27;#111111&#x27;, &#x27;#D54F53&#x27;, 233, 167 ]
+  let s:R2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:R3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:IA = [ &#x27;#8FB0B0&#x27;, &#x27;#1A2629&#x27;, 109, 235 ]
+  let s:WA = [ &#x27;#111111&#x27;, &#x27;#D5884F&#x27;, 233, 173 ]
+  let s:ER = [ &#x27;#111111&#x27;, &#x27;#D54F53&#x27;, 233, 167 ]
+  let s:TS = [ &#x27;#111111&#x27;, &#x27;#4FD5A9&#x27;, 233, 79 ]
+endif
+
+let g:airline#themes#bl_boron#palette = {}
+let g:airline#themes#bl_boron#palette.normal = airline#themes#generate_color_map(s:N1, s:N2, s:N3)
+let g:airline#themes#bl_boron#palette.insert = airline#themes#generate_color_map(s:I1, s:I2, s:I3)
+let g:airline#themes#bl_boron#palette.insert_replace = {
+      \ &#x27;airline_a&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ &#x27;airline_z&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#bl_boron#palette.visual = airline#themes#generate_color_map(s:V1, s:V2, s:V3)
+let g:airline#themes#bl_boron#palette.replace = airline#themes#generate_color_map(s:R1, s:R2, s:R3)
+let g:airline#themes#bl_boron#palette.inactive = airline#themes#generate_color_map(s:IA, s:IA, s:IA)
+let g:airline#themes#bl_boron#palette.accents = {
+      \ &#x27;red&#x27;: [ s:ER[1], &#x27;&#x27;, s:ER[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#bl_boron#palette.tabline = {
+      \ &#x27;airline_tab&#x27;:     s:N2,
+      \ &#x27;airline_tabsel&#x27;:  s:TS,
+      \ &#x27;airline_tabtype&#x27;: s:V1,
+      \ &#x27;airline_tabfill&#x27;: s:IA,
+      \ &#x27;airline_tabmod&#x27;:  s:WA,
+      \ }
+let g:airline#themes#bl_boron#palette.normal.airline_warning = s:WA
+let g:airline#themes#bl_boron#palette.normal.airline_error = s:ER
+
+&quot; ex:ft=vim:
+</pre></div></div></div><div class="pol-light">  <div class="strip-label">Generated desktop configs (light)</div>  <div data-tab-group>  <div class="tabs"><button class="ctrl mini active" type="button" data-tab="light-0">Xresources.theme</button><button class="ctrl mini" type="button" data-tab="light-1">i3-colors.conf</button><button class="ctrl mini" type="button" data-tab="light-2">dmenu.sh</button><button class="ctrl mini" type="button" data-tab="light-3">tmux-colors.conf</button><button class="ctrl mini" type="button" data-tab="light-4">pywal.json</button><button class="ctrl mini" type="button" data-tab="light-5">conky-colors.lua</button><button class="ctrl mini" type="button" data-tab="light-6">colors.sh</button><button class="ctrl mini" type="button" data-tab="light-7">rofi-colors.rasi</button><button class="ctrl mini" type="button" data-tab="light-8">vim-colors.vim</button><button class="ctrl mini" type="button" data-tab="light-9">vim-airline.vim</button></div>  <div class="tab-pane active" data-pane="light-0">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-0">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-0">! Generated by chauvet-tk export desktop (bl-boron / light)
+! Theme: BunsenLabs Boron v1.0.0
+
+#define Color0  #E4EFEF
+#define Color1  #BC4B4F
+#define Color2  #2C8A6B
+#define Color3  #9E6233
+#define Color4  #346078
+#define Color5  #9A5230
+#define Color6  #278064
+#define Color7  #2B454F
+#define Color8  #94B4B6
+#define Color9  #A13239
+#define Color10 #017254
+#define Color11 #854B1A
+#define Color12 #1D4A61
+#define Color13 #813B18
+#define Color14 #00684E
+#define Color15 #1E2B2E
+#define ColorBg #F6FAFA
+#define ColorFg #2B454F
+#define backgroundColor #F6FAFA
+#define foregroundColor #2B454F
+#define cursorColor #278064
+
+*.foreground: ColorFg
+*.background: ColorBg
+*.cursorColor: cursorColor
+XTerm*Foreground: ColorFg
+XTerm*Background: ColorBg
+*.color0: Color0
+*.color1: Color1
+*.color2: Color2
+*.color3: Color3
+*.color4: Color4
+*.color5: Color5
+*.color6: Color6
+*.color7: Color7
+*.color8: Color8
+*.color9: Color9
+*.color10: Color10
+*.color11: Color11
+*.color12: Color12
+*.color13: Color13
+*.color14: Color14
+*.color15: Color15
+
+! i3wm resources (consumed by set_from_resource in i3 config)
+i3wm.background: #E4EFEF
+i3wm.foreground: #1E2B2E
+i3wm.bar-background: #E4EFEF
+i3wm.bar-separator: #94B4B6
+i3wm.bar.background: #E4EFEF
+i3wm.bar.statusline: #2B454F
+i3wm.bar.separator: #94B4B6
+i3wm.bar.focus.bd: #278064
+i3wm.bar.focus.bg: #278064
+i3wm.bar.focus.fg: #FFFFFF
+i3wm.bar.active.bd: #94B4B6
+i3wm.bar.active.bg: #D7E8E8
+i3wm.bar.active.fg: #1E2B2E
+i3wm.bar.inactive.bd: #E4EFEF
+i3wm.bar.inactive.bg: #E4EFEF
+i3wm.bar.inactive.fg: #4F6F73
+i3wm.bar.urgent.bd: #BC4B4F
+i3wm.bar.urgent.bg: #BC4B4F
+i3wm.bar.urgent.fg: #FFFFFF
+i3wm.color00: #278064
+i3wm.color01: #D7E8E8
+i3wm.color02: #346078
+i3wm.color03: #EBF4F4
+i3wm.color04: #BFD4D4
+i3wm.color05: #94B4B6
+i3wm.color06: #E4EFEF
+i3wm.color07: #4F6F73
+i3wm.color08: #D7E8E8
+i3wm.color09: #BC4B4F
+i3wm.color10: #BC4B4F
+i3wm.color11: #EBF4F4
+i3wm.color12: #94B4B6
+i3wm.color13: #BC4B4F
+i3wm.color14: #9E6233
+i3wm.color15: #278064
+i3wm.color16: #9E6233
+i3wm.color17: #9A5230
+i3wm.color18: #F6FAFA
+i3wm.color19: #2C8A6B
+i3wm.color20: #2B454F
+
+! i3-nice-gui
+i3-nice-gui.title.background: #D7E8E8
+i3-nice-gui.title.foreground: #1E2B2E
+i3-nice-gui.title.borderColor: #94B4B6
+
+! xmenu
+xmenu*foreground: #2B454F
+xmenu*background: #F6FAFA
+XMenu.background: #F6FAFA
+XMenu.foreground: #2B454F
+XMenu.activeBackground: #278064
+XMenu.activeForeground: #FFFFFF
+XMenu.separatorColor: #BFD4D4
+XMenu.borderColor: #94B4B6
+
+! xosview (XOsview* matches any -name instance; xosview* overrides app-defaults)
+XOsview*borderwidth: 0
+XOsview*borderColor: #F6FAFA
+XOsview*foreground: #94B4B6
+XOsview*background: #F6FAFA
+XOsview*meterLabelColor: #278064
+XOsview*usedLabelColor: #4F6F73
+XOsview*loadProcColor: #2C8A6B
+XOsview*loadWarnColor: #9E6233
+XOsview*loadCritColor: #BC4B4F
+XOsview*loadIdleColor: #EBF4F4
+XOsview*cpuUserColor: #9E6233
+XOsview*cpuSystemColor: #BC4B4F
+XOsview*cpuWaitColor: #4F6F73
+XOsview*cpuFreeColor: #EBF4F4
+XOsview*memUsedColor: #9E6233
+XOsview*memBufferColor: #4F6F73
+XOsview*memCacheColor: #2B454F
+XOsview*memFreeColor: #2C8A6B
+XOsview*memSlabColor: #346078
+XOsview*swapUsedColor: #278064
+XOsview*swapFreeColor: #EBF4F4
+XOsview*pageInColor: #2C8A6B
+XOsview*pageOutColor: #346078
+XOsview*pageIdleColor: #EBF4F4
+XOsview*netInColor: #9E6233
+XOsview*netOutColor: #346078
+XOsview*netBackground: #EBF4F4
+XOsview*intOnColor: #BC4B4F
+XOsview*intOffColor: #2C8A6B
+XOsview*intBackground: #EBF4F4
+XOsview*irqrateUsedColor: #346078
+XOsview*irqrateIdleColor: #EBF4F4
+XOsview*lmstempActColor: #278064
+XOsview*lmstempHighColor: #BC4B4F
+XOsview*lmstempIdleColor: #EBF4F4
+XOsview*acpitempActColor: #278064
+XOsview*acpitempHighColor: #BC4B4F
+XOsview*acpitempIdleColor: #EBF4F4
+XOsview*coretempActColor: #278064
+XOsview*coretempHighColor: #BC4B4F
+XOsview*coretempIdleColor: #EBF4F4
+XOsview*PoorQualityColor: #BC4B4F
+XOsview*FairQualityColor: #9E6233
+XOsview*GoodQualityColor: #2C8A6B
+XOsview*wirelessUsedColor: #346078
+XOsview*diskInColor: #9E6233
+XOsview*diskOutColor: #2C8A6B
+XOsview*diskIdleColor: #EBF4F4
+XOsview*diskWriteColor: #BC4B4F
+XOsview*diskReadColor: #346078
+xosview*borderwidth: 0
+xosview*borderColor: #F6FAFA
+xosview*foreground: #94B4B6
+xosview*background: #F6FAFA
+xosview*meterLabelColor: #278064
+xosview*usedLabelColor: #4F6F73
+xosview*loadProcColor: #2C8A6B
+xosview*loadWarnColor: #9E6233
+xosview*loadCritColor: #BC4B4F
+xosview*loadIdleColor: #EBF4F4
+xosview*cpuUserColor: #9E6233
+xosview*cpuSystemColor: #BC4B4F
+xosview*cpuWaitColor: #4F6F73
+xosview*cpuFreeColor: #EBF4F4
+xosview*memUsedColor: #9E6233
+xosview*memBufferColor: #4F6F73
+xosview*memCacheColor: #2B454F
+xosview*memFreeColor: #2C8A6B
+xosview*memSlabColor: #346078
+xosview*swapUsedColor: #278064
+xosview*swapFreeColor: #EBF4F4
+xosview*pageInColor: #2C8A6B
+xosview*pageOutColor: #346078
+xosview*pageIdleColor: #EBF4F4
+xosview*netInColor: #9E6233
+xosview*netOutColor: #346078
+xosview*netBackground: #EBF4F4
+xosview*intOnColor: #BC4B4F
+xosview*intOffColor: #2C8A6B
+xosview*intBackground: #EBF4F4
+xosview*irqrateUsedColor: #346078
+xosview*irqrateIdleColor: #EBF4F4
+xosview*lmstempActColor: #278064
+xosview*lmstempHighColor: #BC4B4F
+xosview*lmstempIdleColor: #EBF4F4
+xosview*acpitempActColor: #278064
+xosview*acpitempHighColor: #BC4B4F
+xosview*acpitempIdleColor: #EBF4F4
+xosview*coretempActColor: #278064
+xosview*coretempHighColor: #BC4B4F
+xosview*coretempIdleColor: #EBF4F4
+xosview*PoorQualityColor: #BC4B4F
+xosview*FairQualityColor: #9E6233
+xosview*GoodQualityColor: #2C8A6B
+xosview*wirelessUsedColor: #346078
+xosview*diskInColor: #9E6233
+xosview*diskOutColor: #2C8A6B
+xosview*diskIdleColor: #EBF4F4
+xosview*diskWriteColor: #BC4B4F
+xosview*diskReadColor: #346078
+
+! dmenu (for xresources-patched dmenu; stock dmenu uses dmenu.sh)
+dmenu.background: #F6FAFA
+dmenu.foreground: #2B454F
+dmenu.selbackground: #278064
+dmenu.selforeground: #FFFFFF
+
+! xclock (XClock* matches any -name instance; xclock* overrides app-defaults)
+XClock*foreground: #346078
+XClock*background: #F6FAFA
+XClock*hands: #346078
+XClock*highlight: #BC4B4F
+XClock*hourColor: #278064
+XClock*minuteColor: #278064
+XClock*secondColor: #9E6233
+XClock*minorColor: #F6FAFA
+XClock*majorColor: #2B454F
+xclock*foreground: #346078
+xclock*background: #F6FAFA
+xclock*hands: #346078
+xclock*highlight: #BC4B4F
+xclock*hourColor: #278064
+xclock*minuteColor: #278064
+xclock*secondColor: #9E6233
+xclock*minorColor: #F6FAFA
+xclock*majorColor: #2B454F
+
+! oclock
+oclock*background: #F6FAFA
+oclock*BorderColor: #BFD4D4
+oclock*hour: #9E6233
+oclock*minute: #278064
+oclock*jewel: #346078
+
+! xload
+xload*hl: #4F6F73
+xload*text: #4F6F73
+xload*foreground: #346078
+xload*background: #F6FAFA
+xload/long*hl: #346078
+xload/long*foreground: #278064
+xload/long*background: #E4EFEF
+xload/fast*hl: #9E6233
+xload/fast*foreground: #278064
+xload/fast*background: #E4EFEF
+
+! xlogo
+XLogo*foreground: #278064
+XLogo*background: #F6FAFA
+
+! oneko
+oneko*foreground: #278064
+oneko*background: #E4EFEF
+
+! ex:ft=xdefaults:
+</pre></div><div class="tab-pane" data-pane="light-1">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-1">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-1"># Generated by chauvet-tk export desktop (bl-boron / light)
+# Theme: BunsenLabs Boron v1.0.0
+
+# Flat semantic variables (literal hex only; i3 set is non-recursive)
+set $theme_bg_alt #EBF4F4
+set $theme_bg #E4EFEF
+set $theme_paper #F6FAFA
+set $theme_panel #D7E8E8
+set $theme_border_strong #94B4B6
+set $theme_border #BFD4D4
+set $theme_fg_strong #1E2B2E
+set $theme_fg_muted #4F6F73
+set $theme_fg #2B454F
+set $theme_accent #278064
+set $theme_link #346078
+set $theme_ok #2C8A6B
+set $theme_warn #9E6233
+set $theme_err #BC4B4F
+set $theme_info #346078
+
+# Legacy &amp; bar variables (literal hex only)
+set $i3wm_bground #E4EFEF
+set $i3wm_fground #2B454F
+set $i3wm_bar_bground #E4EFEF
+set $i3wm_bar_separator #94B4B6
+set $i3wm_titlebar_bground #E4EFEF
+set $i3wm_bar_focus_bd #278064
+set $i3wm_bar_focus_bg #278064
+set $i3wm_bar_focus_fg #FFFFFF
+set $i3wm_bar_active_bd #94B4B6
+set $i3wm_bar_active_bg #D7E8E8
+set $i3wm_bar_active_fg #1E2B2E
+set $i3wm_bar_inactive_bd #E4EFEF
+set $i3wm_bar_inactive_bg #E4EFEF
+set $i3wm_bar_inactive_fg #4F6F73
+set $i3wm_bar_urgent_bd #BC4B4F
+set $i3wm_bar_urgent_bg #BC4B4F
+set $i3wm_bar_urgent_fg #FFFFFF
+
+# class                  border       background   text         indicator    child_border
+client.focused           #278064      #278064      #FFFFFF      #346078      #278064
+client.focused_inactive  #94B4B6      #D7E8E8      #2B454F      #346078      #94B4B6
+client.unfocused         #BFD4D4      #EBF4F4      #4F6F73      #BFD4D4      #BFD4D4
+client.urgent            #BC4B4F      #BC4B4F      #FFFFFF      #9E6233      #BC4B4F
+client.placeholder       #E4EFEF      #F6FAFA      #4F6F73      #E4EFEF      #F6FAFA
+client.background        #F6FAFA
+
+# ex:ft=i3config:
+</pre></div><div class="tab-pane" data-pane="light-2">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-2">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-2"># Generated by chauvet-tk export desktop (bl-boron / light)
+CHAUVET_THEME=&#x27;bl-boron&#x27;
+CHAUVET_POLARITY=&#x27;light&#x27;
+DMENU_NB=&#x27;#F6FAFA&#x27;
+DMENU_NF=&#x27;#2B454F&#x27;
+DMENU_SB=&#x27;#278064&#x27;
+DMENU_SF=&#x27;#FFFFFF&#x27;
+DMENU_COLOR_ARGS=&#x27;-nb #F6FAFA -nf #2B454F -sb #278064 -sf #FFFFFF&#x27;
+</pre></div><div class="tab-pane" data-pane="light-3">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-3">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-3"># Generated by chauvet-tk export desktop (bl-boron / light)
+# Theme: BunsenLabs Boron v1.0.0
+
+# Semantic theme options (for custom statuslines / Powerline scripts)
+set -g @chauvet_bg &quot;#E4EFEF&quot;
+set -g @chauvet_bg_alt &quot;#EBF4F4&quot;
+set -g @chauvet_paper &quot;#F6FAFA&quot;
+set -g @chauvet_panel &quot;#D7E8E8&quot;
+set -g @chauvet_border &quot;#BFD4D4&quot;
+set -g @chauvet_border_strong &quot;#94B4B6&quot;
+set -g @chauvet_fg &quot;#2B454F&quot;
+set -g @chauvet_fg_strong &quot;#1E2B2E&quot;
+set -g @chauvet_fg_muted &quot;#4F6F73&quot;
+set -g @chauvet_accent &quot;#278064&quot;
+set -g @chauvet_link &quot;#346078&quot;
+set -g @chauvet_link_visited &quot;#9A5230&quot;
+set -g @chauvet_ok &quot;#2C8A6B&quot;
+set -g @chauvet_warn &quot;#9E6233&quot;
+set -g @chauvet_err &quot;#BC4B4F&quot;
+set -g @chauvet_info &quot;#346078&quot;
+set -g @chauvet_on_accent &quot;#FFFFFF&quot;
+set -g @chauvet_on_warn &quot;#FFFFFF&quot;
+set -g @chauvet_on_err &quot;#FFFFFF&quot;
+
+# Compatibility options (consumed by chauvet-tmux / legacy status scripts)
+set -g @c_bg &quot;bg=#E4EFEF&quot;
+set -g @c_dark &quot;fg=#94B4B6&quot;
+set -g @c_normal &quot;fg=#4F6F73&quot;
+set -g @c_light &quot;fg=#2B454F&quot;
+set -g @c_ok &quot;fg=#2C8A6B&quot;
+set -g @c_fail &quot;fg=#9E6233&quot;
+set -g @c_error &quot;fg=#BC4B4F&quot;
+set -g @c_abnormal &quot;fg=#9A5230&quot;
+set -g @c_degraded &quot;fg=#278064&quot;
+set -g @c_critical &quot;fg=#BC4B4F&quot;
+
+# Core tmux UI styles
+set -g status-style &quot;bg=#E4EFEF,fg=#2B454F&quot;
+set -g message-style &quot;bg=#D7E8E8,fg=#1E2B2E&quot;
+set -g message-command-style &quot;bg=#EBF4F4,fg=#278064&quot;
+set -g mode-style &quot;bg=#9E6233,fg=#FFFFFF&quot;
+set -g display-panes-active-colour &quot;#9E6233&quot;
+set -g display-panes-colour &quot;#2C8A6B&quot;
+set -g clock-mode-colour &quot;#278064&quot;
+set -g pane-border-style &quot;fg=#BFD4D4&quot;
+set -g pane-active-border-style &quot;fg=#278064&quot;
+setw -g window-status-style &quot;bg=#E4EFEF,fg=#4F6F73&quot;
+setw -g window-status-current-style &quot;bg=#278064,fg=#FFFFFF,bold&quot;
+setw -g window-status-activity-style &quot;bg=#EBF4F4,fg=#9E6233&quot;
+setw -g window-status-bell-style &quot;bg=#BC4B4F,fg=#FFFFFF,bold&quot;
+
+# ex:ft=tmux:
+</pre></div><div class="tab-pane" data-pane="light-4">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-4">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-4">{
+  &quot;special&quot;: {
+    &quot;background&quot;: &quot;#F6FAFA&quot;,
+    &quot;foreground&quot;: &quot;#2B454F&quot;,
+    &quot;cursor&quot;: &quot;#278064&quot;
+  },
+  &quot;colors&quot;: {
+    &quot;color0&quot;: &quot;#E4EFEF&quot;,
+    &quot;color1&quot;: &quot;#BC4B4F&quot;,
+    &quot;color2&quot;: &quot;#2C8A6B&quot;,
+    &quot;color3&quot;: &quot;#9E6233&quot;,
+    &quot;color4&quot;: &quot;#346078&quot;,
+    &quot;color5&quot;: &quot;#9A5230&quot;,
+    &quot;color6&quot;: &quot;#278064&quot;,
+    &quot;color7&quot;: &quot;#2B454F&quot;,
+    &quot;color8&quot;: &quot;#94B4B6&quot;,
+    &quot;color9&quot;: &quot;#A13239&quot;,
+    &quot;color10&quot;: &quot;#017254&quot;,
+    &quot;color11&quot;: &quot;#854B1A&quot;,
+    &quot;color12&quot;: &quot;#1D4A61&quot;,
+    &quot;color13&quot;: &quot;#813B18&quot;,
+    &quot;color14&quot;: &quot;#00684E&quot;,
+    &quot;color15&quot;: &quot;#1E2B2E&quot;
+  }
+}
+</pre></div><div class="tab-pane" data-pane="light-5">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-5">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-5">-- Generated by chauvet-tk export desktop (bl-boron / light)
+-- Theme: BunsenLabs Boron v1.0.0
+return {
+  id = &quot;bl-boron&quot;,
+  name = &quot;BunsenLabs Boron&quot;,
+  polarity = &quot;light&quot;,
+
+  -- Semantic tokens (6-digit hex without &#x27;#&#x27;)
+  bg = &quot;E4EFEF&quot;,
+  bg_alt = &quot;EBF4F4&quot;,
+  paper = &quot;F6FAFA&quot;,
+  panel = &quot;D7E8E8&quot;,
+  border = &quot;BFD4D4&quot;,
+  border_strong = &quot;94B4B6&quot;,
+  fg = &quot;2B454F&quot;,
+  fg_strong = &quot;1E2B2E&quot;,
+  fg_muted = &quot;4F6F73&quot;,
+  accent = &quot;278064&quot;,
+  link = &quot;346078&quot;,
+  link_visited = &quot;9A5230&quot;,
+  ok = &quot;2C8A6B&quot;,
+  warn = &quot;9E6233&quot;,
+  err = &quot;BC4B4F&quot;,
+  info = &quot;346078&quot;,
+
+  -- Direct Conky config slots
+  default_color = &quot;2B454F&quot;,
+  own_window_colour = &quot;F6FAFA&quot;,
+  default_shade_color = &quot;E4EFEF&quot;,
+  default_outline_color = &quot;E4EFEF&quot;,
+  color0 = &quot;1E2B2E&quot;,
+  color1 = &quot;4F6F73&quot;,
+  color2 = &quot;9A5230&quot;,
+  color3 = &quot;2C8A6B&quot;,
+  color4 = &quot;BC4B4F&quot;,
+  color5 = &quot;9E6233&quot;,
+  color6 = &quot;278064&quot;,
+  color7 = &quot;346078&quot;,
+  color8 = &quot;346078&quot;,
+  color9 = &quot;94B4B6&quot;,
+}
+</pre></div><div class="tab-pane" data-pane="light-6">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-6">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-6"># Generated by chauvet-tk export desktop (bl-boron / light)
+# Theme: BunsenLabs Boron v1.0.0
+CHAUVET_THEME=&#x27;bl-boron&#x27;
+CHAUVET_POLARITY=&#x27;light&#x27;
+CHAUVET_BG=&#x27;#E4EFEF&#x27;
+CHAUVET_BG_ALT=&#x27;#EBF4F4&#x27;
+CHAUVET_PAPER=&#x27;#F6FAFA&#x27;
+CHAUVET_PANEL=&#x27;#D7E8E8&#x27;
+CHAUVET_BORDER=&#x27;#BFD4D4&#x27;
+CHAUVET_BORDER_STRONG=&#x27;#94B4B6&#x27;
+CHAUVET_FG=&#x27;#2B454F&#x27;
+CHAUVET_FG_STRONG=&#x27;#1E2B2E&#x27;
+CHAUVET_FG_MUTED=&#x27;#4F6F73&#x27;
+CHAUVET_ACCENT=&#x27;#278064&#x27;
+CHAUVET_LINK=&#x27;#346078&#x27;
+CHAUVET_LINK_VISITED=&#x27;#9A5230&#x27;
+CHAUVET_OK=&#x27;#2C8A6B&#x27;
+CHAUVET_WARN=&#x27;#9E6233&#x27;
+CHAUVET_ERR=&#x27;#BC4B4F&#x27;
+CHAUVET_INFO=&#x27;#346078&#x27;
+CHAUVET_ON_ACCENT=&#x27;#FFFFFF&#x27;
+CHAUVET_ON_ERR=&#x27;#FFFFFF&#x27;
+</pre></div><div class="tab-pane" data-pane="light-7">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-7">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-7">/* Generated by chauvet-tk export desktop (bl-boron / light) */
+/* Theme: BunsenLabs Boron v1.0.0 */
+* {
+    c-bg:            #E4EFEF;
+    c-bg-alt:        #EBF4F4;
+    c-paper:         #F6FAFA;
+    c-panel:         #D7E8E8;
+    c-border:        #BFD4D4;
+    c-border-strong: #94B4B6;
+    c-fg:            #2B454F;
+    c-fg-strong:     #1E2B2E;
+    c-fg-muted:      #4F6F73;
+    c-accent:        #278064;
+    c-on-accent:     #FFFFFF;
+    c-link:          #346078;
+    c-link-visited:  #9A5230;
+    c-ok:            #2C8A6B;
+    c-warn:          #9E6233;
+    c-err:           #BC4B4F;
+    c-on-err:        #FFFFFF;
+    c-info:          #346078;
+}
+</pre></div><div class="tab-pane" data-pane="light-8">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-8">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-8">&quot; Generated by chauvet-tk export desktop (bl-boron / light)
+&quot; Theme: BunsenLabs Boron v1.0.0
+
+hi clear
+if exists(&quot;syntax_on&quot;)
+  syntax reset
+endif
+
+set background=light
+
+let g:colors_name = &quot;bl_boron&quot;
+
+if !exists(&#x27;$VIM_THEME_BG&#x27;) || empty($VIM_THEME_BG)
+  let s:bg_enabled = 1
+else
+  let s:bg_enabled = ($VIM_THEME_BG !=# &#x27;0&#x27;)
+endif
+
+if &amp;background ==# &#x27;light&#x27;
+  if s:bg_enabled
+    hi Normal guifg=#2B454F ctermfg=238 guibg=#F6FAFA ctermbg=231
+    hi LineNr guifg=#94B4B6 ctermfg=109 guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+    hi NonText guifg=#94B4B6 ctermfg=109 guibg=#F6FAFA ctermbg=231
+    hi EndOfBuffer guifg=#BFD4D4 ctermfg=152 guibg=#F6FAFA ctermbg=231
+    hi SignColumn guifg=#4F6F73 ctermfg=242 guibg=#EBF4F4 ctermbg=255
+    hi FoldColumn guifg=#278064 ctermfg=29 guibg=#EBF4F4 ctermbg=255
+  else
+    hi Normal guifg=#2B454F ctermfg=238 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#94B4B6 ctermfg=109 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#94B4B6 ctermfg=109 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#BFD4D4 ctermfg=152 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#4F6F73 ctermfg=242 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#278064 ctermfg=29 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#D7E8E8 ctermbg=254
+  hi CursorLineNr guifg=#9E6233 ctermfg=130 guibg=#EBF4F4 ctermbg=255 gui=bold cterm=bold
+  hi VertSplit guifg=#BFD4D4 ctermfg=152 guibg=#E4EFEF ctermbg=255 gui=NONE cterm=NONE
+  hi StatusLine guifg=#2B454F ctermfg=238 guibg=#D7E8E8 ctermbg=254 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#4F6F73 ctermfg=242 guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi TabLine guifg=#4F6F73 ctermfg=242 guibg=#EBF4F4 ctermbg=255 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#4F6F73 ctermfg=242 guibg=#E4EFEF ctermbg=255 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#FFFFFF ctermfg=231 guibg=#278064 ctermbg=29 gui=bold cterm=bold
+  hi Pmenu guifg=#2B454F ctermfg=238 guibg=#D7E8E8 ctermbg=254
+  hi PmenuSel guifg=#FFFFFF ctermfg=231 guibg=#278064 ctermbg=29 gui=bold cterm=bold
+  hi PmenuSbar guibg=#EBF4F4 ctermbg=255
+  hi PmenuThumb guibg=#94B4B6 ctermbg=109
+  hi Visual guifg=#1E2B2E ctermfg=235 guibg=#D7E8E8 ctermbg=254
+  hi VisualNOS guifg=#1E2B2E ctermfg=235 guibg=#D7E8E8 ctermbg=254
+  hi Search guifg=#FFFFFF ctermfg=231 guibg=#9E6233 ctermbg=130
+  hi IncSearch guifg=#FFFFFF ctermfg=231 guibg=#278064 ctermbg=29 gui=bold cterm=bold
+  hi MatchParen guifg=#FFFFFF ctermfg=231 guibg=#9E6233 ctermbg=130 gui=bold cterm=bold
+  hi Folded guifg=#4F6F73 ctermfg=242 guibg=#D7E8E8 ctermbg=254
+  hi Title guifg=#278064 ctermfg=29 gui=bold cterm=bold
+  hi Directory guifg=#346078 ctermfg=24
+  hi SpecialKey guifg=#94B4B6 ctermfg=109
+  hi MoreMsg guifg=#2C8A6B ctermfg=29
+  hi Question guifg=#2C8A6B ctermfg=29
+  hi WarningMsg guifg=#9E6233 ctermfg=130
+  hi ErrorMsg guifg=#FFFFFF ctermfg=231 guibg=#BC4B4F ctermbg=131
+  hi Underlined guifg=#346078 ctermfg=24 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#4F6F73 ctermfg=242 gui=italic cterm=italic
+  hi Todo guifg=#278064 ctermfg=29 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#346078 ctermfg=24
+  hi String guifg=#2C8A6B ctermfg=29
+  hi Character guifg=#2C8A6B ctermfg=29
+  hi Number guifg=#346078 ctermfg=24
+  hi Boolean guifg=#346078 ctermfg=24
+  hi Float guifg=#346078 ctermfg=24
+  hi Identifier guifg=#278064 ctermfg=29
+  hi Function guifg=#9E6233 ctermfg=130
+  hi Statement guifg=#9A5230 ctermfg=130
+  hi Conditional guifg=#9A5230 ctermfg=130
+  hi Repeat guifg=#9A5230 ctermfg=130
+  hi Keyword guifg=#9A5230 ctermfg=130
+  hi Operator guifg=#2B454F ctermfg=238
+  hi Exception guifg=#BC4B4F ctermfg=131
+  hi PreProc guifg=#9E6233 ctermfg=130
+  hi Include guifg=#9E6233 ctermfg=130
+  hi Define guifg=#9E6233 ctermfg=130
+  hi Macro guifg=#9E6233 ctermfg=130
+  hi Type guifg=#346078 ctermfg=24
+  hi StorageClass guifg=#346078 ctermfg=24
+  hi Structure guifg=#346078 ctermfg=24
+  hi Special guifg=#278064 ctermfg=29
+  hi Delimiter guifg=#4F6F73 ctermfg=242
+  hi Error guifg=#FFFFFF ctermfg=231 guibg=#BC4B4F ctermbg=131
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#111111 ctermfg=233 guibg=#2C8A6B ctermbg=29
+  hi DiffChange guifg=#FFFFFF ctermfg=231 guibg=#346078 ctermbg=24
+  hi DiffDelete guifg=#FFFFFF ctermfg=231 guibg=#BC4B4F ctermbg=131
+  hi DiffText guifg=#FFFFFF ctermfg=231 guibg=#9E6233 ctermbg=130 gui=bold cterm=bold
+  hi SpellBad guifg=#BC4B4F ctermfg=131 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#9E6233 ctermfg=130 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#346078 ctermfg=24 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#346078 ctermfg=24 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#BC4B4F ctermfg=131
+  hi DiagnosticWarn guifg=#9E6233 ctermfg=130
+  hi DiagnosticInfo guifg=#346078 ctermfg=24
+  hi DiagnosticHint guifg=#346078 ctermfg=24
+  hi ALEErrorSign guifg=#BC4B4F ctermfg=131 guibg=#EBF4F4 ctermbg=255 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#9E6233 ctermfg=130 guibg=#EBF4F4 ctermbg=255 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#E4EFEF&#x27;
+  let g:terminal_color_1 = &#x27;#BC4B4F&#x27;
+  let g:terminal_color_2 = &#x27;#2C8A6B&#x27;
+  let g:terminal_color_3 = &#x27;#9E6233&#x27;
+  let g:terminal_color_4 = &#x27;#346078&#x27;
+  let g:terminal_color_5 = &#x27;#9A5230&#x27;
+  let g:terminal_color_6 = &#x27;#278064&#x27;
+  let g:terminal_color_7 = &#x27;#2B454F&#x27;
+  let g:terminal_color_8 = &#x27;#94B4B6&#x27;
+  let g:terminal_color_9 = &#x27;#A13239&#x27;
+  let g:terminal_color_10 = &#x27;#017254&#x27;
+  let g:terminal_color_11 = &#x27;#854B1A&#x27;
+  let g:terminal_color_12 = &#x27;#1D4A61&#x27;
+  let g:terminal_color_13 = &#x27;#813B18&#x27;
+  let g:terminal_color_14 = &#x27;#00684E&#x27;
+  let g:terminal_color_15 = &#x27;#1E2B2E&#x27;
+else
+  if s:bg_enabled
+    hi Normal guifg=#D7E8E8 ctermfg=254 guibg=#1E2B2E ctermbg=235
+    hi LineNr guifg=#346078 ctermfg=24 guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+    hi NonText guifg=#346078 ctermfg=24 guibg=#1E2B2E ctermbg=235
+    hi EndOfBuffer guifg=#314E59 ctermfg=239 guibg=#1E2B2E ctermbg=235
+    hi SignColumn guifg=#8FB0B0 ctermfg=109 guibg=#1A2629 ctermbg=235
+    hi FoldColumn guifg=#4FD5A9 ctermfg=79 guibg=#1A2629 ctermbg=235
+  else
+    hi Normal guifg=#D7E8E8 ctermfg=254 guibg=NONE ctermbg=NONE
+    hi LineNr guifg=#346078 ctermfg=24 guibg=NONE ctermbg=NONE gui=NONE cterm=NONE
+    hi NonText guifg=#346078 ctermfg=24 guibg=NONE ctermbg=NONE
+    hi EndOfBuffer guifg=#314E59 ctermfg=239 guibg=NONE ctermbg=NONE
+    hi SignColumn guifg=#8FB0B0 ctermfg=109 guibg=NONE ctermbg=NONE
+    hi FoldColumn guifg=#4FD5A9 ctermfg=79 guibg=NONE ctermbg=NONE
+  endif
+
+  &quot; Core UI
+  hi CursorLine guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi CursorColumn guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi ColorColumn guibg=#253940 ctermbg=237
+  hi CursorLineNr guifg=#D5884F ctermfg=173 guibg=#1A2629 ctermbg=235 gui=bold cterm=bold
+  hi VertSplit guifg=#314E59 ctermfg=239 guibg=#162022 ctermbg=234 gui=NONE cterm=NONE
+  hi StatusLine guifg=#D7E8E8 ctermfg=254 guibg=#253940 ctermbg=237 gui=NONE cterm=NONE
+  hi StatusLineNC guifg=#8FB0B0 ctermfg=109 guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi TabLine guifg=#8FB0B0 ctermfg=109 guibg=#1A2629 ctermbg=235 gui=NONE cterm=NONE
+  hi TabLineFill guifg=#8FB0B0 ctermfg=109 guibg=#162022 ctermbg=234 gui=NONE cterm=NONE
+  hi TabLineSel guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79 gui=bold cterm=bold
+  hi Pmenu guifg=#D7E8E8 ctermfg=254 guibg=#253940 ctermbg=237
+  hi PmenuSel guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79 gui=bold cterm=bold
+  hi PmenuSbar guibg=#1A2629 ctermbg=235
+  hi PmenuThumb guibg=#346078 ctermbg=24
+  hi Visual guifg=#FFFFFF ctermfg=231 guibg=#253940 ctermbg=237
+  hi VisualNOS guifg=#FFFFFF ctermfg=231 guibg=#253940 ctermbg=237
+  hi Search guifg=#111111 ctermfg=233 guibg=#D5884F ctermbg=173
+  hi IncSearch guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79 gui=bold cterm=bold
+  hi MatchParen guifg=#111111 ctermfg=233 guibg=#D5884F ctermbg=173 gui=bold cterm=bold
+  hi Folded guifg=#8FB0B0 ctermfg=109 guibg=#253940 ctermbg=237
+  hi Title guifg=#4FD5A9 ctermfg=79 gui=bold cterm=bold
+  hi Directory guifg=#4BBC97 ctermfg=72
+  hi SpecialKey guifg=#346078 ctermfg=24
+  hi MoreMsg guifg=#4FD5A9 ctermfg=79
+  hi Question guifg=#4FD5A9 ctermfg=79
+  hi WarningMsg guifg=#D5884F ctermfg=173
+  hi ErrorMsg guifg=#111111 ctermfg=233 guibg=#D54F53 ctermbg=167
+  hi Underlined guifg=#4BBC97 ctermfg=72 gui=underline cterm=underline
+
+  &quot; Syntax
+  hi Comment guifg=#8FB0B0 ctermfg=109 gui=italic cterm=italic
+  hi Todo guifg=#4FD5A9 ctermfg=79 guibg=NONE ctermbg=NONE gui=reverse cterm=reverse
+  hi Constant guifg=#4F9BC3 ctermfg=67
+  hi String guifg=#4FD5A9 ctermfg=79
+  hi Character guifg=#4FD5A9 ctermfg=79
+  hi Number guifg=#4BBC97 ctermfg=72
+  hi Boolean guifg=#4F9BC3 ctermfg=67
+  hi Float guifg=#4BBC97 ctermfg=72
+  hi Identifier guifg=#4FD5A9 ctermfg=79
+  hi Function guifg=#D5884F ctermfg=173
+  hi Statement guifg=#D5884F ctermfg=173
+  hi Conditional guifg=#D5884F ctermfg=173
+  hi Repeat guifg=#D5884F ctermfg=173
+  hi Keyword guifg=#D5884F ctermfg=173
+  hi Operator guifg=#D7E8E8 ctermfg=254
+  hi Exception guifg=#D54F53 ctermfg=167
+  hi PreProc guifg=#D5884F ctermfg=173
+  hi Include guifg=#D5884F ctermfg=173
+  hi Define guifg=#D5884F ctermfg=173
+  hi Macro guifg=#D5884F ctermfg=173
+  hi Type guifg=#4F9BC3 ctermfg=67
+  hi StorageClass guifg=#4F9BC3 ctermfg=67
+  hi Structure guifg=#4F9BC3 ctermfg=67
+  hi Special guifg=#4FD5A9 ctermfg=79
+  hi Delimiter guifg=#8FB0B0 ctermfg=109
+  hi Error guifg=#111111 ctermfg=233 guibg=#D54F53 ctermbg=167
+
+  &quot; Diff, spell, diagnostics &amp; ALE
+  hi DiffAdd guifg=#111111 ctermfg=233 guibg=#4FD5A9 ctermbg=79
+  hi DiffChange guifg=#111111 ctermfg=233 guibg=#4F9BC3 ctermbg=67
+  hi DiffDelete guifg=#111111 ctermfg=233 guibg=#D54F53 ctermbg=167
+  hi DiffText guifg=#111111 ctermfg=233 guibg=#D5884F ctermbg=173 gui=bold cterm=bold
+  hi SpellBad guifg=#D54F53 ctermfg=167 gui=undercurl cterm=undercurl
+  hi SpellCap guifg=#D5884F ctermfg=173 gui=undercurl cterm=undercurl
+  hi SpellRare guifg=#4F9BC3 ctermfg=67 gui=undercurl cterm=undercurl
+  hi SpellLocal guifg=#4BBC97 ctermfg=72 gui=undercurl cterm=undercurl
+  hi DiagnosticError guifg=#D54F53 ctermfg=167
+  hi DiagnosticWarn guifg=#D5884F ctermfg=173
+  hi DiagnosticInfo guifg=#4F9BC3 ctermfg=67
+  hi DiagnosticHint guifg=#4BBC97 ctermfg=72
+  hi ALEErrorSign guifg=#D54F53 ctermfg=167 guibg=#1A2629 ctermbg=235 gui=bold cterm=bold
+  hi ALEWarningSign guifg=#D5884F ctermfg=173 guibg=#1A2629 ctermbg=235 gui=bold cterm=bold
+
+  &quot; Built-in :terminal ANSI palette
+  let g:terminal_color_0 = &#x27;#2B454F&#x27;
+  let g:terminal_color_1 = &#x27;#BC4B4F&#x27;
+  let g:terminal_color_2 = &#x27;#4BBC97&#x27;
+  let g:terminal_color_3 = &#x27;#BC7B4B&#x27;
+  let g:terminal_color_4 = &#x27;#4B8BAD&#x27;
+  let g:terminal_color_5 = &#x27;#BC5B4B&#x27;
+  let g:terminal_color_6 = &#x27;#678B8B&#x27;
+  let g:terminal_color_7 = &#x27;#AFBCC9&#x27;
+  let g:terminal_color_8 = &#x27;#346078&#x27;
+  let g:terminal_color_9 = &#x27;#D54F53&#x27;
+  let g:terminal_color_10 = &#x27;#4FD5A9&#x27;
+  let g:terminal_color_11 = &#x27;#D5884F&#x27;
+  let g:terminal_color_12 = &#x27;#4F9BC3&#x27;
+  let g:terminal_color_13 = &#x27;#D56A4F&#x27;
+  let g:terminal_color_14 = &#x27;#709B9B&#x27;
+  let g:terminal_color_15 = &#x27;#FFFFFF&#x27;
+endif
+
+&quot; ex:ft=vim:
+</pre></div><div class="tab-pane" data-pane="light-9">  <div style="display:flex;justify-content:flex-end;margin-bottom:4px;">    <button class="ctrl mini" type="button" data-copy-target="cfg-bl-boron-light-9">Copy</button>  </div>  <pre class="code" id="cfg-bl-boron-light-9">&quot; Generated by chauvet-tk export desktop (bl-boron / light)
+&quot; Theme: BunsenLabs Boron v1.0.0
+
+set background=light
+
+if &amp;background ==# &#x27;light&#x27;
+  let s:N1 = [ &#x27;#FFFFFF&#x27;, &#x27;#278064&#x27;, 231, 29 ]
+  let s:N2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:N3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:I1 = [ &#x27;#FFFFFF&#x27;, &#x27;#346078&#x27;, 231, 24 ]
+  let s:I2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:I3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:V1 = [ &#x27;#FFFFFF&#x27;, &#x27;#9E6233&#x27;, 231, 130 ]
+  let s:V2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:V3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:R1 = [ &#x27;#FFFFFF&#x27;, &#x27;#BC4B4F&#x27;, 231, 131 ]
+  let s:R2 = [ &#x27;#2B454F&#x27;, &#x27;#D7E8E8&#x27;, 238, 254 ]
+  let s:R3 = [ &#x27;#2B454F&#x27;, &#x27;#E4EFEF&#x27;, 238, 255 ]
+  let s:IA = [ &#x27;#4F6F73&#x27;, &#x27;#EBF4F4&#x27;, 242, 255 ]
+  let s:WA = [ &#x27;#FFFFFF&#x27;, &#x27;#9E6233&#x27;, 231, 130 ]
+  let s:ER = [ &#x27;#FFFFFF&#x27;, &#x27;#BC4B4F&#x27;, 231, 131 ]
+  let s:TS = [ &#x27;#FFFFFF&#x27;, &#x27;#278064&#x27;, 231, 29 ]
+else
+  let s:N1 = [ &#x27;#111111&#x27;, &#x27;#4FD5A9&#x27;, 233, 79 ]
+  let s:N2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:N3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:I1 = [ &#x27;#111111&#x27;, &#x27;#4BBC97&#x27;, 233, 72 ]
+  let s:I2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:I3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:V1 = [ &#x27;#111111&#x27;, &#x27;#D5884F&#x27;, 233, 173 ]
+  let s:V2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:V3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:R1 = [ &#x27;#111111&#x27;, &#x27;#D54F53&#x27;, 233, 167 ]
+  let s:R2 = [ &#x27;#D7E8E8&#x27;, &#x27;#253940&#x27;, 254, 237 ]
+  let s:R3 = [ &#x27;#D7E8E8&#x27;, &#x27;#162022&#x27;, 254, 234 ]
+  let s:IA = [ &#x27;#8FB0B0&#x27;, &#x27;#1A2629&#x27;, 109, 235 ]
+  let s:WA = [ &#x27;#111111&#x27;, &#x27;#D5884F&#x27;, 233, 173 ]
+  let s:ER = [ &#x27;#111111&#x27;, &#x27;#D54F53&#x27;, 233, 167 ]
+  let s:TS = [ &#x27;#111111&#x27;, &#x27;#4FD5A9&#x27;, 233, 79 ]
+endif
+
+let g:airline#themes#bl_boron#palette = {}
+let g:airline#themes#bl_boron#palette.normal = airline#themes#generate_color_map(s:N1, s:N2, s:N3)
+let g:airline#themes#bl_boron#palette.insert = airline#themes#generate_color_map(s:I1, s:I2, s:I3)
+let g:airline#themes#bl_boron#palette.insert_replace = {
+      \ &#x27;airline_a&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ &#x27;airline_z&#x27;: [ s:R1[0], s:I1[1], s:R1[2], s:R1[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#bl_boron#palette.visual = airline#themes#generate_color_map(s:V1, s:V2, s:V3)
+let g:airline#themes#bl_boron#palette.replace = airline#themes#generate_color_map(s:R1, s:R2, s:R3)
+let g:airline#themes#bl_boron#palette.inactive = airline#themes#generate_color_map(s:IA, s:IA, s:IA)
+let g:airline#themes#bl_boron#palette.accents = {
+      \ &#x27;red&#x27;: [ s:ER[1], &#x27;&#x27;, s:ER[3], &#x27;&#x27; ],
+      \ }
+let g:airline#themes#bl_boron#palette.tabline = {
+      \ &#x27;airline_tab&#x27;:     s:N2,
+      \ &#x27;airline_tabsel&#x27;:  s:TS,
+      \ &#x27;airline_tabtype&#x27;: s:V1,
+      \ &#x27;airline_tabfill&#x27;: s:IA,
+      \ &#x27;airline_tabmod&#x27;:  s:WA,
+      \ }
+let g:airline#themes#bl_boron#palette.normal.airline_warning = s:WA
+let g:airline#themes#bl_boron#palette.normal.airline_error = s:ER
+
+&quot; ex:ft=vim:
+</pre></div></div></div></div>
+      </div>
+    </section>
+  </div>
+</main>
+<script>
+(function () {
+  var SPEC_KEYS = ["desktop", "editor", "dashlets", "configs"];
+  var specMode = "multi";
+
+  function setUiScheme(scheme) {
+    var val = scheme === "dark" || scheme === "light" ? scheme : "auto";
+    document.documentElement.setAttribute("data-ui-scheme", val);
+    document.querySelectorAll("[data-set-ui-scheme]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setUiScheme === val ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-ui-scheme", val); } catch (_) {}
+  }
+  function setPol(pol) {
+    document.documentElement.setAttribute("data-polarity", pol);
+    document.querySelectorAll("[data-set-pol]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setPol === pol ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-pol", pol); } catch (_) {}
+  }
+  function setVimBg(val) {
+    document.documentElement.setAttribute("data-vim-bg", val);
+    document.querySelectorAll("[data-set-vim-bg]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setVimBg === val ? "true" : "false");
+    });
+  }
+  function setS1View(val) {
+    var v = val === "both" ? "both" : "active";
+    document.documentElement.setAttribute("data-s1-view", v);
+    document.querySelectorAll("button[data-set-s1-view]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setS1View === v ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-s1-view", v); } catch (_) {}
+  }
+  function getActiveSpecs() {
+    return SPEC_KEYS.filter(function (k) {
+      return document.documentElement.getAttribute("data-spec-" + k) === "1";
+    });
+  }
+  function applySpecs(activeList, mode) {
+    var set = {};
+    activeList.forEach(function (k) {
+      if (SPEC_KEYS.indexOf(k) !== -1) set[k] = true;
+    });
+    var finalList = SPEC_KEYS.filter(function (k) { return set[k]; });
+    if (!finalList.length) finalList = ["desktop"];
+    if (mode === "tabs" && finalList.length > 1) finalList = [finalList[0]];
+    specMode = mode === "tabs" ? "tabs" : "multi";
+    document.documentElement.setAttribute("data-spec-mode", specMode);
+    SPEC_KEYS.forEach(function (k) {
+      var on = finalList.indexOf(k) !== -1;
+      document.documentElement.setAttribute("data-spec-" + k, on ? "1" : "0");
+      document.querySelectorAll('[data-spec-toggle="' + k + '"]').forEach(function (btn) {
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    });
+    document.querySelectorAll("button[data-set-spec-mode]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setSpecMode === specMode ? "true" : "false");
+    });
+    try {
+      localStorage.setItem("chauvet-studio-spec-mode", specMode);
+      localStorage.setItem("chauvet-studio-specs", JSON.stringify(finalList));
+    } catch (_) {}
+  }
+  function activateTab(group, target) {
+    var btns = group.querySelectorAll("[data-tab]");
+    var panes = group.querySelectorAll("[data-pane]");
+    btns.forEach(function (b) { b.classList.toggle("active", b.dataset.tab === target); });
+    panes.forEach(function (p) { p.classList.toggle("active", p.dataset.pane === target); });
+  }
+  function bindHeader() {
+    document.querySelectorAll("[data-set-ui-scheme]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setUiScheme(btn.dataset.setUiScheme); });
+    });
+    document.querySelectorAll("[data-set-pol]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setPol(btn.dataset.setPol); });
+    });
+    document.querySelectorAll("[data-set-vim-bg]").forEach(function (btn) {
+      btn.addEventListener("click", function () { setVimBg(btn.dataset.setVimBg); });
+    });
+  }
+  var mainEl = document.querySelector("main");
+  if (mainEl) {
+    mainEl.addEventListener("click", function (ev) {
+      var s1Btn = ev.target.closest("button[data-set-s1-view]");
+      if (s1Btn) {
+        setS1View(s1Btn.dataset.setS1View);
+        return;
+      }
+      var modeBtn = ev.target.closest("button[data-set-spec-mode]");
+      if (modeBtn) {
+        applySpecs(getActiveSpecs(), modeBtn.dataset.setSpecMode);
+        return;
+      }
+      var allBtn = ev.target.closest("button[data-spec-all]");
+      if (allBtn) {
+        applySpecs(SPEC_KEYS.slice(), "multi");
+        return;
+      }
+      var specBtn = ev.target.closest("button[data-spec-toggle]");
+      if (specBtn) {
+        var key = specBtn.dataset.specToggle;
+        if (specMode === "tabs" || ev.shiftKey) {
+          applySpecs([key], specMode);
+        } else {
+          var cur = getActiveSpecs();
+          var idx = cur.indexOf(key);
+          if (idx === -1) {
+            cur.push(key);
+          } else if (cur.length > 1) {
+            cur.splice(idx, 1);
+          }
+          applySpecs(cur, "multi");
+        }
+        return;
+      }
+      var tabBtn = ev.target.closest("button[data-tab]");
+      if (tabBtn) {
+        var group = tabBtn.closest("[data-tab-group]");
+        if (group) activateTab(group, tabBtn.dataset.tab);
+        return;
+      }
+      var copyBtn = ev.target.closest("button[data-copy-target]");
+      if (copyBtn) {
+        var el = document.getElementById(copyBtn.dataset.copyTarget);
+        if (!el || !navigator.clipboard) return;
+        navigator.clipboard.writeText(el.textContent).then(function () {
+          var old = copyBtn.textContent;
+          copyBtn.textContent = "Copied";
+          setTimeout(function () { copyBtn.textContent = old; }, 1200);
+        });
+      }
+    });
+  }
+  bindHeader();
+  var defPol = document.documentElement.getAttribute("data-default-pol") || "dark";
+  var savedUi = null;
+  var savedPol = null;
+  var savedS1 = null;
+  var savedMode = null;
+  var savedSpecs = null;
+  try {
+    savedUi = localStorage.getItem("chauvet-studio-ui-scheme");
+    savedPol = localStorage.getItem("chauvet-studio-pol");
+    savedS1 = localStorage.getItem("chauvet-studio-s1-view");
+    savedMode = localStorage.getItem("chauvet-studio-spec-mode");
+    var rawSpecs = localStorage.getItem("chauvet-studio-specs");
+    if (rawSpecs) savedSpecs = JSON.parse(rawSpecs);
+  } catch (_) {}
+  setUiScheme(savedUi || "auto");
+  setPol(savedPol === "light" || savedPol === "dark" ? savedPol : defPol);
+  setVimBg("1");
+  setS1View(savedS1 || "active");
+  applySpecs(
+    Array.isArray(savedSpecs) && savedSpecs.length ? savedSpecs : ["desktop", "editor"],
+    savedMode || "multi"
+  );
+  window.__chauvetStudio = {
+    setUiScheme: setUiScheme,
+    setPol: setPol,
+    setVimBg: setVimBg,
+    setS1View: setS1View,
+    applySpecs: applySpecs,
+    activateTab: activateTab
+  };
+})();
+</script>
+</body>
+</html>

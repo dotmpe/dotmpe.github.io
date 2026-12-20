@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en" data-ui-scheme="auto" data-polarity="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>chauvet-studio — Theme Specimen Index</title>
+<style>
+:root {
+  color-scheme: light dark;
+  --ui-bg: Canvas;
+  --ui-fg: CanvasText;
+  --ui-field: Field;
+  --ui-field-fg: FieldText;
+  --ui-btn-bg: ButtonFace;
+  --ui-btn-fg: ButtonText;
+  --ui-muted: GrayText;
+  --ui-link: LinkText;
+  --ui-accent: Highlight;
+  --ui-accent: AccentColor;
+  --ui-accent-fg: HighlightText;
+  --ui-accent-fg: AccentColorText;
+  --ui-panel: Canvas;
+  --ui-panel: color-mix(in srgb, Canvas 95%, CanvasText 5%);
+  --ui-panel-alt: Canvas;
+  --ui-panel-alt: color-mix(in srgb, Canvas 90%, CanvasText 10%);
+  --ui-border: GrayText;
+  --ui-border: color-mix(in srgb, CanvasText 22%, Canvas);
+  --ui-border-strong: GrayText;
+  --ui-border-strong: color-mix(in srgb, CanvasText 38%, Canvas);
+  --ui-select: ButtonFace;
+  --ui-select: color-mix(in srgb, AccentColor 14%, Canvas);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+html[data-ui-scheme="dark"] { color-scheme: dark; }
+html[data-ui-scheme="light"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  line-height: 1.4;
+}
+.is-hidden { display: none; }
+header.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--ui-panel);
+  border-bottom: 1px solid var(--ui-border);
+}
+header.topbar a {
+  color: var(--ui-link);
+  text-decoration: none;
+  font-weight: 600;
+}
+header.topbar h1 {
+  margin: 0;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.meta-sub {
+  color: var(--ui-muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+}
+.controls {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.ctrl-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding-right: 6px;
+  border-right: 1px solid var(--ui-border);
+}
+.ctrl-group:last-child {
+  padding-right: 0;
+  border-right: none;
+}
+.ctrl-label {
+  color: var(--ui-muted);
+  font-size: 0.72rem;
+  font-family: ui-monospace, monospace;
+  margin-right: 2px;
+}
+button.ctrl {
+  padding: 3px 8px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+  font-size: 0.76rem;
+  cursor: pointer;
+}
+button.ctrl:hover:not(:disabled) {
+  background: var(--ui-panel-alt);
+}
+button.ctrl:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+button.ctrl.primary,
+button.ctrl[aria-pressed="true"],
+button.ctrl.active {
+  background: var(--ui-accent);
+  color: var(--ui-accent-fg);
+  border-color: var(--ui-accent);
+  font-weight: 600;
+}
+button.ctrl.mini {
+  padding: 2px 6px;
+  font-size: 0.7rem;
+}
+main {
+  max-width: 1520px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+section.stage {
+  background: var(--ui-panel);
+  border: 1px solid var(--ui-border);
+  border-radius: 6px;
+  padding: 12px 14px;
+  min-width: 0;
+}
+section.stage > h2 {
+  margin: 0 0 8px 0;
+  font-size: 0.94rem;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.workspace-split {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+.workspace-split.is-editable {
+  grid-template-columns: minmax(400px, 530px) minmax(0, 1fr);
+}
+@media (max-width: 980px) {
+  .workspace-split,
+  .workspace-split.is-editable {
+    grid-template-columns: 1fr;
+  }
+}
+.badge {
+  display: inline-block;
+  padding: 0 5px;
+  border-radius: 3px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.69rem;
+  font-weight: 600;
+  border: 1px solid var(--ui-border);
+  color: var(--ui-fg);
+  background: var(--ui-panel);
+  white-space: nowrap;
+}
+.badge.aaa {
+  border: 1.5px solid var(--ui-border-strong);
+  color: var(--ui-fg);
+  background: var(--ui-panel-alt);
+}
+.badge.aa {
+  border: 1px solid var(--ui-border-strong);
+  color: var(--ui-fg);
+  background: var(--ui-panel);
+}
+.badge.aa-large {
+  border: 1px dashed var(--ui-border-strong);
+  color: var(--ui-muted);
+}
+.badge.fail {
+  border: 1px dotted var(--ui-fg);
+  color: var(--ui-muted);
+  font-style: italic;
+}
+.badge.live {
+  border-color: var(--ui-accent);
+  background: var(--ui-select);
+  color: var(--ui-fg);
+}
+.grid-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 12px;
+}
+.theme-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-panel);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease;
+}
+.theme-card:hover { border-color: var(--ui-accent); }
+.theme-card h3 { margin: 0; font-size: 0.98rem; }
+.theme-card p { margin: 0; color: var(--ui-muted); font-size: 0.82rem; }
+.strip {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+  height: 18px;
+  border-radius: 3px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+}
+.swatch-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 10px 0;
+  padding: 6px;
+  border: 1px solid var(--ui-border);
+  border-radius: 4px;
+  background: var(--ui-bg);
+}
+.swatch-strip-cell,
+button.swatch-strip-btn {
+  display: block;
+  flex: 0 0 22px;
+  width: 22px;
+  height: 22px;
+  border-radius: 0;
+  border: 1px solid var(--ui-border);
+  padding: 0;
+}
+button.swatch-strip-btn { cursor: pointer; }
+button.swatch-strip-btn:hover,
+button.swatch-strip-btn.selected-row {
+  outline: 2px solid var(--ui-accent);
+  outline-offset: 0;
+  z-index: 2;
+}
+.ramp-preview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 4px;
+  margin-top: 8px;
+}
+.ramp-cell {
+  border-radius: 3px;
+  border: 1px solid var(--ui-border);
+  padding: 5px 4px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.68rem;
+  text-align: center;
+}
+.strip-label {
+  font-size: 0.72rem;
+  color: var(--ui-muted);
+  margin-bottom: 4px;
+  font-family: ui-monospace, monospace;
+}
+.pol-dark, .pol-light { display: none; }
+html[data-polarity="dark"] .pol-dark { display: block; }
+html[data-polarity="light"] .pol-light { display: block; }
+html[data-s1-view="both"] #stage-1 .pol-dark,
+html[data-s1-view="both"] #stage-1 .pol-light { display: block; }
+.stage1-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.spec-pane {
+  display: none;
+  margin-bottom: 12px;
+}
+.spec-pane:last-child { margin-bottom: 0; }
+html[data-spec-desktop="1"] .spec-pane[data-spec-pane="desktop"],
+html[data-spec-editor="1"] .spec-pane[data-spec-pane="editor"],
+html[data-spec-dashlets="1"] .spec-pane[data-spec-pane="dashlets"],
+html[data-spec-configs="1"] .spec-pane[data-spec-pane="configs"] { display: block; }
+table.data {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.74rem;
+}
+table.data th, table.data td {
+  padding: 3px 6px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+  vertical-align: middle;
+}
+table.data th {
+  color: var(--ui-muted);
+  font-weight: 600;
+  font-family: system-ui, sans-serif;
+  font-size: 0.71rem;
+}
+tr.selected-row {
+  background: var(--ui-select);
+}
+.chip {
+  display: inline-block;
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid var(--ui-border-strong);
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.chip-hex {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+.svg-wrap svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 1px solid var(--ui-border);
+}
+.editor-box {
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--ui-border);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.78rem;
+}
+.vim-body {
+  padding: 10px 12px;
+  white-space: pre;
+  overflow-x: auto;
+  line-height: 1.45;
+  transition: background 0.15s ease;
+}
+html[data-vim-bg="0"] .vim-body {
+  background: transparent !important;
+  background-image: repeating-linear-gradient(
+    45deg,
+    color-mix(in srgb, CanvasText 10%, transparent) 0,
+    color-mix(in srgb, CanvasText 10%, transparent) 8px,
+    color-mix(in srgb, CanvasText 3%, transparent) 8px,
+    color-mix(in srgb, CanvasText 3%, transparent) 16px
+  ) !important;
+}
+.bar-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 3px 10px;
+  font-size: 0.74rem;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bar-chips { display: flex; gap: 0; align-items: stretch; }
+.bar-chip { padding: 2px 7px; font-weight: 700; }
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+pre.code {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-bg);
+  color: var(--ui-fg);
+  font-family: ui-monospace, "SFMono-Regular", monospace;
+  font-size: 0.74rem;
+  overflow-x: auto;
+  max-height: 360px;
+}
+details.wb-collapse {
+  border: 1px solid var(--ui-border);
+  border-radius: 5px;
+  background: var(--ui-bg);
+  padding: 6px 10px;
+  margin-top: 6px;
+}
+details.wb-collapse > summary {
+  cursor: pointer;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ui-fg);
+  user-select: none;
+}
+details.wb-collapse[open] > summary {
+  margin-bottom: 8px;
+}
+.wb-panel {
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-bg);
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 8px;
+}
+.wb-panel h3 {
+  margin: 0 0 8px 0;
+  font-size: 0.86rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.wb-grid {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  align-items: start;
+}
+@media (max-width: 720px) {
+  .wb-grid { grid-template-columns: 1fr; }
+}
+.wb-preview-swatch {
+  width: 100%;
+  height: 70px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  margin-bottom: 5px;
+}
+.wb-row {
+  display: grid;
+  grid-template-columns: 24px 1fr 72px;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 5px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+}
+.wb-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-top: 6px;
+  font-size: 0.75rem;
+}
+.wb-fields label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--ui-muted);
+}
+input.wb-input, select.wb-select {
+  padding: 3px 5px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-field);
+  color: var(--ui-field-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.73rem;
+}
+select.wb-select { max-width: 145px; }
+select.tmap-select { max-width: 105px; font-size: 0.68rem; padding: 2px 3px; }
+.tmap-cell { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
+.tmap-chip { width: 12px; height: 12px; border-radius: 2px; border: 1px solid var(--ui-border-strong); display: inline-block; flex-shrink: 0; }
+.tmap-override { font-weight: 700; text-decoration: underline; }
+input.wb-hex { width: 70px; }
+.wb-status {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 40;
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: 1px solid var(--ui-border-strong);
+  background: var(--ui-panel);
+  color: var(--ui-fg);
+  font-size: 0.78rem;
+  font-family: ui-monospace, monospace;
+  display: none;
+  max-width: 420px;
+}
+.wb-status.show { display: block; }
+.wb-status.ok { border: 1.5px solid var(--ui-border-strong); color: var(--ui-fg); }
+.wb-status.err { border: 1.5px dashed var(--ui-fg); color: var(--ui-fg); }
+.map-cell {
+  display: flex;
+  gap: 3px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.theme-colors-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.tc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 6px;
+  border-radius: 3px;
+  border: 1px solid var(--ui-border);
+  background: var(--ui-btn-bg);
+  color: var(--ui-btn-fg);
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  cursor: pointer;
+}
+.tc-btn:hover, .tc-btn.active { border-color: var(--ui-accent); background: var(--ui-select); }
+.tc-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+  border: 1px solid var(--ui-border-strong);
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>chauvet-studio <span class="meta-sub">Stage 0 / 1 / 2 Specimen Sheets</span> </h1>
+  <div class="controls">
+    <span class="ctrl-group"><span class="ctrl-label">UI</span><button class="ctrl mini" type="button" data-set-ui-scheme="auto">Auto</button><button class="ctrl mini" type="button" data-set-ui-scheme="dark">Dark</button><button class="ctrl mini" type="button" data-set-ui-scheme="light">Light</button></span>
+    <span class="ctrl-group"><span class="ctrl-label">Theme</span><button class="ctrl mini" type="button" data-set-pol="dark">Dark</button><button class="ctrl mini" type="button" data-set-pol="light">Light</button></span>
+  </div>
+</header>
+<main>
+  <div class="grid-cards">
+<a class="theme-card" href="themes/bl-boron.html">  <div>    <h3>BunsenLabs Boron       <span class="meta-sub">v1.0.0 &middot; 20 swatches</span></h3>    <p>BunsenLabs Linux Boron terminal and desktop theme</p>  </div><div class="pol-dark">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">11.52 AAA</span> &middot; fg.strong <span class="badge aaa">14.58 AAA</span></div>  <div class="strip"><span style="background:#162022" title="bg: #162022"></span><span style="background:#1A2629" title="bg.alt: #1A2629"></span><span style="background:#1E2B2E" title="paper: #1E2B2E"></span><span style="background:#253940" title="panel: #253940"></span><span style="background:#314E59" title="border: #314E59"></span><span style="background:#346078" title="border.strong: #346078"></span><span style="background:#D7E8E8" title="fg: #D7E8E8"></span><span style="background:#FFFFFF" title="fg.strong: #FFFFFF"></span><span style="background:#8FB0B0" title="fg.muted: #8FB0B0"></span><span style="background:#4FD5A9" title="accent: #4FD5A9"></span><span style="background:#4BBC97" title="link: #4BBC97"></span><span style="background:#D5884F" title="link.visited: #D5884F"></span><span style="background:#4FD5A9" title="ok: #4FD5A9"></span><span style="background:#D5884F" title="warn: #D5884F"></span><span style="background:#D54F53" title="err: #D54F53"></span><span style="background:#4F9BC3" title="info: #4F9BC3"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#2B454F" title="color0: #2B454F"></span><span style="background:#BC4B4F" title="color1: #BC4B4F"></span><span style="background:#4BBC97" title="color2: #4BBC97"></span><span style="background:#BC7B4B" title="color3: #BC7B4B"></span><span style="background:#4B8BAD" title="color4: #4B8BAD"></span><span style="background:#BC5B4B" title="color5: #BC5B4B"></span><span style="background:#678B8B" title="color6: #678B8B"></span><span style="background:#AFBCC9" title="color7: #AFBCC9"></span><span style="background:#346078" title="color8: #346078"></span><span style="background:#D54F53" title="color9: #D54F53"></span><span style="background:#4FD5A9" title="color10: #4FD5A9"></span><span style="background:#D5884F" title="color11: #D5884F"></span><span style="background:#4F9BC3" title="color12: #4F9BC3"></span><span style="background:#D56A4F" title="color13: #D56A4F"></span><span style="background:#709B9B" title="color14: #709B9B"></span><span style="background:#FFFFFF" title="color15: #FFFFFF"></span></div></div>
+<div class="pol-light">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">9.66 AAA</span> &middot; fg.strong <span class="badge aaa">13.87 AAA</span></div>  <div class="strip"><span style="background:#E4EFEF" title="bg: #E4EFEF"></span><span style="background:#EBF4F4" title="bg.alt: #EBF4F4"></span><span style="background:#F6FAFA" title="paper: #F6FAFA"></span><span style="background:#D7E8E8" title="panel: #D7E8E8"></span><span style="background:#BFD4D4" title="border: #BFD4D4"></span><span style="background:#94B4B6" title="border.strong: #94B4B6"></span><span style="background:#2B454F" title="fg: #2B454F"></span><span style="background:#1E2B2E" title="fg.strong: #1E2B2E"></span><span style="background:#4F6F73" title="fg.muted: #4F6F73"></span><span style="background:#278064" title="accent: #278064"></span><span style="background:#346078" title="link: #346078"></span><span style="background:#9A5230" title="link.visited: #9A5230"></span><span style="background:#2C8A6B" title="ok: #2C8A6B"></span><span style="background:#9E6233" title="warn: #9E6233"></span><span style="background:#BC4B4F" title="err: #BC4B4F"></span><span style="background:#346078" title="info: #346078"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#E4EFEF" title="color0: #E4EFEF"></span><span style="background:#BC4B4F" title="color1: #BC4B4F"></span><span style="background:#2C8A6B" title="color2: #2C8A6B"></span><span style="background:#9E6233" title="color3: #9E6233"></span><span style="background:#346078" title="color4: #346078"></span><span style="background:#9A5230" title="color5: #9A5230"></span><span style="background:#278064" title="color6: #278064"></span><span style="background:#2B454F" title="color7: #2B454F"></span><span style="background:#94B4B6" title="color8: #94B4B6"></span><span style="background:#A13239" title="color9: #A13239"></span><span style="background:#017254" title="color10: #017254"></span><span style="background:#854B1A" title="color11: #854B1A"></span><span style="background:#1D4A61" title="color12: #1D4A61"></span><span style="background:#813B18" title="color13: #813B18"></span><span style="background:#00684E" title="color14: #00684E"></span><span style="background:#1E2B2E" title="color15: #1E2B2E"></span></div></div></a><a class="theme-card" href="themes/chauvet.html">  <div>    <h3>Chauvet       <span class="meta-sub">v1.0.0 &middot; 31 swatches</span></h3>    <p>Signature cave-pigment theme harmonized in OKLCH with WCAG AA+ dark and light semantic poles</p>  </div><div class="pol-dark">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">12.05 AAA</span> &middot; fg.strong <span class="badge aaa">15.16 AAA</span></div>  <div class="strip"><span style="background:#13100C" title="bg: #13100C"></span><span style="background:#1A1612" title="bg.alt: #1A1612"></span><span style="background:#201C16" title="paper: #201C16"></span><span style="background:#2B2620" title="panel: #2B2620"></span><span style="background:#49433B" title="border: #49433B"></span><span style="background:#6F685E" title="border.strong: #6F685E"></span><span style="background:#DFD9CB" title="fg: #DFD9CB"></span><span style="background:#F8F2E1" title="fg.strong: #F8F2E1"></span><span style="background:#A9A297" title="fg.muted: #A9A297"></span><span style="background:#FD9033" title="accent: #FD9033"></span><span style="background:#86B4FA" title="link: #86B4FA"></span><span style="background:#D79039" title="link.visited: #D79039"></span><span style="background:#97BB57" title="ok: #97BB57"></span><span style="background:#F2C44A" title="warn: #F2C44A"></span><span style="background:#E9665B" title="err: #E9665B"></span><span style="background:#949EF4" title="info: #949EF4"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#13100C" title="color0: #13100C"></span><span style="background:#E9665B" title="color1: #E9665B"></span><span style="background:#97BB57" title="color2: #97BB57"></span><span style="background:#F2C44A" title="color3: #F2C44A"></span><span style="background:#949EF4" title="color4: #949EF4"></span><span style="background:#D79039" title="color5: #D79039"></span><span style="background:#FD9033" title="color6: #FD9033"></span><span style="background:#DFD9CB" title="color7: #DFD9CB"></span><span style="background:#6F685E" title="color8: #6F685E"></span><span style="background:#FF8578" title="color9: #FF8578"></span><span style="background:#B0D571" title="color10: #B0D571"></span><span style="background:#FFE19B" title="color11: #FFE19B"></span><span style="background:#B0BAFF" title="color12: #B0BAFF"></span><span style="background:#F2A955" title="color13: #F2A955"></span><span style="background:#FFB784" title="color14: #FFB784"></span><span style="background:#F8F2E1" title="color15: #F8F2E1"></span></div></div>
+<div class="pol-light">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">14.03 AAA</span> &middot; fg.strong <span class="badge aaa">17.84 AAA</span></div>  <div class="strip"><span style="background:#ECE5D5" title="bg: #ECE5D5"></span><span style="background:#F2EDDF" title="bg.alt: #F2EDDF"></span><span style="background:#FBF8ED" title="paper: #FBF8ED"></span><span style="background:#E3DAC9" title="panel: #E3DAC9"></span><span style="background:#CCC2B1" title="border: #CCC2B1"></span><span style="background:#A29785" title="border.strong: #A29785"></span><span style="background:#2D261E" title="fg: #2D261E"></span><span style="background:#13100C" title="fg.strong: #13100C"></span><span style="background:#5F5548" title="fg.muted: #5F5548"></span><span style="background:#A34E00" title="accent: #A34E00"></span><span style="background:#2D5A9C" title="link: #2D5A9C"></span><span style="background:#814800" title="link.visited: #814800"></span><span style="background:#4E6A08" title="ok: #4E6A08"></span><span style="background:#8A5B00" title="warn: #8A5B00"></span><span style="background:#AA2724" title="err: #AA2724"></span><span style="background:#4D51A3" title="info: #4D51A3"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#ECE5D5" title="color0: #ECE5D5"></span><span style="background:#AA2724" title="color1: #AA2724"></span><span style="background:#4E6A08" title="color2: #4E6A08"></span><span style="background:#8A5B00" title="color3: #8A5B00"></span><span style="background:#4D51A3" title="color4: #4D51A3"></span><span style="background:#814800" title="color5: #814800"></span><span style="background:#A34E00" title="color6: #A34E00"></span><span style="background:#2D261E" title="color7: #2D261E"></span><span style="background:#A29785" title="color8: #A29785"></span><span style="background:#8E000B" title="color9: #8E000B"></span><span style="background:#3B5200" title="color10: #3B5200"></span><span style="background:#6D4700" title="color11: #6D4700"></span><span style="background:#393A8A" title="color12: #393A8A"></span><span style="background:#633600" title="color13: #633600"></span><span style="background:#823D00" title="color14: #823D00"></span><span style="background:#13100C" title="color15: #13100C"></span></div></div></a><a class="theme-card" href="themes/nord.html">  <div>    <h3>Nord       <span class="meta-sub">v2.0.0 &middot; 16 swatches</span></h3>    <p>An arctic, north-bluish color theme</p>  </div><div class="pol-dark">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">7.45 AAA</span> &middot; fg.strong <span class="badge aaa">8.73 AAA</span></div>  <div class="strip"><span style="background:#2E3440" title="bg: #2E3440"></span><span style="background:#323846" title="bg.alt: #323846"></span><span style="background:#3B4252" title="paper: #3B4252"></span><span style="background:#434C5E" title="panel: #434C5E"></span><span style="background:#4C566A" title="border: #4C566A"></span><span style="background:#5C677D" title="border.strong: #5C677D"></span><span style="background:#D8DEE9" title="fg: #D8DEE9"></span><span style="background:#ECEFF4" title="fg.strong: #ECEFF4"></span><span style="background:#A6B3C8" title="fg.muted: #A6B3C8"></span><span style="background:#88C0D0" title="accent: #88C0D0"></span><span style="background:#88C0D0" title="link: #88C0D0"></span><span style="background:#B48EAD" title="link.visited: #B48EAD"></span><span style="background:#A3BE8C" title="ok: #A3BE8C"></span><span style="background:#EBCB8B" title="warn: #EBCB8B"></span><span style="background:#BF616A" title="err: #BF616A"></span><span style="background:#81A1C1" title="info: #81A1C1"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#2E3440" title="color0: #2E3440"></span><span style="background:#BF616A" title="color1: #BF616A"></span><span style="background:#A3BE8C" title="color2: #A3BE8C"></span><span style="background:#EBCB8B" title="color3: #EBCB8B"></span><span style="background:#81A1C1" title="color4: #81A1C1"></span><span style="background:#B48EAD" title="color5: #B48EAD"></span><span style="background:#88C0D0" title="color6: #88C0D0"></span><span style="background:#D8DEE9" title="color7: #D8DEE9"></span><span style="background:#5C677D" title="color8: #5C677D"></span><span style="background:#DA7981" title="color9: #DA7981"></span><span style="background:#BCD8A5" title="color10: #BCD8A5"></span><span style="background:#FFE7B6" title="color11: #FFE7B6"></span><span style="background:#99BADB" title="color12: #99BADB"></span><span style="background:#CEA7C6" title="color13: #CEA7C6"></span><span style="background:#A1DAEA" title="color14: #A1DAEA"></span><span style="background:#ECEFF4" title="color15: #ECEFF4"></span></div></div>
+<div class="pol-light">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">7.13 AAA</span> &middot; fg.strong <span class="badge aaa">12.06 AAA</span></div>  <div class="strip"><span style="background:#ECEFF4" title="bg: #ECEFF4"></span><span style="background:#F1F4F8" title="bg.alt: #F1F4F8"></span><span style="background:#FAFBFD" title="paper: #FAFBFD"></span><span style="background:#E5E9F0" title="panel: #E5E9F0"></span><span style="background:#D8DEE9" title="border: #D8DEE9"></span><span style="background:#C2CBD9" title="border.strong: #C2CBD9"></span><span style="background:#4C566A" title="fg: #4C566A"></span><span style="background:#2E3440" title="fg.strong: #2E3440"></span><span style="background:#5E687B" title="fg.muted: #5E687B"></span><span style="background:#5E81AC" title="accent: #5E81AC"></span><span style="background:#4A6E98" title="link: #4A6E98"></span><span style="background:#7E5B78" title="link.visited: #7E5B78"></span><span style="background:#5B7A47" title="ok: #5B7A47"></span><span style="background:#8F6A24" title="warn: #8F6A24"></span><span style="background:#B04E58" title="err: #B04E58"></span><span style="background:#4A6E98" title="info: #4A6E98"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#ECEFF4" title="color0: #ECEFF4"></span><span style="background:#B04E58" title="color1: #B04E58"></span><span style="background:#5B7A47" title="color2: #5B7A47"></span><span style="background:#8F6A24" title="color3: #8F6A24"></span><span style="background:#4A6E98" title="color4: #4A6E98"></span><span style="background:#7E5B78" title="color5: #7E5B78"></span><span style="background:#5E81AC" title="color6: #5E81AC"></span><span style="background:#4C566A" title="color7: #4C566A"></span><span style="background:#C2CBD9" title="color8: #C2CBD9"></span><span style="background:#953642" title="color9: #953642"></span><span style="background:#456331" title="color10: #456331"></span><span style="background:#775300" title="color11: #775300"></span><span style="background:#34577F" title="color12: #34577F"></span><span style="background:#664561" title="color13: #664561"></span><span style="background:#476993" title="color14: #476993"></span><span style="background:#2E3440" title="color15: #2E3440"></span></div></div></a><a class="theme-card" href="themes/plan9.html">  <div>    <h3>Plan 9       <span class="meta-sub">v1.0.0 &middot; 17 swatches</span></h3>    <p>Plan 9 rio/acme UI theme (light native + dark counterpart)</p>  </div><div class="pol-dark">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">10.93 AAA</span> &middot; fg.strong <span class="badge aaa">13.06 AAA</span></div>  <div class="strip"><span style="background:#1C2424" title="bg: #1C2424"></span><span style="background:#222C2C" title="bg.alt: #222C2C"></span><span style="background:#273333" title="paper: #273333"></span><span style="background:#1F2A2A" title="panel: #1F2A2A"></span><span style="background:#3E5454" title="border: #3E5454"></span><span style="background:#51A2A2" title="border.strong: #51A2A2"></span><span style="background:#E6ECEC" title="fg: #E6ECEC"></span><span style="background:#FFFFFF" title="fg.strong: #FFFFFF"></span><span style="background:#9EB3B3" title="fg.muted: #9EB3B3"></span><span style="background:#9EEFEF" title="accent: #9EEFEF"></span><span style="background:#66CCFF" title="link: #66CCFF"></span><span style="background:#B0B0EE" title="link.visited: #B0B0EE"></span><span style="background:#AAFFAA" title="ok: #AAFFAA"></span><span style="background:#EFEF9E" title="warn: #EFEF9E"></span><span style="background:#FFAAAA" title="err: #FFAAAA"></span><span style="background:#9EEFEF" title="info: #9EEFEF"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#1C2424" title="color0: #1C2424"></span><span style="background:#FFAAAA" title="color1: #FFAAAA"></span><span style="background:#AAFFAA" title="color2: #AAFFAA"></span><span style="background:#EFEF9E" title="color3: #EFEF9E"></span><span style="background:#9EEFEF" title="color4: #9EEFEF"></span><span style="background:#B0B0EE" title="color5: #B0B0EE"></span><span style="background:#9EEFEF" title="color6: #9EEFEF"></span><span style="background:#E6ECEC" title="color7: #E6ECEC"></span><span style="background:#51A2A2" title="color8: #51A2A2"></span><span style="background:#FFD1D0" title="color9: #FFD1D0"></span><span style="background:#D6FFD5" title="color10: #D6FFD5"></span><span style="background:#F8F8A6" title="color11: #F8F8A6"></span><span style="background:#C4FFFF" title="color12: #C4FFFF"></span><span style="background:#CACBFF" title="color13: #CACBFF"></span><span style="background:#C4FFFF" title="color14: #C4FFFF"></span><span style="background:#FFFFFF" title="color15: #FFFFFF"></span></div></div>
+<div class="pol-light">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">15.35 AAA</span> &middot; fg.strong <span class="badge aaa">20.26 AAA</span></div>  <div class="strip"><span style="background:#E8E8C8" title="bg: #E8E8C8"></span><span style="background:#EFEF9E" title="bg.alt: #EFEF9E"></span><span style="background:#FCFCEB" title="paper: #FCFCEB"></span><span style="background:#9EEFEF" title="panel: #9EEFEF"></span><span style="background:#9A9A9A" title="border: #9A9A9A"></span><span style="background:#51A2A2" title="border.strong: #51A2A2"></span><span style="background:#222222" title="fg: #222222"></span><span style="background:#000000" title="fg.strong: #000000"></span><span style="background:#595959" title="fg.muted: #595959"></span><span style="background:#367A7A" title="accent: #367A7A"></span><span style="background:#00699E" title="link: #00699E"></span><span style="background:#6363A6" title="link.visited: #6363A6"></span><span style="background:#356E35" title="ok: #356E35"></span><span style="background:#767628" title="warn: #767628"></span><span style="background:#A64444" title="err: #A64444"></span><span style="background:#00699E" title="info: #00699E"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#E8E8C8" title="color0: #E8E8C8"></span><span style="background:#A64444" title="color1: #A64444"></span><span style="background:#356E35" title="color2: #356E35"></span><span style="background:#767628" title="color3: #767628"></span><span style="background:#00699E" title="color4: #00699E"></span><span style="background:#6363A6" title="color5: #6363A6"></span><span style="background:#367A7A" title="color6: #367A7A"></span><span style="background:#222222" title="color7: #222222"></span><span style="background:#51A2A2" title="color8: #51A2A2"></span><span style="background:#8C2C2E" title="color9: #8C2C2E"></span><span style="background:#1D571F" title="color10: #1D571F"></span><span style="background:#5F5F06" title="color11: #5F5F06"></span><span style="background:#00527C" title="color12: #00527C"></span><span style="background:#4D4C8D" title="color13: #4D4C8D"></span><span style="background:#1B6363" title="color14: #1B6363"></span><span style="background:#000000" title="color15: #000000"></span></div></div></a><a class="theme-card" href="themes/solarized.html">  <div>    <h3>Solarized       <span class="meta-sub">v1.0.0 &middot; 16 swatches</span></h3>    <p>Precision colors for machines and people (light and dark)</p>  </div><div class="pol-dark">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aa">5.61 AA</span> &middot; fg.strong <span class="badge aaa">12.25 AAA</span></div>  <div class="strip"><span style="background:#00212B" title="bg: #00212B"></span><span style="background:#073642" title="bg.alt: #073642"></span><span style="background:#002B36" title="paper: #002B36"></span><span style="background:#073642" title="panel: #073642"></span><span style="background:#194C58" title="border: #194C58"></span><span style="background:#586E75" title="border.strong: #586E75"></span><span style="background:#93A1A1" title="fg: #93A1A1"></span><span style="background:#EEE8D5" title="fg.strong: #EEE8D5"></span><span style="background:#839496" title="fg.muted: #839496"></span><span style="background:#2AA198" title="accent: #2AA198"></span><span style="background:#268BD2" title="link: #268BD2"></span><span style="background:#B58900" title="link.visited: #B58900"></span><span style="background:#859900" title="ok: #859900"></span><span style="background:#B58900" title="warn: #B58900"></span><span style="background:#DC322F" title="err: #DC322F"></span><span style="background:#268BD2" title="info: #268BD2"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#00212B" title="color0: #00212B"></span><span style="background:#DC322F" title="color1: #DC322F"></span><span style="background:#859900" title="color2: #859900"></span><span style="background:#B58900" title="color3: #B58900"></span><span style="background:#268BD2" title="color4: #268BD2"></span><span style="background:#B58900" title="color5: #B58900"></span><span style="background:#2AA198" title="color6: #2AA198"></span><span style="background:#93A1A1" title="color7: #93A1A1"></span><span style="background:#586E75" title="color8: #586E75"></span><span style="background:#F95048" title="color9: #F95048"></span><span style="background:#9DB232" title="color10: #9DB232"></span><span style="background:#CFA232" title="color11: #CFA232"></span><span style="background:#45A4ED" title="color12: #45A4ED"></span><span style="background:#CFA232" title="color13: #CFA232"></span><span style="background:#4ABAB1" title="color14: #4ABAB1"></span><span style="background:#EEE8D5" title="color15: #EEE8D5"></span></div></div>
+<div class="pol-light">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aa">4.99 AA</span> &middot; fg.strong <span class="badge aaa">12.05 AAA</span></div>  <div class="strip"><span style="background:#EEE8D5" title="bg: #EEE8D5"></span><span style="background:#F5EFDC" title="bg.alt: #F5EFDC"></span><span style="background:#FDF6E3" title="paper: #FDF6E3"></span><span style="background:#EEE8D5" title="panel: #EEE8D5"></span><span style="background:#DDD6C1" title="border: #DDD6C1"></span><span style="background:#93A1A1" title="border.strong: #93A1A1"></span><span style="background:#586E75" title="fg: #586E75"></span><span style="background:#073642" title="fg.strong: #073642"></span><span style="background:#5F747C" title="fg.muted: #5F747C"></span><span style="background:#268BD2" title="accent: #268BD2"></span><span style="background:#1E6FA8" title="link: #1E6FA8"></span><span style="background:#6C71C4" title="link.visited: #6C71C4"></span><span style="background:#5F7000" title="ok: #5F7000"></span><span style="background:#8A6800" title="warn: #8A6800"></span><span style="background:#C42926" title="err: #C42926"></span><span style="background:#1D7A73" title="info: #1D7A73"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#EEE8D5" title="color0: #EEE8D5"></span><span style="background:#C42926" title="color1: #C42926"></span><span style="background:#5F7000" title="color2: #5F7000"></span><span style="background:#8A6800" title="color3: #8A6800"></span><span style="background:#1D7A73" title="color4: #1D7A73"></span><span style="background:#6C71C4" title="color5: #6C71C4"></span><span style="background:#268BD2" title="color6: #268BD2"></span><span style="background:#586E75" title="color7: #586E75"></span><span style="background:#93A1A1" title="color8: #93A1A1"></span><span style="background:#A6000D" title="color9: #A6000D"></span><span style="background:#4A5800" title="color10: #4A5800"></span><span style="background:#6E5200" title="color11: #6E5200"></span><span style="background:#00625C" title="color12: #00625C"></span><span style="background:#5659AA" title="color13: #5659AA"></span><span style="background:#0072B5" title="color14: #0072B5"></span><span style="background:#073642" title="color15: #073642"></span></div></div></a><a class="theme-card" href="themes/i3-default.html">  <div>    <h3>i3 Default       <span class="meta-sub">v1.0.0 &middot; 33 swatches</span></h3>    <p>Classic i3wm default steel-blue and charcoal palette harmonized across desktop apps</p>  </div><div class="pol-dark">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">12.21 AAA</span> &middot; fg.strong <span class="badge aaa">17.40 AAA</span></div>  <div class="strip"><span style="background:#000000" title="bg: #000000"></span><span style="background:#0C0C0C" title="bg.alt: #0C0C0C"></span><span style="background:#1A1A1A" title="paper: #1A1A1A"></span><span style="background:#222222" title="panel: #222222"></span><span style="background:#333333" title="border: #333333"></span><span style="background:#5F676A" title="border.strong: #5F676A"></span><span style="background:#D8D8D8" title="fg: #D8D8D8"></span><span style="background:#FFFFFF" title="fg.strong: #FFFFFF"></span><span style="background:#A0A0A0" title="fg.muted: #A0A0A0"></span><span style="background:#4C7899" title="accent: #4C7899"></span><span style="background:#2E9EF4" title="link: #2E9EF4"></span><span style="background:#9B8FD6" title="link.visited: #9B8FD6"></span><span style="background:#5EB36A" title="ok: #5EB36A"></span><span style="background:#D8A84E" title="warn: #D8A84E"></span><span style="background:#E05252" title="err: #E05252"></span><span style="background:#2E9EF4" title="info: #2E9EF4"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#000000" title="color0: #000000"></span><span style="background:#E05252" title="color1: #E05252"></span><span style="background:#5EB36A" title="color2: #5EB36A"></span><span style="background:#D8A84E" title="color3: #D8A84E"></span><span style="background:#2E9EF4" title="color4: #2E9EF4"></span><span style="background:#9B8FD6" title="color5: #9B8FD6"></span><span style="background:#4C7899" title="color6: #4C7899"></span><span style="background:#D8D8D8" title="color7: #D8D8D8"></span><span style="background:#5F676A" title="color8: #5F676A"></span><span style="background:#FD6C6A" title="color9: #FD6C6A"></span><span style="background:#77CD82" title="color10: #77CD82"></span><span style="background:#F3C268" title="color11: #F3C268"></span><span style="background:#66B8FF" title="color12: #66B8FF"></span><span style="background:#B4A8F1" title="color13: #B4A8F1"></span><span style="background:#6390B2" title="color14: #6390B2"></span><span style="background:#FFFFFF" title="color15: #FFFFFF"></span></div></div>
+<div class="pol-light">  <div class="strip-label">semantic (16) &middot; fg <span class="badge aaa">15.09 AAA</span> &middot; fg.strong <span class="badge aaa">19.92 AAA</span></div>  <div class="strip"><span style="background:#E9ECEF" title="bg: #E9ECEF"></span><span style="background:#F1F3F5" title="bg.alt: #F1F3F5"></span><span style="background:#F8F9FA" title="paper: #F8F9FA"></span><span style="background:#DCE2E6" title="panel: #DCE2E6"></span><span style="background:#B8C2C9" title="border: #B8C2C9"></span><span style="background:#7A868E" title="border.strong: #7A868E"></span><span style="background:#222222" title="fg: #222222"></span><span style="background:#000000" title="fg.strong: #000000"></span><span style="background:#525A5F" title="fg.muted: #525A5F"></span><span style="background:#285577" title="accent: #285577"></span><span style="background:#1E6091" title="link: #1E6091"></span><span style="background:#6651A8" title="link.visited: #6651A8"></span><span style="background:#2B7A3B" title="ok: #2B7A3B"></span><span style="background:#8C6200" title="warn: #8C6200"></span><span style="background:#900000" title="err: #900000"></span><span style="background:#285577" title="info: #285577"></span></div>  <div class="strip-label" style="margin-top:6px;">ANSI (0..15)</div>  <div class="strip"><span style="background:#E9ECEF" title="color0: #E9ECEF"></span><span style="background:#900000" title="color1: #900000"></span><span style="background:#2B7A3B" title="color2: #2B7A3B"></span><span style="background:#8C6200" title="color3: #8C6200"></span><span style="background:#285577" title="color4: #285577"></span><span style="background:#6651A8" title="color5: #6651A8"></span><span style="background:#285577" title="color6: #285577"></span><span style="background:#222222" title="color7: #222222"></span><span style="background:#7A868E" title="color8: #7A868E"></span><span style="background:#6A0000" title="color9: #6A0000"></span><span style="background:#096224" title="color10: #096224"></span><span style="background:#6F4D00" title="color11: #6F4D00"></span><span style="background:#103F60" title="color12: #103F60"></span><span style="background:#503A8E" title="color13: #503A8E"></span><span style="background:#103F60" title="color14: #103F60"></span><span style="background:#000000" title="color15: #000000"></span></div></div></a>
+  </div>
+</main>
+<script>
+(function () {
+  function setUiScheme(scheme) {
+    var val = scheme === "dark" || scheme === "light" ? scheme : "auto";
+    document.documentElement.setAttribute("data-ui-scheme", val);
+    document.querySelectorAll("[data-set-ui-scheme]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setUiScheme === val ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-ui-scheme", val); } catch (_) {}
+  }
+  function setPol(pol) {
+    document.documentElement.setAttribute("data-polarity", pol);
+    document.querySelectorAll("[data-set-pol]").forEach(function (btn) {
+      btn.setAttribute("aria-pressed", btn.dataset.setPol === pol ? "true" : "false");
+    });
+    try { localStorage.setItem("chauvet-studio-pol", pol); } catch (_) {}
+  }
+  document.querySelectorAll("[data-set-ui-scheme]").forEach(function (btn) {
+    btn.addEventListener("click", function () { setUiScheme(btn.dataset.setUiScheme); });
+  });
+  document.querySelectorAll("[data-set-pol]").forEach(function (btn) {
+    btn.addEventListener("click", function () { setPol(btn.dataset.setPol); });
+  });
+  var savedUi = null;
+  var saved = null;
+  try {
+    savedUi = localStorage.getItem("chauvet-studio-ui-scheme");
+    saved = localStorage.getItem("chauvet-studio-pol");
+  } catch (_) {}
+  setUiScheme(savedUi || "auto");
+  setPol(saved === "light" || saved === "dark" ? saved : "dark");
+})();
+</script>
+</body>
+</html>
