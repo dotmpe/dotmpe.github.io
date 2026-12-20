@@ -1,0 +1,256 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 664 598" role="img" aria-label="BunsenLabs Boron dark showcase">
+  <rect x="0.5" y="0.5" width="663" height="597" rx="10" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <svg x="12" y="12" width="640" height="30" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#1E2B2E"/>
+  <rect x="0" y="0" width="62" height="30" fill="#4FD5A9"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#D7E8E8">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#D7E8E8" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#4FD5A9"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#D7E8E8">&lt; &gt;</text>
+  </svg>
+  <svg x="12" y="48" width="640" height="360" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#101A1C"/>
+      <stop offset="20.0%" stop-color="#121D1F"/>
+      <stop offset="40.0%" stop-color="#141F21"/>
+      <stop offset="60.0%" stop-color="#172224"/>
+      <stop offset="80.0%" stop-color="#192427"/>
+      <stop offset="100.0%" stop-color="#1B272A"/>
+    </linearGradient>
+    <radialGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#2B6C71" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#2B6C71" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#2B6C71" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#2B6C71" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#2B6C71" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#2B6C71" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#2B6C71" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#1C292C"/>
+      <stop offset="20.0%" stop-color="#1D2A2E"/>
+      <stop offset="40.0%" stop-color="#1E2C2F"/>
+      <stop offset="60.0%" stop-color="#1E2D31"/>
+      <stop offset="80.0%" stop-color="#1F2F32"/>
+      <stop offset="100.0%" stop-color="#203034"/>
+    </linearGradient>
+    <linearGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#223338"/>
+      <stop offset="20.0%" stop-color="#23373C"/>
+      <stop offset="40.0%" stop-color="#253A40"/>
+      <stop offset="60.0%" stop-color="#263E44"/>
+      <stop offset="80.0%" stop-color="#274148"/>
+      <stop offset="100.0%" stop-color="#28454C"/>
+    </linearGradient>
+    <linearGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#223439"/>
+      <stop offset="20.0%" stop-color="#213236"/>
+      <stop offset="40.0%" stop-color="#203034"/>
+      <stop offset="60.0%" stop-color="#1E2D31"/>
+      <stop offset="80.0%" stop-color="#1D2B2F"/>
+      <stop offset="100.0%" stop-color="#1C292C"/>
+    </linearGradient>
+    <linearGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#182325"/>
+      <stop offset="20.0%" stop-color="#182224"/>
+      <stop offset="40.0%" stop-color="#172224"/>
+      <stop offset="60.0%" stop-color="#172123"/>
+      <stop offset="80.0%" stop-color="#162123"/>
+      <stop offset="100.0%" stop-color="#162022"/>
+    </linearGradient>
+    <linearGradient id="sc-bl-boron-dark-dk-wp-bl-boron-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#4FD5A9" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#4ED1A6" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#4CC59D" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#4ECCA3" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#4BBC97" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#sc-bl-boron-dark-dk-wp-bl-boron-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#1E2B2E" fill-opacity="0.90" stroke="#314E59" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#1A2629"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#8FB0B0">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#4FD5A9">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#8FB0B0">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#D5884F">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#D7E8E8">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#4F9BC3">OK: bl-boron (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#1E2B2E" fill-opacity="0.94" stroke="#4FD5A9" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#4FD5A9" stroke="#4FD5A9" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#4F9BC3"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#D5884F">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#D7E8E8">id: <tspan fill="#4FD5A9">bl-boron</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#D7E8E8">accent: <tspan fill="#4FD5A9">#4FD5A9</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#8FB0B0">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#1E2B2E" fill-opacity="0.96" stroke="#346078" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#D7E8E8">rofi &gt; <tspan fill="#4FD5A9">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#4FD5A9"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#D7E8E8">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#D7E8E8">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#8FB0B0">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#8FB0B0">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#1E2B2E" fill-opacity="0.72" stroke="#314E59" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#346078" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#D7E8E8">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#4FD5A9"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#D7E8E8">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#D5884F"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#D7E8E8">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#4FD5A9"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#346078" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#D7E8E8">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#D7E8E8">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#D7E8E8">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#8FB0B0">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#4FD5A9">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#162022"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#346078" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#4FD5A9" stroke="#4FD5A9" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#253940" stroke="#346078" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFFFF">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#162022" stroke="#162022" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#8FB0B0">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#D54F53" stroke="#D54F53" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#D7E8E8"><tspan fill="#4FD5A9">WIFI 82%</tspan><tspan fill="#346078">  |  </tspan><tspan fill="#D7E8E8">MEM 3.4G</tspan><tspan fill="#346078">  |  </tspan><tspan fill="#4FD5A9">BAT 96%</tspan><tspan fill="#346078">  |  </tspan>13:40</text>
+  </svg>
+  <svg x="12" y="416" width="640" height="130" viewBox="0 0 640 130">
+<rect x="0" y="0" width="640" height="130" rx="8" fill="#1A2629"/>
+  <rect x="16" y="14" width="208" height="102" rx="4" fill="#1E2B2E" stroke="none"/>
+  <text x="26" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#8FB0B0">xosview</text>
+  <text x="26" y="52" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">LOAD</text>
+  <rect x="64" y="44" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="44" width="28" height="9" fill="#4FD5A9"/>
+  <rect x="92" y="44" width="16" height="9" fill="#D5884F"/>
+  <rect x="108" y="44" width="6" height="9" fill="#D54F53"/>
+  <text x="26" y="69" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">CPU</text>
+  <rect x="64" y="61" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="61" width="38" height="9" fill="#D5884F"/>
+  <rect x="102" y="61" width="18" height="9" fill="#D54F53"/>
+  <rect x="120" y="61" width="14" height="9" fill="#8FB0B0"/>
+  <text x="26" y="86" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">MEM</text>
+  <rect x="64" y="78" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="78" width="48" height="9" fill="#D5884F"/>
+  <rect x="112" y="78" width="20" height="9" fill="#8FB0B0"/>
+  <rect x="132" y="78" width="24" height="9" fill="#D7E8E8"/>
+  <rect x="156" y="78" width="16" height="9" fill="#4FD5A9"/>
+  <text x="26" y="103" font-family="monospace" font-size="8.5" font-weight="700" fill="#4FD5A9">NET</text>
+  <rect x="64" y="95" width="148" height="9" fill="#1A2629" stroke="#346078" stroke-width="0.6"/>
+  <rect x="64" y="95" width="22" height="9" fill="#D5884F"/>
+  <rect x="86" y="95" width="34" height="9" fill="#4F9BC3"/>
+  <rect x="242" y="14" width="104" height="102" rx="4" fill="#1E2B2E" stroke="#314E59" stroke-width="1"/>
+  <circle cx="294.0" cy="65.0" r="40.0" fill="#1E2B2E" stroke="#8FB0B0" stroke-width="1.2"/>
+  <line x1="294.0" y1="31.0" x2="294.0" y2="26.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="311.0" y1="35.6" x2="313.5" y2="31.2" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="323.4" y1="48.0" x2="327.8" y2="45.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="328.0" y1="65.0" x2="333.0" y2="65.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="323.4" y1="82.0" x2="327.8" y2="84.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="311.0" y1="94.4" x2="313.5" y2="98.8" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="294.0" y1="99.0" x2="294.0" y2="104.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="277.0" y1="94.4" x2="274.5" y2="98.8" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="264.6" y1="82.0" x2="260.2" y2="84.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="260.0" y1="65.0" x2="255.0" y2="65.0" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="264.6" y1="48.0" x2="260.2" y2="45.5" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="277.0" y1="35.6" x2="274.5" y2="31.2" stroke="#D7E8E8" stroke-width="1.6"/>
+  <line x1="294.0" y1="65.0" x2="279.0" y2="51.0" stroke="#4FD5A9" stroke-width="3" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="314.0" y2="47.0" stroke="#4FD5A9" stroke-width="2" stroke-linecap="round"/>
+  <line x1="294.0" y1="65.0" x2="306.0" y2="91.0" stroke="#D5884F" stroke-width="1.1"/>
+  <circle cx="294.0" cy="65.0" r="2.5" fill="#D54F53"/>
+  <text x="294.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#8FB0B0">xclock</text>
+  <rect x="362" y="14" width="104" height="102" rx="4" fill="#1E2B2E" stroke="#314E59" stroke-width="1"/>
+  <circle cx="414.0" cy="65.0" r="38.0" fill="#1E2B2E" stroke="#314E59" stroke-width="5"/>
+  <polygon points="414.0,33.0 410.0,41.0 418.0,41.0" fill="#4BBC97"/>
+  <line x1="414.0" y1="65.0" x2="402.0" y2="51.0" stroke="#D5884F" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="414.0" y1="65.0" x2="432.0" y2="49.0" stroke="#4FD5A9" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="414.0" cy="65.0" r="3" fill="#4BBC97"/>
+  <text x="414.0" y="113" text-anchor="middle" font-family="monospace" font-size="8" fill="#8FB0B0">oclock</text>
+  <rect x="482" y="14" width="142" height="102" rx="4" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <text x="492" y="29" font-family="monospace" font-size="9" font-weight="700" fill="#8FB0B0">xload</text>
+  <line x1="490" y1="50" x2="616" y2="50" stroke="#8FB0B0" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="74" x2="616" y2="74" stroke="#8FB0B0" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <line x1="490" y1="98" x2="616" y2="98" stroke="#8FB0B0" stroke-width="0.6" stroke-dasharray="2,2" opacity="0.5"/>
+  <rect x="492" y="90" width="4" height="14" fill="#4BBC97" opacity="0.88"/>
+  <rect x="498" y="86" width="4" height="18" fill="#4BBC97" opacity="0.88"/>
+  <rect x="504" y="82" width="4" height="22" fill="#4BBC97" opacity="0.88"/>
+  <rect x="510" y="88" width="4" height="16" fill="#4BBC97" opacity="0.88"/>
+  <rect x="516" y="76" width="4" height="28" fill="#4BBC97" opacity="0.88"/>
+  <rect x="522" y="66" width="4" height="38" fill="#4BBC97" opacity="0.88"/>
+  <rect x="528" y="58" width="4" height="46" fill="#4BBC97" opacity="0.88"/>
+  <rect x="534" y="70" width="4" height="34" fill="#4BBC97" opacity="0.88"/>
+  <rect x="540" y="80" width="4" height="24" fill="#4BBC97" opacity="0.88"/>
+  <rect x="546" y="74" width="4" height="30" fill="#4BBC97" opacity="0.88"/>
+  <rect x="552" y="52" width="4" height="52" fill="#4BBC97" opacity="0.88"/>
+  <rect x="558" y="44" width="4" height="60" fill="#4BBC97" opacity="0.88"/>
+  <rect x="564" y="60" width="4" height="44" fill="#4BBC97" opacity="0.88"/>
+  <rect x="570" y="68" width="4" height="36" fill="#4BBC97" opacity="0.88"/>
+  <rect x="576" y="76" width="4" height="28" fill="#4BBC97" opacity="0.88"/>
+  <rect x="582" y="72" width="4" height="32" fill="#4BBC97" opacity="0.88"/>
+  <rect x="588" y="64" width="4" height="40" fill="#4BBC97" opacity="0.88"/>
+  <rect x="594" y="78" width="4" height="26" fill="#4BBC97" opacity="0.88"/>
+  <rect x="600" y="84" width="4" height="20" fill="#4BBC97" opacity="0.88"/>
+  <rect x="606" y="80" width="4" height="24" fill="#4BBC97" opacity="0.88"/>
+  <line x1="490" y1="104" x2="616" y2="104" stroke="#346078" stroke-width="1"/>
+  </svg>
+  <line x1="12" y1="552" x2="652" y2="552" stroke="#314E59" stroke-width="0.8"/>
+  <text x="16" y="576" font-family="sans-serif" font-size="13" font-weight="700" fill="#FFFFFF">BunsenLabs Boron · dark</text>
+  <text x="16" y="589" font-family="monospace" font-size="8" fill="#8FB0B0">chauvet v1.0.0 · 20 swatches</text>
+  <rect x="256.00" y="566" width="12.10" height="14" fill="#162022"/>
+  <rect x="268.00" y="566" width="12.10" height="14" fill="#1A2629"/>
+  <rect x="280.00" y="566" width="12.10" height="14" fill="#1E2B2E"/>
+  <rect x="292.00" y="566" width="12.10" height="14" fill="#253940"/>
+  <rect x="304.00" y="566" width="12.10" height="14" fill="#314E59"/>
+  <rect x="316.00" y="566" width="12.10" height="14" fill="#346078"/>
+  <rect x="328.00" y="566" width="12.10" height="14" fill="#D7E8E8"/>
+  <rect x="340.00" y="566" width="12.10" height="14" fill="#FFFFFF"/>
+  <rect x="352.00" y="566" width="12.10" height="14" fill="#8FB0B0"/>
+  <rect x="364.00" y="566" width="12.10" height="14" fill="#4FD5A9"/>
+  <rect x="376.00" y="566" width="12.10" height="14" fill="#4BBC97"/>
+  <rect x="388.00" y="566" width="12.10" height="14" fill="#D5884F"/>
+  <rect x="400.00" y="566" width="12.10" height="14" fill="#4FD5A9"/>
+  <rect x="412.00" y="566" width="12.10" height="14" fill="#D5884F"/>
+  <rect x="424.00" y="566" width="12.10" height="14" fill="#D54F53"/>
+  <rect x="436.00" y="566" width="12.10" height="14" fill="#4F9BC3"/>
+  <rect x="256.00" y="566" width="192.00" height="14" fill="none" stroke="#314E59" stroke-width="0.7"/>
+  <text x="256.00" y="562" font-family="monospace" font-size="7.5" fill="#8FB0B0">semantic-16</text>
+  <rect x="460.00" y="566" width="12.10" height="14" fill="#2B454F"/>
+  <rect x="472.00" y="566" width="12.10" height="14" fill="#BC4B4F"/>
+  <rect x="484.00" y="566" width="12.10" height="14" fill="#4BBC97"/>
+  <rect x="496.00" y="566" width="12.10" height="14" fill="#BC7B4B"/>
+  <rect x="508.00" y="566" width="12.10" height="14" fill="#4B8BAD"/>
+  <rect x="520.00" y="566" width="12.10" height="14" fill="#BC5B4B"/>
+  <rect x="532.00" y="566" width="12.10" height="14" fill="#678B8B"/>
+  <rect x="544.00" y="566" width="12.10" height="14" fill="#AFBCC9"/>
+  <rect x="556.00" y="566" width="12.10" height="14" fill="#346078"/>
+  <rect x="568.00" y="566" width="12.10" height="14" fill="#D54F53"/>
+  <rect x="580.00" y="566" width="12.10" height="14" fill="#4FD5A9"/>
+  <rect x="592.00" y="566" width="12.10" height="14" fill="#D5884F"/>
+  <rect x="604.00" y="566" width="12.10" height="14" fill="#4F9BC3"/>
+  <rect x="616.00" y="566" width="12.10" height="14" fill="#D56A4F"/>
+  <rect x="628.00" y="566" width="12.10" height="14" fill="#709B9B"/>
+  <rect x="640.00" y="566" width="12.10" height="14" fill="#FFFFFF"/>
+  <rect x="460.00" y="566" width="192.00" height="14" fill="none" stroke="#314E59" stroke-width="0.7"/>
+  <text x="460.00" y="562" font-family="monospace" font-size="7.5" fill="#8FB0B0">ansi-16</text>
+</svg>

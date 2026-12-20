@@ -1,0 +1,939 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 606" role="img" aria-label="Chauvet themes montage (dark)">
+  <rect x="0.5" y="0.5" width="1259" height="605" rx="12" fill="#141414" stroke="#2E2E2E" stroke-width="1"/>
+  <rect x="16" y="16" width="400" height="280" rx="6" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <svg x="18" y="18" width="396" height="19" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#1E2B2E"/>
+  <rect x="0" y="0" width="62" height="30" fill="#4FD5A9"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#D7E8E8">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#D7E8E8" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#4FD5A9"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D7E8E8">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#D7E8E8">&lt; &gt;</text>
+  </svg>
+  <svg x="18" y="37" width="396" height="225" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#101A1C"/>
+      <stop offset="20.0%" stop-color="#121D1F"/>
+      <stop offset="40.0%" stop-color="#141F21"/>
+      <stop offset="60.0%" stop-color="#172224"/>
+      <stop offset="80.0%" stop-color="#192427"/>
+      <stop offset="100.0%" stop-color="#1B272A"/>
+    </linearGradient>
+    <radialGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#2B6C71" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#2B6C71" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#2B6C71" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#2B6C71" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#2B6C71" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#2B6C71" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#2B6C71" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#1C292C"/>
+      <stop offset="20.0%" stop-color="#1D2A2E"/>
+      <stop offset="40.0%" stop-color="#1E2C2F"/>
+      <stop offset="60.0%" stop-color="#1E2D31"/>
+      <stop offset="80.0%" stop-color="#1F2F32"/>
+      <stop offset="100.0%" stop-color="#203034"/>
+    </linearGradient>
+    <linearGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#223338"/>
+      <stop offset="20.0%" stop-color="#23373C"/>
+      <stop offset="40.0%" stop-color="#253A40"/>
+      <stop offset="60.0%" stop-color="#263E44"/>
+      <stop offset="80.0%" stop-color="#274148"/>
+      <stop offset="100.0%" stop-color="#28454C"/>
+    </linearGradient>
+    <linearGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#223439"/>
+      <stop offset="20.0%" stop-color="#213236"/>
+      <stop offset="40.0%" stop-color="#203034"/>
+      <stop offset="60.0%" stop-color="#1E2D31"/>
+      <stop offset="80.0%" stop-color="#1D2B2F"/>
+      <stop offset="100.0%" stop-color="#1C292C"/>
+    </linearGradient>
+    <linearGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#182325"/>
+      <stop offset="20.0%" stop-color="#182224"/>
+      <stop offset="40.0%" stop-color="#172224"/>
+      <stop offset="60.0%" stop-color="#172123"/>
+      <stop offset="80.0%" stop-color="#162123"/>
+      <stop offset="100.0%" stop-color="#162022"/>
+    </linearGradient>
+    <linearGradient id="mt-bl-boron-dark-dk-wp-bl-boron-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#4FD5A9" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#4ED1A6" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#4CC59D" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#4ECCA3" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#4BBC97" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#mt-bl-boron-dark-dk-wp-bl-boron-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#1E2B2E" fill-opacity="0.90" stroke="#314E59" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#1A2629"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#8FB0B0">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#4FD5A9">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#8FB0B0">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#D5884F">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#D7E8E8">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#4F9BC3">OK: bl-boron (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#1E2B2E" fill-opacity="0.94" stroke="#4FD5A9" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#4FD5A9" stroke="#4FD5A9" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#4F9BC3"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#D5884F">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#D7E8E8">id: <tspan fill="#4FD5A9">bl-boron</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#D7E8E8">accent: <tspan fill="#4FD5A9">#4FD5A9</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#8FB0B0">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#1E2B2E" fill-opacity="0.96" stroke="#346078" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#162022" stroke="#314E59" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#D7E8E8">rofi &gt; <tspan fill="#4FD5A9">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#4FD5A9"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#D7E8E8">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#D7E8E8">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#8FB0B0">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#8FB0B0">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#1E2B2E" fill-opacity="0.72" stroke="#314E59" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#346078" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#D7E8E8">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#4FD5A9"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#D7E8E8">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#D5884F"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#D7E8E8">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#1A2629"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#4FD5A9"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#346078" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#D7E8E8">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#D7E8E8">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#D7E8E8">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#8FB0B0">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#4FD5A9">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#162022"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#346078" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#4FD5A9" stroke="#4FD5A9" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#253940" stroke="#346078" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFFFF">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#162022" stroke="#162022" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#8FB0B0">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#D54F53" stroke="#D54F53" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#D7E8E8"><tspan fill="#4FD5A9">WIFI 82%</tspan><tspan fill="#346078">  |  </tspan><tspan fill="#D7E8E8">MEM 3.4G</tspan><tspan fill="#346078">  |  </tspan><tspan fill="#4FD5A9">BAT 96%</tspan><tspan fill="#346078">  |  </tspan>13:40</text>
+  </svg>
+  <text x="26" y="282" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">BunsenLabs Boron</text>
+  <rect x="246.00" y="272" width="10.10" height="12" fill="#162022"/>
+  <rect x="256.00" y="272" width="10.10" height="12" fill="#1A2629"/>
+  <rect x="266.00" y="272" width="10.10" height="12" fill="#1E2B2E"/>
+  <rect x="276.00" y="272" width="10.10" height="12" fill="#253940"/>
+  <rect x="286.00" y="272" width="10.10" height="12" fill="#314E59"/>
+  <rect x="296.00" y="272" width="10.10" height="12" fill="#346078"/>
+  <rect x="306.00" y="272" width="10.10" height="12" fill="#D7E8E8"/>
+  <rect x="316.00" y="272" width="10.10" height="12" fill="#FFFFFF"/>
+  <rect x="326.00" y="272" width="10.10" height="12" fill="#8FB0B0"/>
+  <rect x="336.00" y="272" width="10.10" height="12" fill="#4FD5A9"/>
+  <rect x="346.00" y="272" width="10.10" height="12" fill="#4BBC97"/>
+  <rect x="356.00" y="272" width="10.10" height="12" fill="#D5884F"/>
+  <rect x="366.00" y="272" width="10.10" height="12" fill="#4FD5A9"/>
+  <rect x="376.00" y="272" width="10.10" height="12" fill="#D5884F"/>
+  <rect x="386.00" y="272" width="10.10" height="12" fill="#D54F53"/>
+  <rect x="396.00" y="272" width="10.10" height="12" fill="#4F9BC3"/>
+  <rect x="246.00" y="272" width="160.00" height="12" fill="none" stroke="#314E59" stroke-width="0.6"/>
+  <rect x="430" y="16" width="400" height="280" rx="6" fill="#13100C" stroke="#49433B" stroke-width="1"/>
+  <svg x="432" y="18" width="396" height="19" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#201C16"/>
+  <rect x="0" y="0" width="62" height="30" fill="#FD9033"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#DFD9CB">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#DFD9CB" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#DFD9CB">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#FD9033"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#DFD9CB">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#DFD9CB">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#DFD9CB">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#DFD9CB">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#DFD9CB">&lt; &gt;</text>
+  </svg>
+  <svg x="432" y="37" width="396" height="225" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#0E0B07"/>
+      <stop offset="20.0%" stop-color="#110E09"/>
+      <stop offset="40.0%" stop-color="#13100B"/>
+      <stop offset="60.0%" stop-color="#16130D"/>
+      <stop offset="80.0%" stop-color="#181510"/>
+      <stop offset="100.0%" stop-color="#1B1812"/>
+    </linearGradient>
+    <radialGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#6C4B29" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#6C4B29" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#6C4B29" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#6C4B29" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#6C4B29" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#6C4B29" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#6C4B29" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#1D1914"/>
+      <stop offset="20.0%" stop-color="#1E1A15"/>
+      <stop offset="40.0%" stop-color="#201B16"/>
+      <stop offset="60.0%" stop-color="#211D17"/>
+      <stop offset="80.0%" stop-color="#231E18"/>
+      <stop offset="100.0%" stop-color="#241F19"/>
+    </linearGradient>
+    <linearGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#26211B"/>
+      <stop offset="20.0%" stop-color="#2A241D"/>
+      <stop offset="40.0%" stop-color="#2F2720"/>
+      <stop offset="60.0%" stop-color="#332A22"/>
+      <stop offset="80.0%" stop-color="#382D25"/>
+      <stop offset="100.0%" stop-color="#3D3028"/>
+    </linearGradient>
+    <linearGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#26211C"/>
+      <stop offset="20.0%" stop-color="#24201A"/>
+      <stop offset="40.0%" stop-color="#221E19"/>
+      <stop offset="60.0%" stop-color="#211D17"/>
+      <stop offset="80.0%" stop-color="#1F1B16"/>
+      <stop offset="100.0%" stop-color="#1D1A14"/>
+    </linearGradient>
+    <linearGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#16130F"/>
+      <stop offset="20.0%" stop-color="#15120E"/>
+      <stop offset="40.0%" stop-color="#15120E"/>
+      <stop offset="60.0%" stop-color="#14110D"/>
+      <stop offset="80.0%" stop-color="#14110D"/>
+      <stop offset="100.0%" stop-color="#13100C"/>
+    </linearGradient>
+    <linearGradient id="mt-chauvet-dark-dk-wp-chauvet-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#FD9033" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#FF8A73" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#CF98EC" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#FB86AB" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#86B4FA" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-chauvet-dark-dk-wp-chauvet-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-chauvet-dark-dk-wp-chauvet-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-chauvet-dark-dk-wp-chauvet-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-chauvet-dark-dk-wp-chauvet-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-chauvet-dark-dk-wp-chauvet-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-chauvet-dark-dk-wp-chauvet-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#mt-chauvet-dark-dk-wp-chauvet-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#201C16" fill-opacity="0.90" stroke="#49433B" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#1A1612"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#A9A297">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#97BB57">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#A9A297">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#F2C44A">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#DFD9CB">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#949EF4">OK: chauvet (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#201C16" fill-opacity="0.94" stroke="#FD9033" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#2B2620" stroke="#FD9033" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#949EF4"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#F8F2E1">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#D79039">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#DFD9CB">id: <tspan fill="#97BB57">chauvet</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#DFD9CB">accent: <tspan fill="#FD9033">#FD9033</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#A9A297">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#201C16" fill-opacity="0.96" stroke="#6F685E" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#13100C" stroke="#49433B" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#DFD9CB">rofi &gt; <tspan fill="#FD9033">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#FD9033"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#DFD9CB">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#DFD9CB">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#A9A297">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#A9A297">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#201C16" fill-opacity="0.72" stroke="#49433B" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#F8F2E1">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#6F685E" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#DFD9CB">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#1A1612"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#97BB57"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#DFD9CB">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#1A1612"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#F2C44A"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#DFD9CB">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#1A1612"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#FD9033"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#F8F2E1">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#6F685E" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#DFD9CB">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#DFD9CB">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#DFD9CB">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#A9A297">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#FD9033">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#13100C"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#6F685E" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#FD9033" stroke="#FD9033" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#2B2620" stroke="#6F685E" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#F8F2E1">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#13100C" stroke="#6F685E" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#A9A297">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#2B2620" stroke="#E9665B" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#F8F2E1">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#DFD9CB"><tspan fill="#97BB57">WIFI 82%</tspan><tspan fill="#6F685E">  |  </tspan><tspan fill="#DFD9CB">MEM 3.4G</tspan><tspan fill="#6F685E">  |  </tspan><tspan fill="#FD9033">BAT 96%</tspan><tspan fill="#6F685E">  |  </tspan>13:40</text>
+  </svg>
+  <text x="440" y="282" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#F8F2E1">Chauvet</text>
+  <rect x="660.00" y="272" width="10.10" height="12" fill="#13100C"/>
+  <rect x="670.00" y="272" width="10.10" height="12" fill="#1A1612"/>
+  <rect x="680.00" y="272" width="10.10" height="12" fill="#201C16"/>
+  <rect x="690.00" y="272" width="10.10" height="12" fill="#2B2620"/>
+  <rect x="700.00" y="272" width="10.10" height="12" fill="#49433B"/>
+  <rect x="710.00" y="272" width="10.10" height="12" fill="#6F685E"/>
+  <rect x="720.00" y="272" width="10.10" height="12" fill="#DFD9CB"/>
+  <rect x="730.00" y="272" width="10.10" height="12" fill="#F8F2E1"/>
+  <rect x="740.00" y="272" width="10.10" height="12" fill="#A9A297"/>
+  <rect x="750.00" y="272" width="10.10" height="12" fill="#FD9033"/>
+  <rect x="760.00" y="272" width="10.10" height="12" fill="#86B4FA"/>
+  <rect x="770.00" y="272" width="10.10" height="12" fill="#D79039"/>
+  <rect x="780.00" y="272" width="10.10" height="12" fill="#97BB57"/>
+  <rect x="790.00" y="272" width="10.10" height="12" fill="#F2C44A"/>
+  <rect x="800.00" y="272" width="10.10" height="12" fill="#E9665B"/>
+  <rect x="810.00" y="272" width="10.10" height="12" fill="#949EF4"/>
+  <rect x="660.00" y="272" width="160.00" height="12" fill="none" stroke="#49433B" stroke-width="0.6"/>
+  <rect x="844" y="16" width="400" height="280" rx="6" fill="#2E3440" stroke="#4C566A" stroke-width="1"/>
+  <svg x="846" y="18" width="396" height="19" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#3B4252"/>
+  <rect x="0" y="0" width="62" height="30" fill="#88C0D0"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#D8DEE9">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#D8DEE9" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D8DEE9">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#88C0D0"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D8DEE9">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D8DEE9">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D8DEE9">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#D8DEE9">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#D8DEE9">&lt; &gt;</text>
+  </svg>
+  <svg x="846" y="37" width="396" height="225" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="mt-nord-dark-dk-wp-nord-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#282E39"/>
+      <stop offset="20.0%" stop-color="#2B313D"/>
+      <stop offset="40.0%" stop-color="#2D3440"/>
+      <stop offset="60.0%" stop-color="#303744"/>
+      <stop offset="80.0%" stop-color="#333A48"/>
+      <stop offset="100.0%" stop-color="#363D4C"/>
+    </linearGradient>
+    <radialGradient id="mt-nord-dark-dk-wp-nord-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#5B7287" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#5B7287" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#5B7287" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#5B7287" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#5B7287" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#5B7287" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#5B7287" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="mt-nord-dark-dk-wp-nord-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#373D4D"/>
+      <stop offset="20.0%" stop-color="#383F4F"/>
+      <stop offset="40.0%" stop-color="#3A4051"/>
+      <stop offset="60.0%" stop-color="#3B4252"/>
+      <stop offset="80.0%" stop-color="#3D4354"/>
+      <stop offset="100.0%" stop-color="#3E4556"/>
+    </linearGradient>
+    <linearGradient id="mt-nord-dark-dk-wp-nord-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#3F4759"/>
+      <stop offset="20.0%" stop-color="#414A5C"/>
+      <stop offset="40.0%" stop-color="#434D60"/>
+      <stop offset="60.0%" stop-color="#465063"/>
+      <stop offset="80.0%" stop-color="#485367"/>
+      <stop offset="100.0%" stop-color="#4A566A"/>
+    </linearGradient>
+    <linearGradient id="mt-nord-dark-dk-wp-nord-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#3E4657"/>
+      <stop offset="20.0%" stop-color="#3D4555"/>
+      <stop offset="40.0%" stop-color="#3C4353"/>
+      <stop offset="60.0%" stop-color="#3A4252"/>
+      <stop offset="80.0%" stop-color="#394050"/>
+      <stop offset="100.0%" stop-color="#383F4E"/>
+    </linearGradient>
+    <linearGradient id="mt-nord-dark-dk-wp-nord-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#303643"/>
+      <stop offset="20.0%" stop-color="#303642"/>
+      <stop offset="40.0%" stop-color="#2F3542"/>
+      <stop offset="60.0%" stop-color="#2F3541"/>
+      <stop offset="80.0%" stop-color="#2E3441"/>
+      <stop offset="100.0%" stop-color="#2E3440"/>
+    </linearGradient>
+    <linearGradient id="mt-nord-dark-dk-wp-nord-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#88C0D0" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#88C0D0" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#88C0D0" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#88C0D0" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#88C0D0" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-nord-dark-dk-wp-nord-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-nord-dark-dk-wp-nord-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-nord-dark-dk-wp-nord-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-nord-dark-dk-wp-nord-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-nord-dark-dk-wp-nord-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-nord-dark-dk-wp-nord-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#mt-nord-dark-dk-wp-nord-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#3B4252" fill-opacity="0.90" stroke="#4C566A" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#323846"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#A6B3C8">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#A3BE8C">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#A6B3C8">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#EBCB8B">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#D8DEE9">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#81A1C1">OK: nord (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#3B4252" fill-opacity="0.94" stroke="#88C0D0" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#88C0D0" stroke="#88C0D0" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#81A1C1"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#B48EAD">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#D8DEE9">id: <tspan fill="#A3BE8C">nord</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#D8DEE9">accent: <tspan fill="#88C0D0">#88C0D0</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#A6B3C8">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#3B4252" fill-opacity="0.96" stroke="#5C677D" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#2E3440" stroke="#4C566A" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#D8DEE9">rofi &gt; <tspan fill="#88C0D0">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#88C0D0"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#D8DEE9">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#D8DEE9">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#A6B3C8">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#A6B3C8">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#3B4252" fill-opacity="0.72" stroke="#4C566A" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#ECEFF4">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#5C677D" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#D8DEE9">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#323846"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#A3BE8C"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#D8DEE9">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#323846"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#EBCB8B"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#D8DEE9">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#323846"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#88C0D0"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#ECEFF4">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#5C677D" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#D8DEE9">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#D8DEE9">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#D8DEE9">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#A6B3C8">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#88C0D0">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#2E3440"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#5C677D" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#88C0D0" stroke="#88C0D0" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#434C5E" stroke="#5C677D" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#ECEFF4">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#2E3440" stroke="#2E3440" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#A6B3C8">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#BF616A" stroke="#BF616A" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#D8DEE9"><tspan fill="#A3BE8C">WIFI 82%</tspan><tspan fill="#5C677D">  |  </tspan><tspan fill="#D8DEE9">MEM 3.4G</tspan><tspan fill="#5C677D">  |  </tspan><tspan fill="#88C0D0">BAT 96%</tspan><tspan fill="#5C677D">  |  </tspan>13:40</text>
+  </svg>
+  <text x="854" y="282" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#ECEFF4">Nord</text>
+  <rect x="1074.00" y="272" width="10.10" height="12" fill="#2E3440"/>
+  <rect x="1084.00" y="272" width="10.10" height="12" fill="#323846"/>
+  <rect x="1094.00" y="272" width="10.10" height="12" fill="#3B4252"/>
+  <rect x="1104.00" y="272" width="10.10" height="12" fill="#434C5E"/>
+  <rect x="1114.00" y="272" width="10.10" height="12" fill="#4C566A"/>
+  <rect x="1124.00" y="272" width="10.10" height="12" fill="#5C677D"/>
+  <rect x="1134.00" y="272" width="10.10" height="12" fill="#D8DEE9"/>
+  <rect x="1144.00" y="272" width="10.10" height="12" fill="#ECEFF4"/>
+  <rect x="1154.00" y="272" width="10.10" height="12" fill="#A6B3C8"/>
+  <rect x="1164.00" y="272" width="10.10" height="12" fill="#88C0D0"/>
+  <rect x="1174.00" y="272" width="10.10" height="12" fill="#88C0D0"/>
+  <rect x="1184.00" y="272" width="10.10" height="12" fill="#B48EAD"/>
+  <rect x="1194.00" y="272" width="10.10" height="12" fill="#A3BE8C"/>
+  <rect x="1204.00" y="272" width="10.10" height="12" fill="#EBCB8B"/>
+  <rect x="1214.00" y="272" width="10.10" height="12" fill="#BF616A"/>
+  <rect x="1224.00" y="272" width="10.10" height="12" fill="#81A1C1"/>
+  <rect x="1074.00" y="272" width="160.00" height="12" fill="none" stroke="#4C566A" stroke-width="0.6"/>
+  <rect x="16" y="310" width="400" height="280" rx="6" fill="#1C2424" stroke="#3E5454" stroke-width="1"/>
+  <svg x="18" y="312" width="396" height="19" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#273333"/>
+  <rect x="0" y="0" width="62" height="30" fill="#9EEFEF"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#E6ECEC">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#E6ECEC" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#E6ECEC">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#9EEFEF"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#E6ECEC">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#E6ECEC">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#E6ECEC">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#E6ECEC">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#E6ECEC">&lt; &gt;</text>
+  </svg>
+  <svg x="18" y="331" width="396" height="225" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="mt-plan9-dark-dk-wp-plan9-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#161E1E"/>
+      <stop offset="20.0%" stop-color="#192121"/>
+      <stop offset="40.0%" stop-color="#1B2424"/>
+      <stop offset="60.0%" stop-color="#1E2727"/>
+      <stop offset="80.0%" stop-color="#202B2B"/>
+      <stop offset="100.0%" stop-color="#232E2E"/>
+    </linearGradient>
+    <radialGradient id="mt-plan9-dark-dk-wp-plan9-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#486868" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#486868" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#486868" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#486868" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#486868" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#486868" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#486868" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="mt-plan9-dark-dk-wp-plan9-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#253030"/>
+      <stop offset="20.0%" stop-color="#253030"/>
+      <stop offset="40.0%" stop-color="#253030"/>
+      <stop offset="60.0%" stop-color="#243030"/>
+      <stop offset="80.0%" stop-color="#243030"/>
+      <stop offset="100.0%" stop-color="#243030"/>
+    </linearGradient>
+    <linearGradient id="mt-plan9-dark-dk-wp-plan9-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#232E2E"/>
+      <stop offset="20.0%" stop-color="#233030"/>
+      <stop offset="40.0%" stop-color="#243233"/>
+      <stop offset="60.0%" stop-color="#243535"/>
+      <stop offset="80.0%" stop-color="#253738"/>
+      <stop offset="100.0%" stop-color="#25393A"/>
+    </linearGradient>
+    <linearGradient id="mt-plan9-dark-dk-wp-plan9-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#202B2B"/>
+      <stop offset="20.0%" stop-color="#212C2C"/>
+      <stop offset="40.0%" stop-color="#222D2D"/>
+      <stop offset="60.0%" stop-color="#232E2E"/>
+      <stop offset="80.0%" stop-color="#242F2F"/>
+      <stop offset="100.0%" stop-color="#253030"/>
+    </linearGradient>
+    <linearGradient id="mt-plan9-dark-dk-wp-plan9-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#1F2828"/>
+      <stop offset="20.0%" stop-color="#1E2727"/>
+      <stop offset="40.0%" stop-color="#1E2626"/>
+      <stop offset="60.0%" stop-color="#1D2626"/>
+      <stop offset="80.0%" stop-color="#1D2525"/>
+      <stop offset="100.0%" stop-color="#1C2424"/>
+    </linearGradient>
+    <linearGradient id="mt-plan9-dark-dk-wp-plan9-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#9EEFEF" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#93EBF1" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#73DAF9" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#85E4F4" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#66CCFF" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-plan9-dark-dk-wp-plan9-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-plan9-dark-dk-wp-plan9-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-plan9-dark-dk-wp-plan9-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-plan9-dark-dk-wp-plan9-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-plan9-dark-dk-wp-plan9-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-plan9-dark-dk-wp-plan9-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#mt-plan9-dark-dk-wp-plan9-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#273333" fill-opacity="0.90" stroke="#3E5454" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#222C2C"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#9EB3B3">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#AAFFAA">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#9EB3B3">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#EFEF9E">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#E6ECEC">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#9EEFEF">OK: plan9 (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#273333" fill-opacity="0.94" stroke="#9EEFEF" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#9EEFEF" stroke="#9EEFEF" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#9EEFEF"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#B0B0EE">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#E6ECEC">id: <tspan fill="#AAFFAA">plan9</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#E6ECEC">accent: <tspan fill="#9EEFEF">#9EEFEF</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#9EB3B3">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#273333" fill-opacity="0.96" stroke="#51A2A2" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#1C2424" stroke="#3E5454" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#E6ECEC">rofi &gt; <tspan fill="#9EEFEF">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#9EEFEF"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#E6ECEC">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#E6ECEC">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#9EB3B3">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#9EB3B3">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#273333" fill-opacity="0.72" stroke="#3E5454" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#51A2A2" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#E6ECEC">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#222C2C"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#AAFFAA"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#E6ECEC">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#222C2C"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#EFEF9E"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#E6ECEC">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#222C2C"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#9EEFEF"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#51A2A2" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#E6ECEC">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#E6ECEC">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#E6ECEC">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#9EB3B3">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#9EEFEF">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#1C2424"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#51A2A2" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#9EEFEF" stroke="#9EEFEF" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#1F2A2A" stroke="#51A2A2" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFFFF">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#1C2424" stroke="#1C2424" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#9EB3B3">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#FFAAAA" stroke="#FFAAAA" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#E6ECEC"><tspan fill="#AAFFAA">WIFI 82%</tspan><tspan fill="#51A2A2">  |  </tspan><tspan fill="#E6ECEC">MEM 3.4G</tspan><tspan fill="#51A2A2">  |  </tspan><tspan fill="#9EEFEF">BAT 96%</tspan><tspan fill="#51A2A2">  |  </tspan>13:40</text>
+  </svg>
+  <text x="26" y="576" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">Plan 9</text>
+  <rect x="246.00" y="566" width="10.10" height="12" fill="#1C2424"/>
+  <rect x="256.00" y="566" width="10.10" height="12" fill="#222C2C"/>
+  <rect x="266.00" y="566" width="10.10" height="12" fill="#273333"/>
+  <rect x="276.00" y="566" width="10.10" height="12" fill="#1F2A2A"/>
+  <rect x="286.00" y="566" width="10.10" height="12" fill="#3E5454"/>
+  <rect x="296.00" y="566" width="10.10" height="12" fill="#51A2A2"/>
+  <rect x="306.00" y="566" width="10.10" height="12" fill="#E6ECEC"/>
+  <rect x="316.00" y="566" width="10.10" height="12" fill="#FFFFFF"/>
+  <rect x="326.00" y="566" width="10.10" height="12" fill="#9EB3B3"/>
+  <rect x="336.00" y="566" width="10.10" height="12" fill="#9EEFEF"/>
+  <rect x="346.00" y="566" width="10.10" height="12" fill="#66CCFF"/>
+  <rect x="356.00" y="566" width="10.10" height="12" fill="#B0B0EE"/>
+  <rect x="366.00" y="566" width="10.10" height="12" fill="#AAFFAA"/>
+  <rect x="376.00" y="566" width="10.10" height="12" fill="#EFEF9E"/>
+  <rect x="386.00" y="566" width="10.10" height="12" fill="#FFAAAA"/>
+  <rect x="396.00" y="566" width="10.10" height="12" fill="#9EEFEF"/>
+  <rect x="246.00" y="566" width="160.00" height="12" fill="none" stroke="#3E5454" stroke-width="0.6"/>
+  <rect x="430" y="310" width="400" height="280" rx="6" fill="#00212B" stroke="#194C58" stroke-width="1"/>
+  <svg x="432" y="312" width="396" height="19" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#002B36"/>
+  <rect x="0" y="0" width="62" height="30" fill="#2AA198"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#93A1A1">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#93A1A1" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#2AA198"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#111111">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#93A1A1">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#93A1A1">&lt; &gt;</text>
+  </svg>
+  <svg x="432" y="331" width="396" height="225" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="mt-solarized-dark-dk-wp-solarized-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#001B23"/>
+      <stop offset="20.0%" stop-color="#001D26"/>
+      <stop offset="40.0%" stop-color="#002029"/>
+      <stop offset="60.0%" stop-color="#00222C"/>
+      <stop offset="80.0%" stop-color="#00252F"/>
+      <stop offset="100.0%" stop-color="#002732"/>
+    </linearGradient>
+    <radialGradient id="mt-solarized-dark-dk-wp-solarized-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#0D5963" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#0D5963" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#0D5963" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#0D5963" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#0D5963" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#0D5963" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#0D5963" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="mt-solarized-dark-dk-wp-solarized-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#03303B"/>
+      <stop offset="20.0%" stop-color="#03303B"/>
+      <stop offset="40.0%" stop-color="#03303B"/>
+      <stop offset="60.0%" stop-color="#022F3A"/>
+      <stop offset="80.0%" stop-color="#022F3A"/>
+      <stop offset="100.0%" stop-color="#022F3A"/>
+    </linearGradient>
+    <linearGradient id="mt-solarized-dark-dk-wp-solarized-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#03313D"/>
+      <stop offset="20.0%" stop-color="#033440"/>
+      <stop offset="40.0%" stop-color="#033644"/>
+      <stop offset="60.0%" stop-color="#043947"/>
+      <stop offset="80.0%" stop-color="#043B4B"/>
+      <stop offset="100.0%" stop-color="#043E4E"/>
+    </linearGradient>
+    <linearGradient id="mt-solarized-dark-dk-wp-solarized-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#073642"/>
+      <stop offset="20.0%" stop-color="#05333F"/>
+      <stop offset="40.0%" stop-color="#04313C"/>
+      <stop offset="60.0%" stop-color="#022E3A"/>
+      <stop offset="80.0%" stop-color="#012C37"/>
+      <stop offset="100.0%" stop-color="#002934"/>
+    </linearGradient>
+    <linearGradient id="mt-solarized-dark-dk-wp-solarized-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#022A35"/>
+      <stop offset="20.0%" stop-color="#022833"/>
+      <stop offset="40.0%" stop-color="#012631"/>
+      <stop offset="60.0%" stop-color="#01252F"/>
+      <stop offset="80.0%" stop-color="#00232D"/>
+      <stop offset="100.0%" stop-color="#00212B"/>
+    </linearGradient>
+    <linearGradient id="mt-solarized-dark-dk-wp-solarized-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#2AA198" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#0AA0A1" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#0096BD" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#009CAC" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#268BD2" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-solarized-dark-dk-wp-solarized-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-solarized-dark-dk-wp-solarized-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-solarized-dark-dk-wp-solarized-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-solarized-dark-dk-wp-solarized-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-solarized-dark-dk-wp-solarized-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-solarized-dark-dk-wp-solarized-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#mt-solarized-dark-dk-wp-solarized-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#002B36" fill-opacity="0.90" stroke="#194C58" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#073642"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#839496">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#859900">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#839496">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#B58900">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#93A1A1">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#268BD2">OK: solarized (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#002B36" fill-opacity="0.94" stroke="#2AA198" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#2AA198" stroke="#2AA198" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#268BD2"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#111111">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#B58900">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#93A1A1">id: <tspan fill="#859900">solarized</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#93A1A1">accent: <tspan fill="#2AA198">#2AA198</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#839496">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#002B36" fill-opacity="0.96" stroke="#586E75" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#00212B" stroke="#194C58" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#93A1A1">rofi &gt; <tspan fill="#2AA198">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#2AA198"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#111111">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#93A1A1">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#93A1A1">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#839496">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#839496">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#002B36" fill-opacity="0.72" stroke="#194C58" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#EEE8D5">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#586E75" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#93A1A1">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#073642"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#859900"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#93A1A1">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#073642"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#B58900"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#93A1A1">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#073642"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#2AA198"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#EEE8D5">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#586E75" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#93A1A1">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#93A1A1">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#93A1A1">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#839496">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#2AA198">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#00212B"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#586E75" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#2AA198" stroke="#2AA198" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#111111">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#073642" stroke="#586E75" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#EEE8D5">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#00212B" stroke="#00212B" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#839496">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#DC322F" stroke="#DC322F" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#93A1A1"><tspan fill="#859900">WIFI 82%</tspan><tspan fill="#586E75">  |  </tspan><tspan fill="#93A1A1">MEM 3.4G</tspan><tspan fill="#586E75">  |  </tspan><tspan fill="#2AA198">BAT 96%</tspan><tspan fill="#586E75">  |  </tspan>13:40</text>
+  </svg>
+  <text x="440" y="576" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#EEE8D5">Solarized</text>
+  <rect x="660.00" y="566" width="10.10" height="12" fill="#00212B"/>
+  <rect x="670.00" y="566" width="10.10" height="12" fill="#073642"/>
+  <rect x="680.00" y="566" width="10.10" height="12" fill="#002B36"/>
+  <rect x="690.00" y="566" width="10.10" height="12" fill="#073642"/>
+  <rect x="700.00" y="566" width="10.10" height="12" fill="#194C58"/>
+  <rect x="710.00" y="566" width="10.10" height="12" fill="#586E75"/>
+  <rect x="720.00" y="566" width="10.10" height="12" fill="#93A1A1"/>
+  <rect x="730.00" y="566" width="10.10" height="12" fill="#EEE8D5"/>
+  <rect x="740.00" y="566" width="10.10" height="12" fill="#839496"/>
+  <rect x="750.00" y="566" width="10.10" height="12" fill="#2AA198"/>
+  <rect x="760.00" y="566" width="10.10" height="12" fill="#268BD2"/>
+  <rect x="770.00" y="566" width="10.10" height="12" fill="#B58900"/>
+  <rect x="780.00" y="566" width="10.10" height="12" fill="#859900"/>
+  <rect x="790.00" y="566" width="10.10" height="12" fill="#B58900"/>
+  <rect x="800.00" y="566" width="10.10" height="12" fill="#DC322F"/>
+  <rect x="810.00" y="566" width="10.10" height="12" fill="#268BD2"/>
+  <rect x="660.00" y="566" width="160.00" height="12" fill="none" stroke="#194C58" stroke-width="0.6"/>
+  <rect x="844" y="310" width="400" height="280" rx="6" fill="#000000" stroke="#333333" stroke-width="1"/>
+  <svg x="846" y="312" width="396" height="19" viewBox="0 0 640 30">
+<rect x="0" y="0" width="640" height="30" fill="#222222"/>
+  <rect x="0" y="0" width="62" height="30" fill="#285577"/>
+  <text x="10" y="19" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">dmenu:</text>
+  <text x="72" y="19" font-family="monospace" font-size="10.5" fill="#888888">fi</text>
+  <line x1="87" y1="7" x2="87" y2="23" stroke="#888888" stroke-width="1.2"/>
+  <text x="118.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#888888">urxvt</text>
+  <rect x="142" y="0" width="60" height="30" fill="#285577"/>
+  <text x="172.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" font-weight="700" fill="#FFFFFF">firefox</text>
+  <text x="222.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#888888">vim</text>
+  <text x="272.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#888888">xosview</text>
+  <text x="327.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#888888">conky</text>
+  <text x="373.0" y="19" text-anchor="middle" font-family="monospace" font-size="10.5" fill="#888888">rofi</text>
+  <text x="630" y="19" text-anchor="end" font-family="monospace" font-size="9.5" fill="#888888">&lt; &gt;</text>
+  </svg>
+  <svg x="846" y="331" width="396" height="225" viewBox="0 0 640 360">
+<defs>
+    <linearGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#000000"/>
+      <stop offset="20.0%" stop-color="#000000"/>
+      <stop offset="40.0%" stop-color="#010101"/>
+      <stop offset="60.0%" stop-color="#020202"/>
+      <stop offset="80.0%" stop-color="#050505"/>
+      <stop offset="100.0%" stop-color="#090909"/>
+    </linearGradient>
+    <radialGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-ambient-glow" gradientUnits="userSpaceOnUse" cx="179.2" cy="165.6" r="332.8">
+      <stop offset="0.0%" stop-color="#313E49" stop-opacity="0.1600"/>
+      <stop offset="16.7%" stop-color="#313E49" stop-opacity="0.1493"/>
+      <stop offset="33.3%" stop-color="#313E49" stop-opacity="0.1200"/>
+      <stop offset="50.0%" stop-color="#313E49" stop-opacity="0.0800"/>
+      <stop offset="66.7%" stop-color="#313E49" stop-opacity="0.0400"/>
+      <stop offset="83.3%" stop-color="#313E49" stop-opacity="0.0107"/>
+      <stop offset="100.0%" stop-color="#313E49" stop-opacity="0.0000"/>
+    </radialGradient>
+    <linearGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-wave-1" x1="0%" y1="35%" x2="100%" y2="95%">
+      <stop offset="0.0%" stop-color="#141414"/>
+      <stop offset="20.0%" stop-color="#161616"/>
+      <stop offset="40.0%" stop-color="#181818"/>
+      <stop offset="60.0%" stop-color="#191919"/>
+      <stop offset="80.0%" stop-color="#1B1B1B"/>
+      <stop offset="100.0%" stop-color="#1D1D1D"/>
+    </linearGradient>
+    <linearGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-wave-2" x1="0%" y1="48%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#1E1E1E"/>
+      <stop offset="20.0%" stop-color="#202122"/>
+      <stop offset="40.0%" stop-color="#212427"/>
+      <stop offset="60.0%" stop-color="#23272B"/>
+      <stop offset="80.0%" stop-color="#242A2F"/>
+      <stop offset="100.0%" stop-color="#262D34"/>
+    </linearGradient>
+    <linearGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-wave-3" x1="0%" y1="60%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#1C1C1C"/>
+      <stop offset="20.0%" stop-color="#1A1A1A"/>
+      <stop offset="40.0%" stop-color="#171717"/>
+      <stop offset="60.0%" stop-color="#151515"/>
+      <stop offset="80.0%" stop-color="#121212"/>
+      <stop offset="100.0%" stop-color="#101010"/>
+    </linearGradient>
+    <linearGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-wave-4" x1="0%" y1="76%" x2="100%" y2="100%">
+      <stop offset="0.0%" stop-color="#010101"/>
+      <stop offset="20.0%" stop-color="#010101"/>
+      <stop offset="40.0%" stop-color="#000000"/>
+      <stop offset="60.0%" stop-color="#000000"/>
+      <stop offset="80.0%" stop-color="#000000"/>
+      <stop offset="100.0%" stop-color="#000000"/>
+    </linearGradient>
+    <linearGradient id="mt-i3-default-dark-dk-wp-i3-default-dark-crest-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.0%" stop-color="#4C7899" stop-opacity="0.000"/>
+      <stop offset="22.0%" stop-color="#497EA6" stop-opacity="0.720"/>
+      <stop offset="52.0%" stop-color="#3B91D3" stop-opacity="1.000"/>
+      <stop offset="80.0%" stop-color="#4486B8" stop-opacity="0.650"/>
+      <stop offset="100.0%" stop-color="#2E9EF4" stop-opacity="0.000"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-i3-default-dark-dk-wp-i3-default-dark-bg-grad)"/>
+  <rect x="0" y="0" width="640" height="360" fill="url(#mt-i3-default-dark-dk-wp-i3-default-dark-ambient-glow)"/>
+  <path d="M 0,201.6 C 102.4,165.6 217.6,219.6 332.8,198.0 C 448.0,176.4 537.6,140.4 640.0,158.4 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-i3-default-dark-dk-wp-i3-default-dark-wave-1)" opacity="0.88"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-i3-default-dark-dk-wp-i3-default-dark-wave-2)" opacity="0.92"/>
+  <path d="M 0,266.4 C 115.2,241.2 230.4,270.0 332.8,259.2 C 448.0,248.4 550.4,230.4 640.0,244.8 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-i3-default-dark-dk-wp-i3-default-dark-wave-3)" opacity="0.94"/>
+  <path d="M 0,302.4 C 140.8,288.0 243.2,298.8 332.8,295.2 C 435.2,291.6 544.0,280.8 640.0,288.0 L 640.0,360.0 L 0,360.0 Z" fill="url(#mt-i3-default-dark-dk-wp-i3-default-dark-wave-4)" opacity="0.96"/>
+  <path d="M 0,234.0 C 115.2,201.6 230.4,244.8 332.8,226.8 C 435.2,208.8 537.6,183.6 640.0,198.0" fill="none" stroke="url(#mt-i3-default-dark-dk-wp-i3-default-dark-crest-grad)" stroke-width="1.6" stroke-linecap="round" opacity="0.22"/>
+  <rect x="20" y="20" width="215" height="190" rx="2" fill="#1A1A1A" fill-opacity="0.90" stroke="#333333" stroke-width="2"/>
+  <rect x="20" y="20" width="215" height="18" fill="#222222"/>
+  <text x="28" y="33" font-family="monospace" font-size="9" fill="#888888">urxvt — logs (unfocused)</text>
+  <text x="28" y="54" font-family="monospace" font-size="8.5" fill="#5EB36A">[OK] i3bar reloaded</text>
+  <text x="28" y="68" font-family="monospace" font-size="8.5" fill="#A0A0A0">[INFO] xrdb merged theme</text>
+  <text x="28" y="82" font-family="monospace" font-size="8.5" fill="#D8A84E">[WARN] wlp4s0 offline</text>
+  <text x="28" y="96" font-family="monospace" font-size="8.5" fill="#D8D8D8">$ chauvet-tk theme validate</text>
+  <text x="28" y="110" font-family="monospace" font-size="8.5" fill="#2E9EF4">OK: i3-default (dark)</text>
+  <rect x="20" y="220" width="215" height="106" rx="2" fill="#1A1A1A" fill-opacity="0.94" stroke="#285577" stroke-width="2"/>
+  <rect x="20" y="220" width="215" height="18" fill="#285577" stroke="#4C7899" stroke-width="1"/>
+  <rect x="232" y="220" width="3" height="106" fill="#2E9EF4"/>
+  <text x="28" y="233" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">vim — theme.yaml (focused)</text>
+  <text x="28" y="254" font-family="monospace" font-size="8.5" fill="#9B8FD6">metadata:</text>
+  <text x="36" y="268" font-family="monospace" font-size="8.5" fill="#D8D8D8">id: <tspan fill="#5EB36A">i3-default</tspan></text>
+  <text x="36" y="282" font-family="monospace" font-size="8.5" fill="#D8D8D8">accent: <tspan fill="#4C7899">#4C7899</tspan></text>
+  <text x="28" y="302" font-family="monospace" font-size="8.5" fill="#A0A0A0">-- NORMAL --</text>
+  <rect x="255" y="68" width="210" height="168" rx="6" fill="#1A1A1A" fill-opacity="0.96" stroke="#5F676A" stroke-width="1.5"/>
+  <rect x="267" y="80" width="186" height="24" rx="4" fill="#000000" stroke="#333333" stroke-width="1"/>
+  <text x="275" y="96" font-family="monospace" font-size="9" fill="#D8D8D8">rofi &gt; <tspan fill="#4C7899">_</tspan></text>
+  <rect x="267" y="114" width="186" height="22" rx="3" fill="#4C7899"/>
+  <text x="275" y="129" font-family="sans-serif" font-size="9.5" font-weight="700" fill="#FFFFFF">terminal — urxvt</text>
+  <text x="275" y="154" font-family="sans-serif" font-size="9.5" fill="#D8D8D8">firefox — web</text>
+  <text x="275" y="176" font-family="sans-serif" font-size="9.5" fill="#D8D8D8">vim — editor</text>
+  <text x="275" y="198" font-family="sans-serif" font-size="9.5" fill="#A0A0A0">dmenu — launcher</text>
+  <text x="275" y="220" font-family="sans-serif" font-size="9.5" fill="#A0A0A0">xosview — monitor</text>
+  <rect x="484" y="20" width="136" height="216" rx="4" fill="#1A1A1A" fill-opacity="0.72" stroke="#333333" stroke-width="1"/>
+  <text x="494" y="38" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">S Y S T E M</text>
+  <line x1="494" y1="44" x2="610" y2="44" stroke="#5F676A" stroke-width="0.8"/>
+  <text x="494" y="59" font-family="monospace" font-size="8" fill="#D8D8D8">Mem</text>
+  <rect x="494" y="64" width="116" height="5" rx="2" fill="#0C0C0C"/>
+  <rect x="494" y="64" width="70" height="5" rx="2" fill="#5EB36A"/>
+  <text x="494" y="83" font-family="monospace" font-size="8" fill="#D8D8D8">CPU</text>
+  <rect x="494" y="88" width="116" height="5" rx="2" fill="#0C0C0C"/>
+  <rect x="494" y="88" width="44" height="5" rx="2" fill="#D8A84E"/>
+  <text x="494" y="107" font-family="monospace" font-size="8" fill="#D8D8D8">Bat</text>
+  <rect x="494" y="112" width="116" height="5" rx="2" fill="#0C0C0C"/>
+  <rect x="494" y="112" width="98" height="5" rx="2" fill="#4C7899"/>
+  <text x="494" y="138" font-family="monospace" font-size="8.5" font-weight="700" fill="#FFFFFF">M O V E M E N T</text>
+  <line x1="494" y1="144" x2="610" y2="144" stroke="#5F676A" stroke-width="0.8"/>
+  <text x="494" y="159" font-family="monospace" font-size="7.8" fill="#D8D8D8">Alt+hjkl   Focus</text>
+  <text x="494" y="173" font-family="monospace" font-size="7.8" fill="#D8D8D8">Sup+D      Rofi</text>
+  <text x="494" y="187" font-family="monospace" font-size="7.8" fill="#D8D8D8">Sup+F1     Deck</text>
+  <text x="494" y="201" font-family="monospace" font-size="7.8" fill="#A0A0A0">Sup+F2     DPF</text>
+  <text x="494" y="223" font-family="monospace" font-size="7.5" fill="#4C7899">51&#9656; 14 15 [20]</text>
+  <rect x="0" y="336" width="640" height="24" fill="#000000"/>
+  <line x1="0" y1="336" x2="640" y2="336" stroke="#666666" stroke-width="1"/>
+  <rect x="4" y="340" width="26" height="16" rx="2" fill="#285577" stroke="#4C7899" stroke-width="0.9"/>
+  <text x="17" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">1</text>
+  <rect x="34" y="340" width="26" height="16" rx="2" fill="#5F676A" stroke="#333333" stroke-width="0.9"/>
+  <text x="47" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#FFFFFF">2</text>
+  <rect x="64" y="340" width="24" height="16" rx="2" fill="#222222" stroke="#333333" stroke-width="0.8"/>
+  <text x="76" y="352" text-anchor="middle" font-family="monospace" font-size="9" fill="#888888">3</text>
+  <rect x="92" y="340" width="26" height="16" rx="2" fill="#900000" stroke="#2F343A" stroke-width="0.9"/>
+  <text x="105" y="352" text-anchor="middle" font-family="monospace" font-size="9" font-weight="700" fill="#FFFFFF">4!</text>
+  <text x="630" y="352" text-anchor="end" font-family="monospace" font-size="9" fill="#FFFFFF"><tspan fill="#5EB36A">WIFI 82%</tspan><tspan fill="#666666">  |  </tspan><tspan fill="#FFFFFF">MEM 3.4G</tspan><tspan fill="#666666">  |  </tspan><tspan fill="#4C7899">BAT 96%</tspan><tspan fill="#666666">  |  </tspan>13:40</text>
+  </svg>
+  <text x="854" y="576" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#FFFFFF">i3 Default</text>
+  <rect x="1074.00" y="566" width="10.10" height="12" fill="#000000"/>
+  <rect x="1084.00" y="566" width="10.10" height="12" fill="#0C0C0C"/>
+  <rect x="1094.00" y="566" width="10.10" height="12" fill="#1A1A1A"/>
+  <rect x="1104.00" y="566" width="10.10" height="12" fill="#222222"/>
+  <rect x="1114.00" y="566" width="10.10" height="12" fill="#333333"/>
+  <rect x="1124.00" y="566" width="10.10" height="12" fill="#5F676A"/>
+  <rect x="1134.00" y="566" width="10.10" height="12" fill="#D8D8D8"/>
+  <rect x="1144.00" y="566" width="10.10" height="12" fill="#FFFFFF"/>
+  <rect x="1154.00" y="566" width="10.10" height="12" fill="#A0A0A0"/>
+  <rect x="1164.00" y="566" width="10.10" height="12" fill="#4C7899"/>
+  <rect x="1174.00" y="566" width="10.10" height="12" fill="#2E9EF4"/>
+  <rect x="1184.00" y="566" width="10.10" height="12" fill="#9B8FD6"/>
+  <rect x="1194.00" y="566" width="10.10" height="12" fill="#5EB36A"/>
+  <rect x="1204.00" y="566" width="10.10" height="12" fill="#D8A84E"/>
+  <rect x="1214.00" y="566" width="10.10" height="12" fill="#E05252"/>
+  <rect x="1224.00" y="566" width="10.10" height="12" fill="#2E9EF4"/>
+  <rect x="1074.00" y="566" width="160.00" height="12" fill="none" stroke="#333333" stroke-width="0.6"/>
+</svg>
